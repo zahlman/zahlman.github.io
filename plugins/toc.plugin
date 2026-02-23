@@ -1,0 +1,12 @@
+[Core]
+Name = toc 
+Module = toc
+
+[Nikola]
+PluginCategory = MetadataExtractor
+
+[Documentation]
+Author = Karl Knechtel
+Version = 0.1
+Website = https://github.com/zahlman
+Description = Generate a table of contents as metadata insertable elsewhere.
