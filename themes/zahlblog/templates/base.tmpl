@@ -14,7 +14,7 @@ ${set_locale(lang)}
         <a href="#content" class="sr-only sr-only-focusable">${messages("Skip to main content")}</a>
 
         <div class="container">
-            <header class="blog-header py-3">
+            <header class="blog-header">
                 ${base.page_header()}
             </header>
         </div>
@@ -22,10 +22,10 @@ ${set_locale(lang)}
         <div class="container" id="content" role="main">
             <div class="body-content">
                 <div class="row">
-                    <aside id="zb-sidebar" class="col-md-4 blog-sidebar bs-nav-collapsible collapse show">
+                    <aside id="zb-sidebar" class="col-sidebar blog-sidebar bs-nav-collapsible collapse show">
                         ${base.sidebar()}
                     </aside>
-                    <div class="col-md-8 blog-main">
+                    <div class="col-main blog-main">
                         ## Supplied by a page-content sub-template.
                         ## Represents the main page content.
                         <%block name="content"></%block>
