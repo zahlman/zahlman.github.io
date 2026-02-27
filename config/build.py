@@ -159,7 +159,6 @@ SHOW_INDEX_PAGE_NAVIGATION = True
 # <link rel="name" href="file" sizes="size"/>
 FAVICONS = (
     ("icon", "/icon_32x32.png", "32x32"), # greyscale
-    ("icon", "/icon_192x192.png", "192x192"), # green/blue on reddish
 )
 
 # Create index.html for page folders?
