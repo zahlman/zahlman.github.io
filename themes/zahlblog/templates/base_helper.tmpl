@@ -38,23 +38,9 @@
 </%def>
 
 <%def name="html_stylesheets()">
-    %if use_cdn:
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/baguettebox.js/1.11.1/baguetteBox.min.css" integrity="sha256-cLMYWYYutHkt+KpNqjg7NVkYSQ+E2VbrXsEvOqU7mL0=" crossorigin="anonymous">
-        %if use_bundles:
-            <link href="/assets/css/all.css" rel="stylesheet" type="text/css">
-        %else:
-            ${_plain_css()}
-        %endif
-    %else:
-        %if use_bundles:
-            <link href="/assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
-        %else:
-            <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
-            <link href="/assets/css/baguetteBox.min.css" rel="stylesheet" type="text/css">
-            ${_plain_css()}
-        %endif
-    %endif
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="/assets/css/baguetteBox.min.css" rel="stylesheet" type="text/css">
+    ${_plain_css()}
     <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900" rel="stylesheet">
 </%def>
 
