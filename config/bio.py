@@ -1,7 +1,7 @@
 # Data about this site
 BLOG_AUTHOR = "Karl Knechtel"  # (translatable)
 # If another author is somehow ever added, check the original config comments.
-BLOG_TITLE = "Zahlblog"  # (translatable)
+BLOG_TITLE = "ℤahlblog"  # (translatable)
 # This is the main URL for your site. It will be used
 # in a prominent link. Don't forget the protocol (http/https)!
 SITE_URL = "https://zahlman.github.io/"
