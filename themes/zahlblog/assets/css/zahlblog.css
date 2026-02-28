@@ -332,47 +332,40 @@
 /* Light and dark mode. */
 @media (prefers-color-scheme: light) {
     :root {
-        background-color:#f8f9fa;
+        --bg:#f8f9fa;
         --text:#343a40;
-        color:var(--text);
-        /* Backdrops that shade the existing background toward black. */
-        --shaded-1:rgb(0% 0% 0% / 11%);
-        --shaded-2:rgb(0% 0% 0% / 21%);
-        --shaded-3:rgb(0% 0% 0% / 29%);
-        --shaded-4:rgb(0% 0% 0% / 37%);
-        --shaded-5:rgb(0% 0% 0% / 44%);
-        --shaded-6:rgb(0% 0% 0% / 50%);
     }
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        background-color:#121416;
+        --bg:#121416;
         --text:#cbd3da;
-        color:var(--text);
-        /* Backdrops that shade the existing background towards white. */
-        --shaded-1:rgb(100% 100% 100% / 11%);
-        --shaded-2:rgb(100% 100% 100% / 21%);
-        --shaded-3:rgb(100% 100% 100% / 29%);
-        --shaded-4:rgb(100% 100% 100% / 37%);
-        --shaded-5:rgb(100% 100% 100% / 44%);
-        --shaded-6:rgb(100% 100% 100% / 50%);
     }
 }
 
-/* Faded text just has some transparency. */
+/* Colours derived from the background and text colour settings. */
 :root {
-    --faded-1:rgb(from var(--text) r g b / 89%);
-    --faded-2:rgb(from var(--text) r g b / 79%);
-    --faded-3:rgb(from var(--text) r g b / 71%);
-    --faded-4:rgb(from var(--text) r g b / 63%);
-    --faded-5:rgb(from var(--text) r g b / 56%);
-    --faded-6:rgb(from var(--text) r g b / 50%);
+    background-color:var(--bg);
+    color:var(--text);
+    /* Shading between the text colour and background colour. */
+    --faded-1: color-mix(in srgb-linear, var(--text) 90%, var(--bg) 10%);
+    --faded-2: color-mix(in srgb-linear, var(--text) 80%, var(--bg) 20%);
+    --faded-3: color-mix(in srgb-linear, var(--text) 70%, var(--bg) 30%);
+    --faded-4: color-mix(in srgb-linear, var(--text) 60%, var(--bg) 40%);
+    --grey: color-mix(in srgb-linear, var(--text) 50%, var(--bg) 50%);
+    --shaded-4: color-mix(in srgb-linear, var(--text) 40%, var(--bg) 60%);
+    --shaded-3: color-mix(in srgb-linear, var(--text) 30%, var(--bg) 70%);
+    --shaded-2: color-mix(in srgb-linear, var(--text) 20%, var(--bg) 80%);
+    --shaded-1: color-mix(in srgb-linear, var(--text) 10%, var(--bg) 90%);
+    /* Theme blue and green: nearly as light/dark as text, intense. */
+    --green: oklch(from var(--faded-2) l 100% 135deg);
+    --blue: oklch(from var(--faded-2) l 100% 255deg);
 }
 
 /* make <a> match the bottom header stripe (blue)? */
-/* bootstrap uses 007bff (0b56b3 on hover) */
-a {color:#00aefe;text-decoration:underline;background-color:transparent}
+/* bootstrap uses 007bff (0b56b3 on hover); old theme 00aefe */
+a {color:var(--blue);text-decoration:underline;background-color:transparent}
 h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {text-decoration: none}
 .col-banner a {text-decoration: none; color:var(--text)}
 /* Nice boxes around inline code spans. */
@@ -663,7 +656,7 @@ ul.pager li a {
     padding: .5rem .75rem;
     margin-left: -1px;
     line-height: 1.25;
-    border: 1px solid var(--shaded-6);
+    border: 1px solid var(--grey);
     border-radius: .25rem;
 }
 
@@ -689,8 +682,8 @@ html[dir="rtl"] body {
 .blog-header {
   line-height: 0;
   margin-top: 1em;
-  border-top: 4px solid #02b983;
-  border-bottom: 4px solid #00aefe;
+  border-top: 4px solid var(--green); /* old #02b983; */
+  border-bottom: 4px solid var(--blue); /* old #00aefe; */
 }
 
 .blog-header-logo {
@@ -782,8 +775,8 @@ code {
   .h-md-250 { height: 250px; }
 }
 
-.border-top { border-top: 4px solid #02b983; }
-.border-bottom { border-bottom: 4px solid #00aefe; }
+.border-top { border-top: 4px solid var(--green); } /* #02b983; */
+.border-bottom { border-bottom: 4px solid var(--blue); } /* #00aefe; */
 
 .box-shadow { box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05); }
 
