@@ -389,6 +389,9 @@ code {
     font-size: inherit;
 }
 
+/* Don't use boxes for links with code styling; they're links to programs. */
+a code {background:inherit; outline:inherit; border:inherit; margin:inherit;}
+
 /* Use sans-serif, except for headings and where explicitly requested. */
 :root { font-family: sans-serif }
 .serif { font-family: serif }
