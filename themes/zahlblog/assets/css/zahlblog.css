@@ -374,7 +374,7 @@
 /* bootstrap uses 007bff (0b56b3 on hover) */
 a {color:#00aefe;text-decoration:underline;background-color:transparent}
 h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {text-decoration: none}
-.col_banner > a {text-decoration: none; color:var(--text)}
+.col-banner a {text-decoration: none; color:var(--text)}
 /* Nice boxes around inline code spans. */
 code {
     background-color: var(--shaded-2);
