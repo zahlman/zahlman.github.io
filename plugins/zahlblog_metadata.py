@@ -6,31 +6,27 @@ import re
 
 
 # "Modes" for updateing metadata.
-def _append(metadata, key, value):
-    metadata[key] = metadata.get(key, '') + value
+def _append(template):
+    def _appender(metadata, key, value):
+        if key in metadata:
+            metadata[key] += template.format(value)
+        else:
+            metadata[key] = value
+    return _appender
+_append_plain = _append('{}')
+_append_small = _append('<br><small>{}</small>')
+_append_title = _append(' — {}')
 
 
-def _append_small(metadata, key, value):
-    if key in metadata:
-        metadata[key] += f'<br><small>{value}</small>'
-    else:
-        metadata[key] = value
 
 
-def _append_title(metadata, key, value):
-    if key in metadata:
-        metadata[key] += f' — {value}'
-    else:
-        metadata[key] = value
+def _replace(metadata, key, value):
+    metadata[key] = value
 
 
 def _set(metadata, key, value):
     if key in metadata:
         raise ValueError(f"May only set {key} metadata once.")
-    metadata[key] = value
-
-
-def _update(metadata, key, value):
     metadata[key] = value
 
 
@@ -71,7 +67,7 @@ def _output(change, text):
     prefix_tag = '<ol>' if change > 0 else '</ol>'
     prefix = prefix_tag * abs(change)
     text = '' if text is None else f'<li>{text.strip()}</li>'
-    return 'toc', f'{prefix}{text}', _append
+    return 'toc', f'{prefix}{text}', _append_plain
 
 
 def _get_level(line):
