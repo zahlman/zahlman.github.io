@@ -5,69 +5,73 @@ from nikola.metadata_extractors import MetaSource, MetaPriority
 import re
 
 
-class _tag_accumulator:
-    tag_re = re.compile(r'<.*?>')
+# "Modes" for updateing metadata.
+def _append(metadata, key, value):
+    metadata[key] = metadata.get(key, '') + value
 
 
-    def __init__(self):
-        self._title, self._formatted_title, self._date = '', '', None
-        self._category, self._tags = None, []
+def _append_small(metadata, key, value):
+    if key in metadata:
+        metadata[key] += f'<br><small>{value}</small>'
+    else:
+        metadata[key] = value
 
 
-    def _add_tag(self, tag):
-        self._tags.append(tag)
+def _append_title(metadata, key, value):
+    if key in metadata:
+        metadata[key] += f' — {value}'
+    else:
+        metadata[key] = value
 
 
-    def _set_category(self, category):
-        if self._category is not None:
-            raise ValueError("May only mark one category.")
-        self._category = category
+def _set(metadata, key, value):
+    if key in metadata:
+        raise ValueError(f"May only set {key} metadata once.")
+    metadata[key] = value
 
 
-    def _set_date(self, date):
-        if self._date is not None:
-            raise ValueError("May only mark one post date.")
-        self._date = date
+def _update(metadata, key, value):
+    metadata[key] = value
 
 
-    def _handle_tag(self, marking):
-        k, v = marking[0], marking[1:]
-        {'@': self._set_category, '#': self._add_tag, '?': self._set_date}[k](v)
+# Generator handling H1 tag/date metadata.
+def _handle_marking(marking):
+    key, mode = {
+        '@': ('category', _set),
+        '#': ('tags', _append),
+        '?': ('date', _set)
+    }[marking[0]]
+    return key, marking[1:], mode
 
 
-    def _formatted_line(self, line):
-        return f'<br><small>{line}</small>' if self._formatted_title else line
+tag_re = re.compile(r'<.*?>')
+def _add_h1_tags(title, markings):
+    yield 'formatted_title', title, _append_small
+    yield 'title', tag_re.sub(title, ''), _append_title
+    for marking in markings.split():
+        yield _handle_marking(marking)
 
 
-    def _plain_line(self, line):
-        line = self.tag_re.sub('', line)
-        return f' - {line}' if self._title else line
+_h1_re = re.compile(r'^# (.*?)((?:\s+[#@?][0-9a-zA-Z-]+)*)$')
+def _h1_tags(lines):
+    in_header = True
+    for line in lines:
+        if not in_header:
+            yield line
+            continue
+        m = _h1_re.match(line)
+        if m:
+            yield from _add_h1_tags(*m.groups())
+        else:
+            in_header = False
 
 
-    def add(self, title, markings):
-        self._formatted_title += self._formatted_line(title)
-        self._title += self._plain_line(title)
-        for marking in markings.split():
-            self._handle_tag(marking)
-
-
-    def result(self):
-        result = {
-            'title': self._title, 'formatted_title': self._formatted_title,
-            'tags': self._tags
-        }
-        if self._category is not None:
-            result['category'] = self._category
-        if self._date is not None:
-            result['date'] = self._date
-        return result
-
-
+# Generator producing TOC metadata.
 def _output(change, text):
     prefix_tag = '<ol>' if change > 0 else '</ol>'
     prefix = prefix_tag * abs(change)
     text = '' if text is None else f'<li>{text.strip()}</li>'
-    return f'{prefix}{text}'
+    return 'toc', f'{prefix}{text}', _append
 
 
 def _get_level(line):
@@ -76,15 +80,16 @@ def _get_level(line):
 
 
 def _md_toc(lines):
-    yield _output(1, 'Intro')
+    yield _output(1, 'Intro') # beginning of metadata
     level = 2 # skip h1 "title" header level and generate fake intro header
     for line in lines:
+        yield line # data
         new, stripped = _get_level(line)
         if new < 2: # non-header or h1
             continue
         level, change = new, new - level
-        yield _output(change, stripped)
-    yield _output(1 - level, None) # finish off unclosed tags
+        yield _output(change, stripped) # metadata
+    yield _output(1 - level, None) # finish off unclosed tags in metadata
 
 
 class ZahlblogMetadata(MetadataExtractor):
@@ -95,25 +100,23 @@ class ZahlblogMetadata(MetadataExtractor):
     source = MetaSource.text
     priority = MetaPriority.specialized
     supports_write = False
-    h1_re = re.compile(r'^# (.*?)((?:\s+[#@?][0-9a-zA-Z-]+)*)$')
+
+
+    def _process_single(self, processor, lines, metadata):
+        for item in processor(lines):
+            if isinstance(item, str):
+                yield item
+            else:
+                key, value, mode = item
+                mode(metadata, key, value)
 
 
     def _process(self, source_text):
-        metadata, data = {}, ''
-        a = _tag_accumulator()
-        in_header = True
-        for line in source_text.split('\n'):
-            if in_header:
-                match = self.h1_re.match(line)
-                if match:
-                    a.add(*match.groups())
-                else:
-                    in_header = False # start accumulating with the next line
-            else:
-                data += line + '\n'
-        metadata = a.result()
-        metadata['toc'] = ''.join(_md_toc(source_text.splitlines()))
-        return metadata, data
+        metadata = {}
+        lines = source_text.split('\n')
+        for processor in (_h1_tags, _md_toc):
+            lines = self._process_single(processor, lines, metadata)
+        return metadata, '\n'.join(lines)
 
 
     def split_metadata_from_text(self, source_text):
