@@ -45,7 +45,7 @@ def _handle_marking(marking):
 tag_re = re.compile(r'<.*?>')
 def _add_h1_tags(title, markings):
     yield 'formatted_title', title, _append_small
-    yield 'title', tag_re.sub(title, ''), _append_title
+    yield 'title', tag_re.sub('', title), _append_title
     for marking in markings.split():
         yield _handle_marking(marking)
 
