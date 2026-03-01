@@ -95,23 +95,42 @@ class ZahlblogMetadata(MetadataExtractor):
     source = MetaSource.text
     priority = MetaPriority.specialized
     supports_write = False
-    split_metadata_re = re.compile('\n\n')
     h1_re = re.compile(r'^# (.*?)((?:\s+[#@?][0-9a-zA-Z-]+)*)$')
 
 
-    # We want the plugin system to `split_metadata_from_text` for the purpose
-    # of stripping the initial H1 section from the page compilation data,
-    # but still process the entire file to look for metadata (for the TOC).
-    # To do this, we put the logic that would normally be in
-    # `_extract_metadata_from_text` directly into `extract_text`, skipping
-    # the usual `split_metadata_from_text` step.
-    def extract_text(self, source_text):
-        """Extract metadata from text."""
+    def _process(self, source_text):
+        metadata, data = {}, ''
         a = _tag_accumulator()
+        in_header = True
         for line in source_text.split('\n'):
-            match = self.h1_re.match(line)
-            if match:
-                a.add(*match.groups())
-        result = a.result()
-        result['toc'] = ''.join(_md_toc(source_text.splitlines()))
-        return result
+            if in_header:
+                match = self.h1_re.match(line)
+                if match:
+                    a.add(*match.groups())
+                else:
+                    in_header = False # start accumulating with the next line
+            else:
+                data += line + '\n'
+        metadata = a.result()
+        metadata['toc'] = ''.join(_md_toc(source_text.splitlines()))
+        return metadata, data
+
+
+    def split_metadata_from_text(self, source_text):
+        # should "split into metadata and content (both strings)"
+        # with the idea that `extract_text` can call it before
+        # calling `_extract_data_from_text`.
+        # Client code basically ignores the metadata string and uses
+        # it to get the content.
+        # ... but it seems the only client code is PageCompiler#split_metadata
+        # and that isn't actually getting called. Whatever, we'll leave this
+        # in place for now.
+        parsed_metadata, data = self._process(source_text)
+        return '', data
+
+
+    def extract_text(self, source_text):
+        # This "splits the file and returns metadata and content"
+        # but really it only returns the parsed metadata in practice.
+        parsed_metadata, data = self._process(source_text)
+        return parsed_metadata
