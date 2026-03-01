@@ -18,6 +18,8 @@ _append_small = _append('<br><small>{}</small>')
 _append_title = _append(' — {}')
 
 
+def _append_tuple(metadata, key, value):
+    metadata[key] = metadata.get(key, ()) + (value,)
 
 
 def _replace(metadata, key, value):
@@ -34,7 +36,7 @@ def _set(metadata, key, value):
 def _handle_marking(marking):
     key, mode = {
         '@': ('category', _set),
-        '#': ('tags', _append),
+        '#': ('tags', _append_tuple),
         '?': ('date', _set)
     }[marking[0]]
     return key, marking[1:], mode
