@@ -77,4 +77,10 @@
         <li><a href="/pages/codidact">Codidact</a></li>
         <li><a href="/pages/dpo">My archived posts from discuss.python.org</a></li>
     </ul>
+    % if post is not UNDEFINED:
+        % if 'toc' in post.meta['en']:
+            <p class="sidebar-heading">Table of Contents</p>
+            ${post.meta['en']['toc']}
+        % endif
+    % endif
 </%def>
