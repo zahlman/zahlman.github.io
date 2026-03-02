@@ -6,16 +6,11 @@ import re
 
 
 # "Modes" for updateing metadata.
-def _append(template):
-    def _appender(metadata, key, value):
-        if key in metadata:
-            metadata[key] += template.format(value)
-        else:
-            metadata[key] = value
-    return _appender
-_append_plain = _append('{}')
-_append_small = _append('<br><small>{}</small>')
-_append_title = _append(' — {}')
+def _append_text(metadata, key, value, template='{}'):
+    if key in metadata:
+        metadata[key] += template.format(value)
+    else:
+        metadata[key] = value
 
 
 def _append_tuple(metadata, key, value):
@@ -44,8 +39,8 @@ def _h1_tags_marking(metadata, marking):
 
 tag_re = re.compile(r'<.*?>')
 def _h1_tags_add(metadata, title, markings):
-    _append_small(metadata, 'formatted_title', title)
-    _append_title(metadata, 'title', tag_re.sub('', title))
+    _append_text(metadata, 'formatted_title', title, '<br><small>{}</small>')
+    _append_text(metadata, 'title', tag_re.sub('', title), ' — {}')
     for marking in markings.split():
         _h1_tags_marking(metadata, marking)
 
@@ -68,7 +63,7 @@ def _toc_add_metadata(metadata, change, text):
     prefix = prefix_tag * abs(change)
     # TODO: add <a href> tag
     text = '' if text is None else f'<li>{text.strip()}</li>'
-    _append_plain(metadata, 'toc', f'{prefix}{text}')
+    _append_text(metadata, 'toc', f'{prefix}{text}')
 
 
 def _toc_parse_line(metadata, line, old_level):
