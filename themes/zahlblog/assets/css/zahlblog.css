@@ -135,7 +135,12 @@
 /* make <a> match the bottom header stripe (blue)? */
 /* bootstrap uses 007bff (0b56b3 on hover); old theme 00aefe */
 a {color:var(--blue);text-decoration:underline;background-color:transparent}
-h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {text-decoration: none}
+h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+    text-decoration: none;
+    /* Make page headings stay below the title bar when jumped to
+     * with a TOC anchor, instead of being occluded underneath. */
+    padding-top: 96px; /* See .blog-header-spacer . */
+}
 .col-banner a {text-decoration: none; color:var(--text)}
 
 /* Since there are blue links all over, visually balance with green <hr>s. */
