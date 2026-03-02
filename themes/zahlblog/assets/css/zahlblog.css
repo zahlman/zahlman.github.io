@@ -476,13 +476,19 @@ pre, pre code {
     overflow: auto;
 }
 
-pre.code { white-space: pre-wrap; width: 80ch; box-sizing: content-box; }
-
 pre {
     border: 1px solid var(--shaded-2);
     border-radius: 0.25rem;
     margin-bottom: 1rem;
     padding: 0.75rem;
+}
+
+pre.code {
+    /* Some layouts might need to reduce the text size. */
+    white-space: pre-wrap;
+    max-width: 100%;
+    /* Have to calculate this manually so that max-width can work. */
+    width: calc(80ch + 1.5rem + 2px);
 }
 
 /* Use sans-serif, except for headings and where explicitly requested. */
