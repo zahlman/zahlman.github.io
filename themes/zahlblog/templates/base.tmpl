@@ -13,19 +13,20 @@ ${set_locale(lang)}
     <body>
         <a href="#content" class="sr-only sr-only-focusable">${messages("Skip to main content")}</a>
 
-        <div class="container">
-            <header class="blog-header py-3">
+        <div class="container" id="header">
+            <header class="blog-header">
                 ${base.page_header()}
             </header>
         </div>
 
         <div class="container" id="content" role="main">
+            <div class="blog-header-spacer"></div>
             <div class="body-content">
                 <div class="row">
-                    <aside id="zb-sidebar" class="col-md-4 blog-sidebar bs-nav-collapsible collapse show">
+                    <aside id="zb-sidebar" class="column col-sidebar blog-sidebar bs-nav-collapsible collapse show">
                         ${base.sidebar()}
                     </aside>
-                    <div class="col-md-8 blog-main">
+                    <div class="column col-main blog-main">
                         ## Supplied by a page-content sub-template.
                         ## Represents the main page content.
                         <%block name="content"></%block>
@@ -42,13 +43,5 @@ ${set_locale(lang)}
             </div>
         </div>
 
-        ${base.late_load_js()}
-        ## In case a page-content sub-template generates things that need JS.
-        <%block name="extra_js"></%block>
-        <script>
-        baguetteBox.run('div#content', {
-            ignoreClass: 'islink',
-            captions: function(element){var i=element.getElementsByTagName('img')[0];return i===undefined?'':i.alt;}});
-        </script>
     </body>
 </html>

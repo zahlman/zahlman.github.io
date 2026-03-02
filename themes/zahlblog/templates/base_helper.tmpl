@@ -28,61 +28,10 @@
         <link rel="next" href="${nextlink}" type="text/html">
     %endif
 
-    %if use_cdn:
-        <!--[if lt IE 9]><script src="https://html5shim.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
-    %else:
-        <!--[if lt IE 9]><script src="${url_replacer(permalink, '/assets/js/html5.js', lang, url_type)}"></script><![endif]-->
-    %endif
-</%def>
-
-<%def name="late_load_js()">
-    %if use_cdn:
-        <script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/baguettebox.js/1.11.1/baguetteBox.min.js" integrity="sha256-ULQV01VS9LCI2ePpLsmka+W0mawFpEA0rtxnezUj4A4=" crossorigin="anonymous"></script>
-    % endif
-    %if use_bundles and use_cdn:
-        <script src="/assets/js/all.js"></script>
-    %elif use_bundles:
-        <script src="/assets/js/all-nocdn.js"></script>
-    %else:
-        %if not use_cdn:
-            <script src="/assets/js/jquery.min.js"></script>
-            <script src="/assets/js/popper.min.js"></script>
-            <script src="/assets/js/bootstrap.min.js"></script>
-            <script src="/assets/js/baguetteBox.min.js"></script>
-        %endif
-    %endif
-    ${social_buttons_code}
-</%def>
-
-<%def name="_plain_css()">
-    <link href="/assets/css/rst.css" rel="stylesheet" type="text/css">
-    <link href="/assets/css/code.css" rel="stylesheet" type="text/css">
-    <link href="/assets/css/theme.css" rel="stylesheet" type="text/css">
-    <link href="/assets/css/zahlblog.css" rel="stylesheet" type="text/css">
 </%def>
 
 <%def name="html_stylesheets()">
-    %if use_cdn:
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/baguettebox.js/1.11.1/baguetteBox.min.css" integrity="sha256-cLMYWYYutHkt+KpNqjg7NVkYSQ+E2VbrXsEvOqU7mL0=" crossorigin="anonymous">
-        %if use_bundles:
-            <link href="/assets/css/all.css" rel="stylesheet" type="text/css">
-        %else:
-            ${_plain_css()}
-        %endif
-    %else:
-        %if use_bundles:
-            <link href="/assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
-        %else:
-            <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
-            <link href="/assets/css/baguetteBox.min.css" rel="stylesheet" type="text/css">
-            ${_plain_css()}
-        %endif
-    %endif
-    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900" rel="stylesheet">
+    <link href="/assets/css/zahlblog.css" rel="stylesheet" type="text/css">
 </%def>
 
 <%def name="html_feedlinks()">
@@ -91,17 +40,18 @@
 
 <%def name="page_header()">
     <div class="row nbb-header align-items-center">
-        <div class="col-md-0 col-xs-2 col-sm-2" style="width: auto;">
-            ## Shows up on mobile (narrow screens).
-            ## Toggles the main navigation bar via JavaScript.
-            <button class="navbar-toggler navbar-light bg-light nbb-navbar-toggler" type="button" data-toggle="collapse" data-target=".bs-nav-collapsible" aria-controls="zb-sidebar" aria-expanded="true" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <div class="col-hamburger">
+            ## The old layout had a "navbar-toggler" button here,
+            ## and would only show this column on narrow layouts.
+            ## This will later be replaced with a layout switcher.
         </div>
-        <div class="col-md-12 col-xs-10 col-sm-10 bootblog4-brand" style="width: auto;">
-            <a class="navbar-brand blog-header-logo text-dark" href="${_link("root", None, lang)}">
+        <div class="col-banner">
+            <a class="blog-header-logo text-dark" href="${_link("root", None, lang)}">
             <span id="blog-title">${blog_title|h}</span>
             </a>
+        </div>
+        <div class="col-hamburger">
+            ## A new layout will have a theme switcher here.
         </div>
     </div>
 </%def>
