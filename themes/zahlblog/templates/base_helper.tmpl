@@ -40,17 +40,18 @@
 
 <%def name="page_header()">
     <div class="row nbb-header align-items-center">
-        <div class="col-hamburger" style="width: auto;">
-            ## Shows up on mobile (narrow screens).
-            ## Toggles the main navigation bar via JavaScript.
-            <button class="navbar-toggler navbar-light bg-light nbb-navbar-toggler" type="button" data-toggle="collapse" data-target=".bs-nav-collapsible" aria-controls="zb-sidebar" aria-expanded="true" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <div class="col-hamburger">
+            ## The old layout had a "navbar-toggler" button here,
+            ## and would only show this column on narrow layouts.
+            ## This will later be replaced with a layout switcher.
         </div>
-        <div class="col-banner" style="width: auto;">
-            <a class="navbar-brand blog-header-logo text-dark" href="${_link("root", None, lang)}">
+        <div class="col-banner">
+            <a class="blog-header-logo text-dark" href="${_link("root", None, lang)}">
             <span id="blog-title">${blog_title|h}</span>
             </a>
+        </div>
+        <div class="col-hamburger">
+            ## A new layout will have a theme switcher here.
         </div>
     </div>
 </%def>

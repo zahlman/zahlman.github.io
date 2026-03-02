@@ -17,18 +17,25 @@
     margin-right:auto;
     margin-left:auto
 }
-:root { /* on mobile, hamburger opens a full-width sidebar. */
+/* The "hamburger" width refers to what used to be the flex column used
+ * to lay out a hamburger-icon menu for mobile specifically.
+ * The current design has a column reserved on both sides, which will
+ * work the same way on all layouts, containing a layout switcher (left)
+ * and theme switcher (right).
+ *
+ * For now, sidebar is always full width (so main content appears underneath)
+ * on narrow layouts, and 1/3 width (main content 2/3, side by side) otherwise.
+ * */
+:root {
     --sidebar-width: 100%;
     --main-width: 100%;
     --hamburger-width: calc(100% / 6);
-    --banner-width: calc(100% - var(--hamburger-width));
+    --banner-width: calc(100% - 2 * var(--hamburger-width));
 }
-@media (min-width:768px) { /* on desktop, use sidebar instead of hamburger. */
+@media (min-width:768px) {
     :root {
         --sidebar-width: calc(100% / 3);
         --main-width: calc(100% - var(--sidebar-width));
-        --hamburger-width: 0%;
-        --banner-width: calc(100% - var(--hamburger-width));
     }
 }
 @media (min-width:576px) { /* sm */
@@ -81,19 +88,8 @@
 .col-banner {
     -ms-flex:var(--banner-size);
     flex:var(--banner-size);
-    max-width:var(--banner-width)
-}
-
-@media (max-width: 767px) {
-    .col-banner {
-        text-align: left;
-    }
-}
-
-@media (min-width: 768px) {
-    .col-banner {
-        text-align: center;
-    }
+    max-width:var(--banner-width);
+    text-align: center;
 }
 
 .col-hamburger {
@@ -101,308 +97,6 @@
     flex:var(--hamburger-size);
     max-width:var(--hamburger-width)
 }
-
-/* Navbar stuff. TODO give this some more attention */
-.navbar {
-    position:relative;
-    display:-ms-flexbox;
-    display:flex;
-    -ms-flex-wrap:wrap;
-    flex-wrap:wrap;
-    -ms-flex-align:center;
-    align-items:center;
-    -ms-flex-pack:justify;
-    justify-content:space-between;
-    padding:.5rem 1rem
-}
-.navbar .container {
-    display:-ms-flexbox;
-    display:flex;
-    -ms-flex-wrap:wrap;
-    flex-wrap:wrap;
-    -ms-flex-align:center;
-    align-items:center;
-    -ms-flex-pack:justify;
-    justify-content:space-between
-}
-.navbar-brand {
-    display:inline-block;
-    padding-top:.3125rem;
-    padding-bottom:.3125rem;
-    margin-right:1rem;
-    font-size:1.25rem;
-    line-height:inherit;
-    white-space:nowrap
-}
-.navbar-brand:focus,.navbar-brand:hover {text-decoration:none}
-.navbar-nav {
-    display:-ms-flexbox;
-    display:flex;
-    -ms-flex-direction:column;
-    flex-direction:column;
-    padding-left:0;
-    margin-bottom:0;
-    list-style:none
-}
-.navbar-nav .nav-link {padding-right:0;padding-left:0}
-.navbar-nav .dropdown-menu {position:static;float:none}
-.navbar-text {display:inline-block;padding-top:.5rem;padding-bottom:.5rem}
-.navbar-collapse {
-    -ms-flex-preferred-size:100%;
-    flex-basis:100%;
-    -ms-flex-positive:1;
-    flex-grow:1;
-    -ms-flex-align:center;
-    align-items:center
-}
-.navbar-toggler {
-    padding:.25rem .75rem;
-    font-size:1.25rem;
-    line-height:1;
-    background-color:transparent;
-    border:1px solid transparent;
-    border-radius:.25rem
-}
-.navbar-toggler:focus,.navbar-toggler:hover {text-decoration:none}
-.navbar-toggler-icon {
-    display:inline-block;
-    width:1.5em;
-    height:1.5em;
-    vertical-align:middle;
-    content:"";
-    background:50%/100% 100% no-repeat
-}
-.navbar-nav-scroll {max-height:75vh;overflow-y:auto}
-/* Navbar on mobile. */
-@media (max-width:575.98px) {
-    .navbar-expand-sm>.container {padding-right:0;padding-left:0}
-}
-/* Navbar not on mobile. */
-@media (min-width:576px) {
-    .navbar-expand-sm {
-        -ms-flex-flow:row nowrap;
-        flex-flow:row nowrap;
-        -ms-flex-pack:start;
-        justify-content:flex-start
-    }
-    .navbar-expand-sm .navbar-nav {-ms-flex-direction:row;flex-direction:row}
-    .navbar-expand-sm .navbar-nav .dropdown-menu {position:absolute}
-    .navbar-expand-sm .navbar-nav .nav-link {
-        padding-right:.5rem;
-        padding-left:.5rem
-    }
-    .navbar-expand-sm>.container {-ms-flex-wrap:nowrap;flex-wrap:nowrap}
-    .navbar-expand-sm .navbar-nav-scroll {overflow:visible}
-    .navbar-expand-sm .navbar-collapse {
-        display:-ms-flexbox!important;
-        display:flex!important;
-        -ms-flex-preferred-size:auto;
-        flex-basis:auto
-    }
-    .navbar-expand-sm .navbar-toggler {display:none}
-}
-/* Navbar on narrow screen. */
-@media (max-width:767.98px) {
-    .navbar-expand-md>.container {padding-right:0;padding-left:0}
-}
-/* Navbar on not-narrow screen. */
-@media (min-width:768px) {
-    .navbar-expand-md {
-        -ms-flex-flow:row nowrap;
-        flex-flow:row nowrap;
-        -ms-flex-pack:start;
-        justify-content:flex-start
-    }
-    .navbar-expand-md .navbar-nav {-ms-flex-direction:row;flex-direction:row}
-    .navbar-expand-md .navbar-nav .dropdown-menu {position:absolute}
-    .navbar-expand-md .navbar-nav .nav-link {
-        padding-right:.5rem;
-        padding-left:.5rem
-    }
-    .navbar-expand-md>.container {-ms-flex-wrap:nowrap;flex-wrap:nowrap}
-    .navbar-expand-md .navbar-nav-scroll {overflow:visible}
-    .navbar-expand-md .navbar-collapse {
-        display:-ms-flexbox!important;
-        display:flex!important;
-        -ms-flex-preferred-size:auto;
-        flex-basis:auto
-    }
-    .navbar-expand-md .navbar-toggler {display:none}
-}
-/* Navbar not on wide screen. */
-@media (max-width:991.98px)
-{.navbar-expand-lg>.container,.navbar-expand-lg>.container-fluid,.navbar-expand-lg>.container-lg,.navbar-expand-lg>.container-md,.navbar-expand-lg>.container-sm,.navbar-expand-lg>.container-xl
-{padding-right:0;padding-left:0}
-}
-/* Navbar on wide screen. */
-@media (min-width:992px)
-{.navbar-expand-lg
-{-ms-flex-flow:row nowrap;flex-flow:row nowrap;-ms-flex-pack:start;justify-content:flex-start}
-.navbar-expand-lg .navbar-nav
-{-ms-flex-direction:row;flex-direction:row}
-.navbar-expand-lg .navbar-nav .dropdown-menu
-{position:absolute}
-.navbar-expand-lg .navbar-nav .nav-link
-{padding-right:.5rem;padding-left:.5rem}
-.navbar-expand-lg>.container,.navbar-expand-lg>.container-fluid,.navbar-expand-lg>.container-lg,.navbar-expand-lg>.container-md,.navbar-expand-lg>.container-sm,.navbar-expand-lg>.container-xl
-{-ms-flex-wrap:nowrap;flex-wrap:nowrap}
-.navbar-expand-lg .navbar-nav-scroll
-{overflow:visible}
-.navbar-expand-lg .navbar-collapse
-{display:-ms-flexbox!important;display:flex!important;-ms-flex-preferred-size:auto;flex-basis:auto}
-.navbar-expand-lg .navbar-toggler
-{display:none}
-}
-/* Navbar not on extra-wide screen. */
-@media (max-width:1199.98px)
-{.navbar-expand-xl>.container,.navbar-expand-xl>.container-fluid,.navbar-expand-xl>.container-lg,.navbar-expand-xl>.container-md,.navbar-expand-xl>.container-sm,.navbar-expand-xl>.container-xl
-{padding-right:0;padding-left:0}
-}
-/* Navbar on extra-wide screen. */
-@media (min-width:1200px)
-{.navbar-expand-xl
-{-ms-flex-flow:row nowrap;flex-flow:row nowrap;-ms-flex-pack:start;justify-content:flex-start}
-.navbar-expand-xl .navbar-nav
-{-ms-flex-direction:row;flex-direction:row}
-.navbar-expand-xl .navbar-nav .dropdown-menu
-{position:absolute}
-.navbar-expand-xl .navbar-nav .nav-link
-{padding-right:.5rem;padding-left:.5rem}
-.navbar-expand-xl>.container,.navbar-expand-xl>.container-fluid,.navbar-expand-xl>.container-lg,.navbar-expand-xl>.container-md,.navbar-expand-xl>.container-sm,.navbar-expand-xl>.container-xl
-{-ms-flex-wrap:nowrap;flex-wrap:nowrap}
-.navbar-expand-xl .navbar-nav-scroll
-{overflow:visible}
-.navbar-expand-xl .navbar-collapse
-{display:-ms-flexbox!important;display:flex!important;-ms-flex-preferred-size:auto;flex-basis:auto}
-.navbar-expand-xl .navbar-toggler
-{display:none}
-}
-.navbar-expand
-{-ms-flex-flow:row nowrap;flex-flow:row nowrap;-ms-flex-pack:start;justify-content:flex-start}
-.navbar-expand>.container,.navbar-expand>.container-fluid,.navbar-expand>.container-lg,.navbar-expand>.container-md,.navbar-expand>.container-sm,.navbar-expand>.container-xl
-{padding-right:0;padding-left:0}
-.navbar-expand .navbar-nav
-{-ms-flex-direction:row;flex-direction:row}
-.navbar-expand .navbar-nav .dropdown-menu
-{position:absolute}
-.navbar-expand .navbar-nav .nav-link
-{padding-right:.5rem;padding-left:.5rem}
-.navbar-expand>.container,.navbar-expand>.container-fluid,.navbar-expand>.container-lg,.navbar-expand>.container-md,.navbar-expand>.container-sm,.navbar-expand>.container-xl
-{-ms-flex-wrap:nowrap;flex-wrap:nowrap}
-.navbar-expand .navbar-nav-scroll
-{overflow:visible}
-.navbar-expand .navbar-collapse
-{display:-ms-flexbox!important;display:flex!important;-ms-flex-preferred-size:auto;flex-basis:auto}
-.navbar-expand .navbar-toggler
-{display:none}
-.navbar-light .navbar-brand
-{color:rgba(0,0,0,.9)}
-.navbar-light .navbar-brand:focus,.navbar-light .navbar-brand:hover
-{color:rgba(0,0,0,.9)}
-.navbar-light .navbar-nav .nav-link
-{color:rgba(0,0,0,.5)}
-.navbar-light .navbar-nav .nav-link:focus,.navbar-light .navbar-nav .nav-link:hover
-{color:rgba(0,0,0,.7)}
-.navbar-light .navbar-nav .nav-link.disabled
-{color:rgba(0,0,0,.3)}
-.navbar-light .navbar-nav .active>.nav-link,.navbar-light .navbar-nav .nav-link.active,.navbar-light .navbar-nav .nav-link.show,.navbar-light .navbar-nav .show>.nav-link
-{color:rgba(0,0,0,.9)}
-.navbar-light .navbar-toggler
-{color:rgba(0,0,0,.5);border-color:rgba(0,0,0,.1)}
-.navbar-light .navbar-toggler-icon
-{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.5%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e")}
-.navbar-light .navbar-text
-{color:rgba(0,0,0,.5)}
-.navbar-light .navbar-text a
-{color:rgba(0,0,0,.9)}
-.navbar-light .navbar-text a:focus,.navbar-light .navbar-text a:hover
-{color:rgba(0,0,0,.9)}
-.navbar-dark .navbar-brand
-{color:#fff}
-.navbar-dark .navbar-brand:focus,.navbar-dark .navbar-brand:hover
-{color:#fff}
-.navbar-dark .navbar-nav .nav-link
-{color:rgba(255,255,255,.5)}
-.navbar-dark .navbar-nav .nav-link:focus,.navbar-dark .navbar-nav .nav-link:hover
-{color:rgba(255,255,255,.75)}
-.navbar-dark .navbar-nav .nav-link.disabled
-{color:rgba(255,255,255,.25)}
-.navbar-dark .navbar-nav .active>.nav-link,.navbar-dark .navbar-nav .nav-link.active,.navbar-dark .navbar-nav .nav-link.show,.navbar-dark .navbar-nav .show>.nav-link
-{color:#fff}
-.navbar-dark .navbar-toggler
-{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.1)}
-.navbar-dark .navbar-toggler-icon
-{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.5%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e")}
-.navbar-dark .navbar-text
-{color:rgba(255,255,255,.5)}
-.navbar-dark .navbar-text a
-{color:#fff}
-.navbar-dark .navbar-text a:focus,.navbar-dark .navbar-text a:hover
-{color:#fff}
-
-/* From later on */
-ul.navbar-nav {
-    margin-top: 0;
-}
-
-.nav-scroller {
-  position: relative;
-  z-index: 2;
-  height: 2.75rem;
-  overflow-y: hidden;
-}
-
-.nav-scroller .nav {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-wrap: nowrap;
-  flex-wrap: nowrap;
-  padding-bottom: 1rem;
-  margin-top: -1px;
-  overflow-x: auto;
-  text-align: center;
-  white-space: nowrap;
-  -webkit-overflow-scrolling: touch;
-}
-
-.nav-scroller .nav-link {
-  padding-top: .75rem;
-  padding-bottom: .75rem;
-  font-size: .875rem;
-}
-
-@media (min-width: 576px) {
-  .nbb-navbar-toggler {
-    display: none;
-  }
-
-  .nbb-header {
-    -webkit-box-pack: justify!important;
-    -ms-flex-pack: justify!important;
-    justify-content: space-between!important;
-  }
-}
-
-/* Various fixes that make this theme look better for Nikola's needs */
-.navbar-brand {
-    padding: 0;
-    white-space: initial;
-}
-
-/* extend the mobile appearance to `sm`, because otherwise weird things happen */
-@media (min-width: 576px) {
-    .nbb-navbar-toggler {
-        display: block;
-    }
-}
-@media (min-width: 768px) {
-    .nbb-navbar-toggler {
-        display: none;
-    }
-}
-
-/* End navbar. */
 
 /* Light and dark mode. */
 @media (prefers-color-scheme: light) {
@@ -664,19 +358,38 @@ ul.pager li a {
 }
 
 .blog-header {
-  line-height: 0;
-  margin-top: 1em;
-  border-top: 4px solid var(--green); /* old #02b983; */
-  border-bottom: 4px solid var(--blue); /* old #00aefe; */
-  padding-top: 1em;
-  padding-bottom: 1em;
+    /* the old line-height:0 was weird and demanding hacks elsewhere. */
+    margin-top: 1em;
+    border-top: 4px solid var(--green); /* old #02b983; */
+    border-bottom: 4px solid var(--blue); /* old #00aefe; */
+}
+
+#header {
+    /* Stick it in place at the top. */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    background: var(--bg);
 }
 
 .blog-header-logo {
-    margin: 0.5em; /* generous allowance for descender on the 'g' */
     font-size: 3rem;
     font-family: serif;
     font-weight: 900;
+    /* normalize height allowance.
+     * For me in Firefox, the 3rem serif text has a height of 67px. */
+    align-content: center;
+    display: inline-block;
+    height: 72px;
+}
+
+/* A hack to space out the main content so it doesn't start out stuck
+ * underneath the floating title bar. */
+.blog-header-spacer {
+    /* logo height + header border + margin. */
+    height: 96px;
 }
 
 .small, small {

@@ -13,13 +13,14 @@ ${set_locale(lang)}
     <body>
         <a href="#content" class="sr-only sr-only-focusable">${messages("Skip to main content")}</a>
 
-        <div class="container">
+        <div class="container" id="header">
             <header class="blog-header">
                 ${base.page_header()}
             </header>
         </div>
 
         <div class="container" id="content" role="main">
+            <div class="blog-header-spacer"></div>
             <div class="body-content">
                 <div class="row">
                     <aside id="zb-sidebar" class="column col-sidebar blog-sidebar bs-nav-collapsible collapse show">
