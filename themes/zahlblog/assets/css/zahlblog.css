@@ -84,6 +84,18 @@
     max-width:var(--banner-width)
 }
 
+@media (max-width: 767px) {
+    .col-banner {
+        text-align: left;
+    }
+}
+
+@media (min-width: 768px) {
+    .col-banner {
+        text-align: center;
+    }
+}
+
 .col-hamburger {
     -ms-flex:var(--hamburger-size);
     flex:var(--hamburger-size);
@@ -327,6 +339,69 @@
 {color:#fff}
 .navbar-dark .navbar-text a:focus,.navbar-dark .navbar-text a:hover
 {color:#fff}
+
+/* From later on */
+ul.navbar-nav {
+    margin-top: 0;
+}
+
+.nav-scroller {
+  position: relative;
+  z-index: 2;
+  height: 2.75rem;
+  overflow-y: hidden;
+}
+
+.nav-scroller .nav {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  padding-bottom: 1rem;
+  margin-top: -1px;
+  overflow-x: auto;
+  text-align: center;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav-scroller .nav-link {
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+  font-size: .875rem;
+}
+
+@media (min-width: 576px) {
+  .nbb-navbar-toggler {
+    display: none;
+  }
+
+  .nbb-header {
+    -webkit-box-pack: justify!important;
+    -ms-flex-pack: justify!important;
+    justify-content: space-between!important;
+  }
+}
+
+/* Various fixes that make this theme look better for Nikola's needs */
+.navbar-brand {
+    padding: 0;
+    white-space: initial;
+}
+
+/* extend the mobile appearance to `sm`, because otherwise weird things happen */
+@media (min-width: 576px) {
+    .nbb-navbar-toggler {
+        display: block;
+    }
+}
+@media (min-width: 768px) {
+    .nbb-navbar-toggler {
+        display: none;
+    }
+}
+
 /* End navbar. */
 
 /* Light and dark mode. */
@@ -374,6 +449,7 @@ hr {background:var(--green); border: none; width: 90%; height: 4px}
 
 /* Nice boxes around inline code spans. */
 code {
+    display: inline-block;
     background-color: var(--shaded-2);
     outline-style: solid;
     outline-width: thin;
@@ -389,8 +465,25 @@ code {
     font-size: inherit;
 }
 
+
 /* Don't use boxes for links with code styling; they're links to programs. */
 a code {background:inherit; outline:inherit; border:inherit; margin:inherit;}
+
+/* Make code boxes terminal-esque. */
+pre, pre code {
+    white-space: pre;
+    word-wrap: normal;
+    overflow: auto;
+}
+
+pre.code { white-space: pre-wrap; width: 80ch; box-sizing: content-box; }
+
+pre {
+    border: 1px solid var(--shaded-2);
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+}
 
 /* Use sans-serif, except for headings and where explicitly requested. */
 :root { font-family: sans-serif }
@@ -414,9 +507,6 @@ h6 {font-size:1rem}
  * Currently, only used for subtitles in h1 and h2. */
 small {font-size:75%}
 
-/* TODO relocate properly */
-.blog-header { padding-top:1rem!important; padding-bottom:1rem!important}
-
 /* Hide stuff that's for screen readers. */
 .sr-only {
     position:absolute;
@@ -438,40 +528,8 @@ small {font-size:75%}
     white-space:normal
 }
 
-/* Make code boxes terminal-esque. */
-pre.code { width: 80ch; box-sizing: content-box; }
 img {
     max-width: 100%;
-}
-
-.titlebox {
-    text-align: right;
-}
-
-
-td.label {
-    /* Issue #290 */
-    background-color: inherit;
-}
-
-.footnote-reference {
-    /* Issue 290 */
-    vertical-align: super;
-    font-size: xx-small;
-}
-
-.caption {
-    /* Issue 292 */
-    text-align: center;
-    padding-top: 1em;
-}
-
-div.figure > img,
-div.figure > a > img {
-    /* Issue 292 */
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
 }
 
 blockquote {
@@ -491,31 +549,9 @@ blockquote blockquote {margin-left:1em;}
 blockquote :first-child {margin-top:0;}
 blockquote :last-child {margin-bottom:0;}
 
-ul.bricks > li {
-    display: inline;
-    background-color: lightblue;
-    padding: 8px;
-    border-radius: 5px;
-    line-height: 3;
-    white-space:nowrap;
-    margin: 3px;
-}
-
-pre, pre code {
-    white-space: pre;
-    word-wrap: normal;
-    overflow: auto;
-}
-
-article.post-micro {
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size: 1.5em;
-}
-
-.image-block {
-    display: inline-block;
-}
-
+/* for a <ul> of tags to show on a post, under the title.
+ * Make sure to harmonize this with the 'badge' CSS used on the
+ * "Tags and Series" page. */
 .tags {
     padding-left: 0;
     margin-left: -5px;
@@ -547,8 +583,7 @@ article.post-micro {
     background-color: #6c757d;
 }
 
-.metadata p:before,
-.postlist .listdate:after {
+.metadata p:before, .postlist .listdate:after {
     content: " — ";
 }
 
@@ -558,16 +593,6 @@ article.post-micro {
 
 .metadata p {
     display: inline;
-}
-
-.posttranslations h3 {
-    display: inline;
-    font-size: 1em;
-    font-weight: bold;
-}
-
-.posttranslations h3:last-child {
-    display: none;
 }
 
 .entry-content {
@@ -586,61 +611,7 @@ article.post-micro {
     border-top: 4px solid var(--green);
 }
 
-/* hat tip bootstrap/html5 boilerplate */
-@media print {
-    *, *:before, *:after {
-        font-family: Garamond, Junicode, serif;
-    }
-
-    body {
-        font-size: 12pt;
-    }
-
-    article .entry-title a[href]:after,
-    article .metadata a[href]:after,
-    article .tags a[href]:after {
-        content: "";
-    }
-
-    article .metadata .sourceline {
-        display: none;
-    }
-
-    article .metadata .linkline a[href]:after {
-        content: " (" attr(href) ")";
-    }
-
-    .navbar {
-        display: none;
-    }
-}
-
-pre, .codetable {
-    border: 1px solid #ccc;
-    border-radius: 0.25rem;
-    margin-bottom: 1rem;
-}
-
-pre {
-    padding: 0.75rem;
-}
-
-.codetable tr:first-child td.linenos {
-    border-top-left-radius: 0.25rem;
-}
-
-.codetable tr:last-child td.linenos {
-    border-bottom-left-radius: 0.25rem;
-}
-
-.postindexpager {
-    padding-bottom: 1rem;
-}
-
-ul.navbar-nav {
-    margin-top: 0;
-}
-
+/* Pagination widgets. */
 ul.pager {
     display: flex;
     padding-left: 0;
@@ -682,30 +653,17 @@ ul.pager li a {
     border-radius: .25rem;
 }
 
-pre.code {
-    white-space: pre-wrap;
-}
-
 .byline a:not(:last-child):after {
     content: ",";
 }
-
-/* Override incorrect Bootstrap 4 default */
-html[dir="rtl"] body {
-    text-align: right;
-}
-
-/* Set a minimum logo height to ensure .svg are displayed if there is no brand text (#3493) */
-#logo {
-    min-height: 25px;
-}
-/* stylelint-disable selector-list-comma-newline-after */
 
 .blog-header {
   line-height: 0;
   margin-top: 1em;
   border-top: 4px solid var(--green); /* old #02b983; */
   border-bottom: 4px solid var(--blue); /* old #00aefe; */
+  padding-top: 1em;
+  padding-bottom: 1em;
 }
 
 .blog-header-logo {
@@ -719,46 +677,6 @@ html[dir="rtl"] body {
   font-size: 0.75em;
 }
 
-code {
-  display: inline-block;
-}
-
-.display-4 {
-  font-size: 2.5rem;
-}
-@media (min-width: 768px) {
-  .display-4 {
-    font-size: 3rem;
-  }
-}
-
-.nav-scroller {
-  position: relative;
-  z-index: 2;
-  height: 2.75rem;
-  overflow-y: hidden;
-}
-
-.nav-scroller .nav {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-wrap: nowrap;
-  flex-wrap: nowrap;
-  padding-bottom: 1rem;
-  margin-top: -1px;
-  overflow-x: auto;
-  text-align: center;
-  white-space: nowrap;
-  -webkit-overflow-scrolling: touch;
-}
-
-.nav-scroller .nav-link {
-  padding-top: .75rem;
-  padding-bottom: .75rem;
-  font-size: .875rem;
-}
-
 .sidebar-heading {
   font-size: 1.5rem;
 }
@@ -770,62 +688,7 @@ code {
   font-size: 1.5rem;
 }
 
-.card-img-right {
-  height: 100%;
-  border-radius: 0 3px 3px 0;
-}
-
-.flex-auto {
-  -ms-flex: 0 0 auto;
-  -webkit-box-flex: 0;
-  flex: 0 0 auto;
-}
-
-.h-150 { height: 150px; }
-@media (min-width: 768px) {
-  .h-md-150 { height: 150px; }
-}
-
-.h-250 { height: 250px; }
-@media (min-width: 768px) {
-  .h-md-250 { height: 250px; }
-}
-
-.border-top { border-top: 4px solid var(--green); } /* #02b983; */
-.border-bottom { border-bottom: 4px solid var(--blue); } /* #00aefe; */
-
-.box-shadow { box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05); }
-
-/*
- * Blog name and description
- */
-.blog-title {
-  margin-bottom: 0;
-  font-size: 2rem;
-  font-weight: 400;
-}
-.blog-description {
-  font-size: 1.1rem;
-  color: #999;
-}
-
-@media (min-width: 40em) {
-  .blog-title {
-    font-size: 3.5rem;
-  }
-}
-
-/* Pagination */
-.blog-pagination {
-  margin-bottom: 4rem;
-}
-.blog-pagination > .btn {
-  border-radius: 2rem;
-}
-
-/*
- * Blog posts
- */
+/* Blog posts */
 article {
   margin-bottom: 1.25rem;
 }
@@ -839,105 +702,6 @@ article:last-child {
 article .metadata {
   margin-top: 1.25rem;
   color: #999;
-}
-
-/*
- * Footer
- */
-.blog-footer {
-  padding: 2.5rem 0;
-  color: #999;
-  text-align: center;
-  background-color: #f9f9f9;
-  border-top: .05rem solid #e5e5e5;
-}
-.blog-footer p:last-child {
-  margin-bottom: 0;
-}
-
-@media (min-width: 576px) {
-  .nbb-navbar-toggler {
-    display: none;
-  }
-
-  .nbb-header {
-    -webkit-box-pack: justify!important;
-    -ms-flex-pack: justify!important;
-    justify-content: space-between!important;
-  }
-}
-
-/* Various fixes that make this theme look better for Nikola's needs */
-.navbar-brand {
-    padding: 0;
-    white-space: initial;
-}
-
-.bootblog4-featured-large-image {
-    height: 100%;
-    border-top-right-radius: .25rem!important;
-    border-bottom-right-radius: .25rem!important;
-}
-
-.bootblog4-featured-jumbotron-row {
-    margin-left: 0;
-    margin-right: 0;
-}
-
-.bootblog4-right-nav {
-    flex-direction: row;
-}
-
-.bootblog4-right-nav .nav-link {
-    padding-right: .5rem;
-    padding-left: .5rem;
-}
-
-.bootblog4-featured-text {
-    overflow: auto;
-}
-/* extend the mobile appearance to `sm`, because otherwise weird things happen */
-@media (min-width: 576px) {
-    .nbb-navbar-toggler {
-        display: block;
-    }
-}
-
-@media (max-width: 767px) {
-    .bootblog4-right-nav {
-        margin-top: 1rem;
-    }
-
-    .bootblog4-search-form-holder {
-        position: absolute;
-        top: 2.75rem;
-    }
-
-    .bootblog4-search-form-holder input.form-control {
-        width: 6rem;
-    }
-
-    .col-banner {
-        text-align: left;
-    }
-}
-
-@media (min-width: 768px) {
-    .nbb-navbar-toggler {
-        display: none;
-    }
-
-    .flex-collapse {
-        display: flex !important;
-    }
-
-    .bootblog4-search-form-holder {
-        display: block !important;
-    }
-
-    .col-banner {
-        text-align: center;
-    }
 }
 
 /* Make space around Giscus comments. */
