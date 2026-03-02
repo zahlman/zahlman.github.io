@@ -474,11 +474,22 @@ div.figure > a > img {
     margin-right: auto;
 }
 
-blockquote p, blockquote {
-  font-size: 1.25rem;
-  font-weight: 300;
-  line-height: 1.25;
+blockquote {
+    margin-left: 2em;
+    margin-right: 0.25em;
+    border-left: 4px solid var(--green);
+    padding: 0.25em;
+    /* Use transparency so that nested blockquotes stack prettily. */
+    background: rgba(from var(--text) r g b / 10%);
 }
+
+/* Indent subsequent levels less than the first. */
+blockquote blockquote {margin-left:1em;}
+
+/* Avoid space at the top and bottom of the blockquote panel, but allow
+ * space between paragraphs without having to add it explicitly. */
+blockquote :first-child {margin-top:0;}
+blockquote :last-child {margin-bottom:0;}
 
 ul.bricks > li {
     display: inline;
