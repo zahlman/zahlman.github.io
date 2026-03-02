@@ -33,61 +33,61 @@ def _set(metadata, key, value):
 
 
 # Generator handling H1 tag/date metadata.
-def _handle_marking(marking):
+def _h1_tags_marking(metadata, marking):
     key, mode = {
         '@': ('category', _set),
         '#': ('tags', _append_tuple),
         '?': ('date', _set)
     }[marking[0]]
-    return key, marking[1:], mode
+    mode(metadata, key, marking[1:])
 
 
 tag_re = re.compile(r'<.*?>')
-def _add_h1_tags(title, markings):
-    yield 'formatted_title', title, _append_small
-    yield 'title', tag_re.sub('', title), _append_title
+def _h1_tags_add(metadata, title, markings):
+    _append_small(metadata, 'formatted_title', title)
+    _append_title(metadata, 'title', tag_re.sub('', title))
     for marking in markings.split():
-        yield _handle_marking(marking)
+        _h1_tags_marking(metadata, marking)
 
 
 _h1_re = re.compile(r'^# (.*?)((?:\s+[#@?][0-9a-zA-Z-]+)*)$')
-def _h1_tags(lines):
-    in_header = True
-    for line in lines:
-        if not in_header:
-            yield line
-            continue
+def _h1_tags_main(metadata, lines):
+    # Use an explicit iterator to avoid resetting iteration state.
+    remaining_lines = iter(lines)
+    for line in remaining_lines:
         m = _h1_re.match(line)
-        if m:
-            yield from _add_h1_tags(*m.groups())
-        else:
-            in_header = False
+        if m is None:
+            break
+        _h1_tags_add(metadata, *m.groups())
+    yield from remaining_lines
 
 
 # Generator producing TOC metadata.
-def _output(change, text):
+def _toc_add_metadata(metadata, change, text):
     prefix_tag = '<ol>' if change > 0 else '</ol>'
     prefix = prefix_tag * abs(change)
+    # TODO: add <a href> tag
     text = '' if text is None else f'<li>{text.strip()}</li>'
-    return 'toc', f'{prefix}{text}', _append_plain
+    _append_plain(metadata, 'toc', f'{prefix}{text}')
 
 
-def _get_level(line):
+def _toc_parse_line(metadata, line, old_level):
     stripped = line.lstrip('#')
-    return len(line) - len(stripped), stripped
+    new_level = len(line) - len(stripped)
+    if new_level < 2: # not a TOC line.
+        return line, old_level
+    _toc_add_metadata(metadata, new_level - old_level, stripped)
+    # TODO: fix line to include <a name>
+    return line, new_level
 
 
-def _md_toc(lines):
-    yield _output(1, 'Intro') # beginning of metadata
+def _toc_main(metadata, lines):
+    _toc_add_metadata(metadata, 1, 'Intro')
     level = 2 # skip h1 "title" header level and generate fake intro header
     for line in lines:
-        yield line # data
-        new, stripped = _get_level(line)
-        if new < 2: # non-header or h1
-            continue
-        level, change = new, new - level
-        yield _output(change, stripped) # metadata
-    yield _output(1 - level, None) # finish off unclosed tags in metadata
+        line, level = _toc_parse_line(metadata, line, level)
+        yield line
+    _toc_add_metadata(metadata, 1 - level, None) # finish unclosed tags
 
 
 class ZahlblogMetadata(MetadataExtractor):
@@ -100,20 +100,10 @@ class ZahlblogMetadata(MetadataExtractor):
     supports_write = False
 
 
-    def _process_single(self, processor, lines, metadata):
-        for item in processor(lines):
-            if isinstance(item, str):
-                yield item
-            else:
-                key, value, mode = item
-                mode(metadata, key, value)
-
-
     def _process(self, source_text):
         metadata = {}
         lines = source_text.split('\n')
-        for processor in (_h1_tags, _md_toc):
-            lines = self._process_single(processor, lines, metadata)
+        lines = _toc_main(metadata, _h1_tags_main(metadata, lines))
         return metadata, '\n'.join(lines)
 
 
@@ -121,11 +111,9 @@ class ZahlblogMetadata(MetadataExtractor):
         # should "split into metadata and content (both strings)"
         # with the idea that `extract_text` can call it before
         # calling `_extract_data_from_text`.
-        # Client code basically ignores the metadata string and uses
-        # it to get the content.
-        # ... but it seems the only client code is PageCompiler#split_metadata
-        # and that isn't actually getting called. Whatever, we'll leave this
-        # in place for now.
+        # PageCompiler code uses this to get the page data,
+        # which we can effectively preprocess instead of just stripping
+        # a metadata section.
         parsed_metadata, data = self._process(source_text)
         return '', data
 
