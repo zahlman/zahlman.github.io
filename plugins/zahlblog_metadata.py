@@ -58,31 +58,44 @@ def _h1_tags_main(metadata, lines):
 
 
 # Generator producing TOC metadata.
-def _toc_add_metadata(metadata, change, text):
-    prefix_tag = '<ol>' if change > 0 else '</ol>'
-    prefix = prefix_tag * abs(change)
-    # TODO: add <a href> tag
-    text = '' if text is None else f'<li>{text.strip()}</li>'
-    _append_text(metadata, 'toc', f'{prefix}{text}')
+def _toc_next_section(metadata, section, level):
+    change = level - len(section)
+    # Should probably give some kind of warning if change > 1...
+    if change > 0:
+        _append_text(metadata, 'toc', '<ol>' * change)
+        section.extend([1] * change)
+    else:
+        _append_text(metadata, 'toc', '</ol>' * -change)
+        del section[level:]
+        section[-1] += 1
 
 
-def _toc_parse_line(metadata, line, old_level):
+def _toc_add_metadata(metadata, section, level, text):
+    _toc_next_section(metadata, section, level)
+    anchor = '.'.join(map(str, section))
+    text = f'<li><a href="#{anchor}">{text.strip()}</a></li>'
+    _append_text(metadata, 'toc', text)
+
+
+def _toc_parse_line(metadata, section, line):
     stripped = line.lstrip('#')
-    new_level = len(line) - len(stripped)
-    if new_level < 2: # not a TOC line.
-        return line, old_level
-    _toc_add_metadata(metadata, new_level - old_level, stripped)
-    # TODO: fix line to include <a name>
-    return line, new_level
+    # We need at least two #s to detect a heading, which would be level 1.
+    level = len(line) - len(stripped) - 1
+    if level >= 1:
+        _toc_add_metadata(metadata, section, level, stripped)
+        anchor = '.'.join(map(str, section))
+        hashes, text = line.split(maxsplit=1)
+        line = f'{hashes} <a name="{anchor}">{text}</a>'
+    return line
 
 
 def _toc_main(metadata, lines):
-    _toc_add_metadata(metadata, 1, 'Intro')
-    level = 2 # skip h1 "title" header level and generate fake intro header
+    section = [0]
+    _toc_add_metadata(metadata, section, 1, 'Intro')
     for line in lines:
-        line, level = _toc_parse_line(metadata, line, level)
+        line = _toc_parse_line(metadata, section, line)
         yield line
-    _toc_add_metadata(metadata, 1 - level, None) # finish unclosed tags
+    _toc_next_section(metadata, section, 1) # finish off </ol> tags
 
 
 class ZahlblogMetadata(MetadataExtractor):
