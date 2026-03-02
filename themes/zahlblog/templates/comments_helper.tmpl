@@ -2,10 +2,12 @@
 
 <%def name="comment_form(post)">
     % if not post.meta('nocomments'):
+        <hr class="giscus">
         <section class="comments hidden-print">
-        <hr style="margin-top:1rem; margin-bottom:1rem">
-        <h2>${messages("Comments")}</h2>
-        <div class="giscus" id="giscus-comments"></div>
+            <h2 id="comment-section">${messages("Comments")}</h2>
+            <div class="giscus" id="giscus-comments">
+                <noscript>Please allow JavaScript from <b>giscus.app</b> to see the comment section.</noscript>
+            </div>
         </section>
         <script src="https://giscus.app/client.js"
                 data-repo="zahlman/zahlman.github.io"
@@ -23,13 +25,14 @@
                 crossorigin="anonymous"
                 async>
         </script>
+        <hr class="giscus">
     %endif
 </%def>
 
 <%def name="commentline(post)">
     % if not post.meta('nocomments'):
         <p class="commentline">
-            <a href="${post.permalink()}#giscus-comments">Comments</a>
+            <a href="${post.permalink()}#comment-section">Comments</a>
         </p>
     % endif
 </%def>

@@ -939,3 +939,8 @@ article .metadata {
         text-align: center;
     }
 }
+
+/* Make space around Giscus comments. */
+.giscus {margin-top:1em;margin-bottom:1em;}
+
+div.giscus {border: 1px solid --var(text);}

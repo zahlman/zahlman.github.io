@@ -34,7 +34,7 @@
     ${pagination.post_navigation(post.prev_post, post.next_post)}
     ## TODO add post_helper.html_tags to this?
     ${contenthelper.post_content(post, False)}
-    <hr>
+    ## The comment form already includes an <hr>.
     ${comments.comment_form(post)}
     ${pagination.post_navigation(post.prev_post, post.next_post)}
     <br>
