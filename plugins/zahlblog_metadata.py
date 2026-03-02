@@ -90,12 +90,13 @@ def _toc_parse_line(metadata, section, line):
 
 
 def _toc_main(metadata, lines):
-    section = [0]
+    section = []
     _toc_add_metadata(metadata, section, 1, 'Intro')
     for line in lines:
         line = _toc_parse_line(metadata, section, line)
         yield line
-    _toc_next_section(metadata, section, 1) # finish off </ol> tags
+    # Close any open list tags.
+    _append_text(metadata, 'toc', '</ol>' * len(section))
 
 
 class ZahlblogMetadata(MetadataExtractor):
