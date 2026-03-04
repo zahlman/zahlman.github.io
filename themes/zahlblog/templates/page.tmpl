@@ -6,7 +6,7 @@
 <article class="post-${post.meta('type')} storypage" itemscope="itemscope" itemtype="http://schema.org/Article">
     <header>
         ## Avoid entry-name CSS here.
-        <h1 itemprop="headline name"><a href="${post.permalink()}" class="u-url">${post.title()|h}</a></h1>
+        <h1 itemprop="headline name"><a href="${post.permalink()}" class="u-url">${post.meta['en']['formatted_title']}</a></h1>
     </header>
     <div class="e-content entry-content" itemprop="articleBody text">
         ${post.text()}

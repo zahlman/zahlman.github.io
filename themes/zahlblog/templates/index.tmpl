@@ -5,10 +5,6 @@
 
 <%block name="extra_head">
     ${parent.extra_head()}
-    ## On the main index, ask the browser to prefetch the most recent post.
-    % if posts and (permalink == '/' or permalink == '/' + index_file):
-        <link rel="prefetch" href="${posts[0].permalink()}" type="text/html">
-    % endif
 </%block>
 
 <%block name="content">
