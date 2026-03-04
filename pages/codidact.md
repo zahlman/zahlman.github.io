@@ -1,8 +1,4 @@
-<!--
-.. title: Codidact
--->
-
-# An explanation of [Codidact](https://codidact.com) and my involvement with it
+# An explanation of Codidact and my involvement with it
 
 ## Description and History
 
