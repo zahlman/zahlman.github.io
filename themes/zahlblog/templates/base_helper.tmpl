@@ -107,24 +107,29 @@
 </%def>
 
 <%def name="sidebar()">
-    <p class="sidebar-heading">Search</p>
     ${search_form}
-    <p class="sidebar-heading">Posts by year</big>
-    ## Can we avoid hard-coding all of this?
-    ## We could read from navigation_links, but it would be much
-    ## nicer to have acces to the pages folder listing.
-    <ul>
+    <br>
+    <span class="sidebar-heading">Archive:</span>
+    <ul class="sidebar-list">
+        <li><a href="/tags-and-series">Tags</a></li>
+        ## Can we avoid hard-coding all of this?
+        ## We could read from navigation_links, but it would be much
+        ## nicer to have access to the pages folder listing.
+        <li><a href="/2026">2026</a></li>
         <li><a href="/2025">2025</a></li>
         <li><a href="/2024">2024</a></li>
         <li><a href="/2023">2023</a></li>
         <li><a href="/2022">2022</a></li>
     </ul>
-    <p class="sidebar-standalone"><a href="/tags-and-series">Tags</a> | <a href="/rss.xml">RSS feed</a><p>
-    <hr>
-    <p class="sidebar-heading">Info</p>
-    <ul>
-        <li><a href="/pages/about">About Me</a></li>
-        <li><a href="/pages/codidact">Codidact</a></li>
-        <li><a href="/pages/dpo">My archived posts from discuss.python.org</a></li>
+    <br>
+    <span class="sidebar-heading">Pages:</span>
+    <ul class="sidebar-list">
+        <li><a href="/rss.xml">RSS feed</a></li>
+        <li><a href="/about">About me</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/codidact">About Codidact</a></li>
+        <li><a href="/todo/projects">Public project TODO list</a></li>
+        <li><a href="/work">Hire me</a></li>
     </ul>
+    <p><small>This page is lovingly crafted and presented <a href="/nojs">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>, consider allowing JavaScript from <i>giscus.app</i>.</small></p>
 </%def>
