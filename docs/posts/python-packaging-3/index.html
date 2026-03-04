@@ -4,20 +4,18 @@
 <meta charset="utf-8">
 <meta name="description" content="">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Python packaging: Why we can't have nice things - Part 3: Premature Compilation | Zahlblog</title>
-<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
-<link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900" rel="stylesheet">
+<title>Python packaging: Why we can't have nice things — Part 3: Premature Compilation | ℤahlblog</title>
+<link href="../../assets/css/zahlblog.css" rel="stylesheet" type="text/css">
 <meta name="theme-color" content="#5670d4">
 <meta name="generator" content="Nikola (getnikola.com)">
 <link rel="alternate" type="application/rss+xml" title="RSS" hreflang="en" href="../../rss.xml">
 <link rel="canonical" href="https://zahlman.github.io/posts/python-packaging-3/">
 <link rel="icon" href="../../icon_32x32.png" sizes="32x32">
-<link rel="icon" href="../../icon_192x192.png" sizes="192x192">
 <meta name="author" content="Karl Knechtel">
 <link rel="prev" href="../leaning-in-to-my-ux/" title="Leaning IN to my U/X" type="text/html">
-<link rel="next" href="../oxidation/" title="Python Packaging 外伝１: Oxidation and Radiation - The Rise of uv in 2025" type="text/html">
-<meta property="og:site_name" content="Zahlblog">
-<meta property="og:title" content="Python packaging: Why we can't have nice things - Part 3: Premature Co">
+<link rel="next" href="../oxidation/" title="Python Packaging 外伝１: Oxidation and Radiation — The Rise of uv in 2025" type="text/html">
+<meta property="og:site_name" content="ℤahlblog">
+<meta property="og:title" content="Python packaging: Why we can't have nice things — Part 3: Premature Co">
 <meta property="og:url" content="https://zahlman.github.io/posts/python-packaging-3/">
 <meta property="og:description" content="Pip 25.0 has been out for a bit over a month now; and we now also have an official blog post about the release, as well as a 25.0.1 patch for a regression.
 Pip 25.0 has what I consider a very serious ">
@@ -31,17 +29,16 @@ Pip 25.0 has what I consider a very serious ">
 <body>
         <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
 
-        <div class="container">
-            <header class="blog-header py-3"><div class="row nbb-header align-items-center">
-        <div class="col-md-0 col-xs-2 col-sm-2" style="width: auto;">
-            <button class="navbar-toggler navbar-light bg-light nbb-navbar-toggler" type="button" data-toggle="collapse" data-target=".bs-nav-collapsible" aria-controls="zb-sidebar" aria-expanded="true" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <div class="container" id="header">
+            <header class="blog-header"><div class="row nbb-header align-items-center">
+        <div class="col-hamburger">
         </div>
-        <div class="col-md-12 col-xs-10 col-sm-10 bootblog4-brand" style="width: auto;">
-            <a class="navbar-brand blog-header-logo text-dark" href="../../">
-            <span id="blog-title">Zahlblog</span>
+        <div class="col-banner">
+            <a class="blog-header-logo text-dark" href="../../">
+            <span id="blog-title">ℤahlblog</span>
             </a>
+        </div>
+        <div class="col-hamburger">
         </div>
     </div>
 
@@ -49,34 +46,76 @@ Pip 25.0 has what I consider a very serious ">
 </div>
 
         <div class="container" id="content" role="main">
+            <div class="blog-header-spacer"></div>
             <div class="body-content">
                 <div class="row">
-                    <aside id="zb-sidebar" class="col-md-4 blog-sidebar bs-nav-collapsible collapse show"><p class="sidebar-heading">Search</p>
-    
-<!-- DuckDuckGo custom search -->
-<form method="get" id="search" action="https://duckduckgo.com/" class="navbar-form pull-left">
+                    <aside id="zb-sidebar" class="column col-sidebar blog-sidebar bs-nav-collapsible collapse show"><!-- DuckDuckGo custom search --><form method="get" id="search" action="https://duckduckgo.com/" class="navbar-form pull-left">
 <img src="https://duckduckgo.com/assets/logo_header.v109.svg" width="28" height="28"><input type="hidden" name="sites" value="https://zahlman.github.io/"><input type="hidden" name="k8" value="#444444"><input type="hidden" name="k9" value="#D51920"><input type="hidden" name="kt" value="h"><input type="text" name="q" maxlength="255" placeholder="Search…" class="span2" style="margin-top:4px;margin-left:4px;"><input type="submit" value="DuckDuckGo Search" style="visibility: hidden;">
 </form>
 <!-- End of custom search -->
 
-    <p class="sidebar-heading">Posts by year
-    </p>
-<ul>
-<li><a href="../../2025">2025</a></li>
+    <br><span class="sidebar-heading">Archive:</span>
+    <ul class="sidebar-list">
+<li><a href="../../tags-and-series">Tags</a></li>
+        <li><a href="../../2026">2026</a></li>
+        <li><a href="../../2025">2025</a></li>
         <li><a href="../../2024">2024</a></li>
         <li><a href="../../2023">2023</a></li>
         <li><a href="../../2022">2022</a></li>
     </ul>
-<p class="sidebar-standalone"><a href="../../tags-and-series">Tags</a> | <a href="../../rss.xml">RSS feed</a></p>
-<p>
-    </p>
-<hr>
-<p class="sidebar-heading">Info</p>
-    <ul>
-<li><a href="../../pages/about">About Me</a></li>
-        <li><a href="../../pages/codidact">Codidact</a></li>
-        <li><a href="../../pages/dpo">My archived posts from discuss.python.org</a></li>
-    </ul></aside><div class="col-md-8 blog-main">
+<br><span class="sidebar-heading">Pages:</span>
+    <ul class="sidebar-list">
+<li><a href="../../rss.xml">RSS feed</a></li>
+        <li><a href="../../about">About me</a></li>
+        <li><a href="../../codidact">About Codidact</a></li>
+        <li><a href="../../todo/projects">Public project TODO list</a></li>
+        <li><a href="../../work">Hire me</a></li>
+    </ul>
+<p class="sidebar-heading">Table of Contents</p>
+            <ol>
+<li><a href="#1">Intro</a></li>
+<li><a href="#2">Meta</a></li>
+<li><a href="#3">Description and Demonstration</a></li>
+<li><a href="#4">It Can Happen to You</a></li>
+<li><a href="#5">Let's Make Things Silly</a></li>
+<li><a href="#6">The Big Reveal</a></li>
+<li><a href="#7">In the End, it Doesn't Even Matter</a></li>
+<li><a href="#8">History</a></li>
+<ol>
+<li><a href="#8.1">October 2009</a></li>
+<li><a href="#8.2">July 2011</a></li>
+<li><a href="#8.3">January 2012</a></li>
+<li><a href="#8.4">February 2012</a></li>
+<li><a href="#8.5">September 2012</a></li>
+<li><a href="#8.6">December 2013</a></li>
+<li><a href="#8.7">June 2014</a></li>
+<li><a href="#8.8">April 2015</a></li>
+<li><a href="#8.9">January 2016</a></li>
+<li><a href="#8.10">November 2016</a></li>
+<li><a href="#8.11">February 2017</a></li>
+<li><a href="#8.12">May 2017</a></li>
+<li><a href="#8.13">June 2017</a></li>
+<li><a href="#8.14">March 2018</a></li>
+<li><a href="#8.15">November 2019</a></li>
+<li><a href="#8.16">April 2020</a></li>
+<li><a href="#8.17">June 2020</a></li>
+<li><a href="#8.18">July 2020</a></li>
+<li><a href="#8.19">August 2020</a></li>
+<li><a href="#8.20">September 2020</a></li>
+<li><a href="#8.21">October 2020</a></li>
+<li><a href="#8.22">December 2020</a></li>
+<li><a href="#8.23">March 2021</a></li>
+<li><a href="#8.24">July 2021</a></li>
+<li><a href="#8.25">October 2021</a></li>
+<li><a href="#8.26">August 2022</a></li>
+<li><a href="#8.27">September 2022</a></li>
+<li><a href="#8.28">April 2024</a></li>
+<li><a href="#8.29">June 2024</a></li>
+</ol>
+</ol>
+<p><small>This page is lovingly crafted and presented <a href="../../nojs">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>, consider allowing JavaScript from <i>giscus.app</i>.</small></p>
+
+                    </aside><div class="column col-main blog-main">
                         
     
         <h1 class="p-name">
@@ -125,7 +164,7 @@ Pip 25.0 has what I consider a very serious ">
 
                 
         <p class="commentline">
-            <a href="#giscus-comments">Comments</a>
+            <a href="#comment-section">Comments</a>
         </p>
 
             </div>
@@ -151,11 +190,11 @@ Pip 25.0 has what I consider a very serious ">
 <p>Please enjoy my detailed analysis below.</p>
 <!-- END_TEASER -->
 
-<h2>Meta</h2>
+<h2><a name="2">Meta</a></h2>
 <p>
 <a href="https://hits.sh/zahlman.github.io+python-packaging-3/"><img alt="Hits (powered by hits.sh)" src="https://hits.sh/zahlman.github.io+python-packaging-3.svg?view=today-total&amp;label=Hits+%28powered+by+hits.sh%29&amp;color=02b983"></a>
 </p>
-<h2>Description and Demonstration</h2>
+<h2><a name="3">Description and Demonstration</a></h2>
 <p>Let's say you want to install a package from PyPI that you aren't sure about. (For the purpose of this hypothetical, we'll use the <a href="https://pypi.org/project/issue7325"><code>issue7325</code></a> package that was created specifically for one of the many bug reports made about the general problem.)</p>
 <p>Sure, the PyPI team strives to keep malware off the system, and there are plenty of eyes on big-name projects all the time; but nothing is guaranteed in this life.</p>
 <p>You might suppose that you could just inspect the Python code before you ever try running (or <code>import</code>ing) it, but that's only safe for a pure-Python wheel. If the project depends on a compiled C library, for example, then you won't be able to inspect it in a wheel (even if the wheel includes <code>.c</code> source code files, you can't verify that the compiled code actually corresponds to it). And if you install from an sdist, of course, Pip will try to build the package for you automatically, and you've heard (correctly) that this can run arbitrary code.</p>
@@ -184,7 +223,7 @@ Pip 25.0 has what I consider a very serious ">
 </pre></div>
 
 <p>(Here, <code>"0.1"</code> is the version; the <code>urls</code> array in the JSON data includes any sdists or wheels for that release in arbitrary order. Automation is left as an exercise.)</p>
-<h2>It Can Happen to You</h2>
+<h2><a name="4">It Can Happen to You</a></h2>
 <p>I first noticed this issue as a result of a friend showing me a blog post from 2022 titled <a href="https://moyix.blogspot.com/2022/09/someones-been-messing-with-my-subnormals.html">Someone’s Been Messing With My Subnormals!</a>. Ostensibly, it's not about Pip at all. It's rather about what can happen to floating-point math in your Python program when C extensions are compiled a certain way and then included in the project, however indirectly. Specifically: there's a compiler option <code>--ffast-math</code> supported by both GCC and clang, which indirectly causes the compiled code to mess with global process state, which changes the behaviour of <a href="https://en.wikipedia.org/wiki/Subnormal_number">"subnormal"</a> floating-point values. I think I have a reasonably good understanding of the technical details involved in this -- but they don't normally concern me, so I don't spend a lot of time thinking about them.</p>
 <p>So why am I bringing this up, you ask? Well, it turns out that this story has a buried lede. Because the floating-point math problem involves <em>global</em> process state, you can trigger it simply by having specific dependencies - even transitively - in your project. In order to verify how widespread the problem is, and figure out which packages most commonly cause downstream problems, the author determined that it would be necessary to examine <em>every</em> package on PyPI. And because of how poorly the ecosystem handles package metadata (more on that another time), the natural way to do a properly <em>thorough</em> job of that would be to <em>download</em> every package, and then try to scrape metadata out of them (which might be represented a few different ways - depending on whether a wheel is available, and whether the package includes <code>pyproject.toml</code> and/or <code>PKG-INFO</code> per modern standards).</p>
 <p>And, well, that's where all hell broke loose:</p>
@@ -206,7 +245,7 @@ Pip 25.0 has what I consider a very serious ">
 <p>Again: <strong>do not use Pip to download sdists for examination. Instead, go to the <a href="https://www.pypi.org">actual PyPI website</a>, find the page for the package you want, optionally choose a version from the "Release history" (manually determining what version you want), and choose the "Download files" option; or use the JSON API.</strong></p>
 <p>I don't know of any official, ready-made, secure automation for using the JSON API for this task. If you decide to implement a solution, please share and promote it.</p>
 <p>Using the website interface is also, arguably, the best way to protect yourself against typo-squatters and other malware packages - on top of the PyPI maintenance team's own attempts to remove those projects.</p>
-<h2>Let's Make Things Silly</h2>
+<h2><a name="5">Let's Make Things Silly</a></h2>
 <p>While I'm thankful to <a href="https://pypi.org/user/wim.glenn/">Wim Jeantine-Glenn</a> for creating an example (for Pip issue 7325) that demonstrates the problem in a reasonably realistic (but minimal) way, in my opinion it really doesn't show off how absurd this all is.</p>
 <p>With that in mind, I prepared the following Bash script you can use to reproduce the problem on Linux - quickly (less than a second on my 10-year-old machine), directly and <em>without an Internet connection</em>. All you need is for <code>pip</code> to refer to a working copy of Pip. It's also written to highlight many things that might otherwise not be obvious about the nature of the problem.</p>
 <div class="code"><pre class="code literal-block"><span class="ch">#!/bin/bash</span>
@@ -289,7 +328,7 @@ rm<span class="w"> </span>-r<span class="w"> </span>demo-0.1.0/<span class="w"> 
 <p>It does this even though we explicitly told it that we don't want to obtain any project dependencies (<code>--no-deps</code>). (The <code>--no-build-isolation</code> flag is more just for entertainment. It's perfectly valid to include this flag for <code>pip download</code> and that it does something meaningful - although not <em>relevant</em> to the demo. Normally, when Pip starts a build process, it would create a temporary venv for it, and install <em>the build system's</em> dependencies there - along with the build system itself, if not included. Since we include our fake "build system" and it has no dependencies of its own, we save some time by asking Pip to just build in the current environment. This build system isolation, by the way, often results in needing an Internet connection to build projects even though you already have everything necessary installed - a topic for another day.)</p>
 <p>It does this with every version of Pip that's compatible with currently supported versions of Python, and would do it with much older versions as well - going back for almost the entire history of Pip, adjusting for UI tweaks and changes to standards made along the way.</p>
 <p>It does this even though we follow every modern packaging standard to the letter. Including some updates that were <em>specifically</em> intended to facilitate Pip in avoiding unnecessary builds of this sort.</p>
-<h2>The Big Reveal</h2>
+<h2><a name="6">The Big Reveal</a></h2>
 <p>Dear reader, can you guess <em>why</em>, exactly, Pip is starting this build process, and running arbitrary code without oversight? I've made some vague allusions to it already, but you might still never guess.</p>
 <p>It's so that Pip can <strong>make sure that the name and version metadata that you'd get from building the project, match what you requested</strong>.</p>
 <p>Yes, really.</p>
@@ -310,7 +349,7 @@ rm<span class="w"> </span>-r<span class="w"> </span>demo-0.1.0/<span class="w"> 
 </blockquote>
 <p>(Just to emphasize: PEP 625 standardizes a <em>file naming convention</em>. It took <em>over two years</em> to approve, and <em>almost four years in total</em> to see its final implementation in Setuptools - never mind any other build backends. And Pip <em>still</em> isn't able to take advantage of it, half a year after that.)</p>
 <p>Besides, if you're "downloading" a local file, then surely you shouldn't need to check the name and version like this. If you're asking to get a file from PyPI (or another index), meanwhile, you're already requesting it by name and version - and it should be the index's responsibility to ensure that it gives you the right file. Even if you don't trust the index (why are you using it, then?), nothing in the Pip command we're using actually <em>asks</em> to verify that the download correctly represents the name and version requested.</p>
-<h2>In the End, it Doesn't Even Matter</h2>
+<h2><a name="7">In the End, it Doesn't Even Matter</a></h2>
 <p>Let's try this another way. Like I said, all of this name and version info is supposed to match up. But what if it doesn't? Of course, it's not very interesting if we intentionally break the build process like before, so to demonstrate, we'll need a setup that can actually create a valid wheel.</p>
 <p>To do this, I'll specify <a href="https://flit.pypa.io/">Flit</a>'s build backend, <code>flit-core</code>, as the one to use. (It's available separately; you don't need the Flit tool suite installed to use it.)</p>
 <p>Here's the modified script:</p>
@@ -377,54 +416,54 @@ rm<span class="w"> </span>-r<span class="w"> </span>demo_a-0.1.0/<span class="w"
 <p>Notably, though, the file names aren't used: <code>flit-core</code> can't see the name of the original tarball, nor the name of the top-level folder in that tarball - following the standard, the build system is given already-unpacked source, and runs within that directory. Although the information in these filenames is supposed to be reliable following PEP 625, not only does Pip not use it, but the build backend <em>can't</em> use it (because the build <em>front</em>end doesn't <em>provide</em> it).</p>
 <p>But the real reason I'm showing you this, of course, is because <strong>Pip doesn't report any error</strong>. Pip receives an sdist with all sorts of contradictory information, goes out of its way to invoke <code>flit-core</code> to build a wheel, gets a wheel for a <code>demo-b</code> package that doesn't match the original filename... <em>and then it doesn't care</em>. This result is, apparently, a "successful download". Oh, and that wheel is ultimately discarded - it doesn't show up in <code>pip cache list</code> afterward. Ultimately, the result of all that work was just to make the output say <code>Successfully downloaded demo-b</code> rather than <code>Successfully downloaded demo_d</code>. (Of course, <code>demo-d</code> and <code>demo_d</code> are both valid distribution names, so the filename doesn't unambiguously represent the distribution name.)</p>
 <p>(But considering that <em>we already had the file</em>, would it be any less ridiculous for Pip to say the download was <em>un</em>successful?)</p>
-<h2>History</h2>
+<h2><a name="8">History</a></h2>
 <p>When I started writing this post, I knew that this issue had existed for a long time, but I wasn't completely sure when it had been introduced. I did know that PyPI hosts versions of Pip going all the way back to <a href="https://pypi.org/project/pip/0.2/">0.2</a>, which is the first to bear the name "Pip" (having been <a href="https://en.wikipedia.org/wiki/Pip_%28package_manage%29#History">originally named</a> "pyinstall"). Since I was lagging behind on editing, I decided I might as well do a bit more research. With some difficulty (and perhaps a story for another time), I managed to set up Pip 0.2 in a separate environment for testing.</p>
 <p>Of course, it requires Python 2.x, and the command syntax has changed over the years, and so have the packaging standards. And in those days, Pip explicitly had Setuptools as a dependency.</p>
 <p>But I did eventually manage to create a compatible test project (with actually a surprisingly recent version of Setuptools), and try out a "download" using <code>pip install --no-install</code> (yes, that really was the syntax, to "Download and unpack all packages, but don't actually install them".</p>
 <p>And just as I expected, the "download" and "unpack" process would still "build" the project separately, and therefore run arbitrary code from <code>setup.py</code>.</p>
 <p>So there you have it - the problem has existed for Pip's entire history, over 16 years.</p>
 <p>Just to round things off, I've assembled a timeline of relevant events, thus:</p>
-<h3>October 2009</h3>
+<h3><a name="8.1">October 2009</a></h3>
 <p><a href="https://pip.pypa.io/en/stable/news/#v0-5">Version 0.5 adds</a> the <code>--no-deps</code> and <code>--download</code> flags for <code>pip install</code>. The <code>--download</code> flag actually specifies a directory where downloads should be put (the canonical name is <code>--download-dir</code> per the changelog), but it implies <code>--no-install</code> when set. (Given the wording in future bug reports, one would be forgiven for assuming that the feature of downloading without full installation was added here, but it wasn't.)</p>
-<h3>July 2011</h3>
+<h3><a name="8.2">July 2011</a></h3>
 <p>It's reported in <a href="https://github.com/pypa/pip/issues/315">Pip issue 315</a> that <code>pip install --download</code> won't download dependencies, even <em>without</em> specifying <code>--no-deps</code>. (The <code>--download</code> flag for <code>pip install</code> was available since at least 0.6, and <code>--no-deps</code> since 0.5; but the earliest versions are not dated in the changelog, and there's no clear indication of exactly when the download feature was added. PyPI doesn't )</p>
-<h3>January 2012</h3>
+<h3><a name="8.3">January 2012</a></h3>
 <p>It's pointed out in <a href="https://github.com/pypa/pip/issues/425">Pip issue 425</a> that Pip runs arbitrary code from <code>setup.py</code> in a separate context - the risk of the connection to PyPI being spoofed. (In those days, SSL and HTTPS were not nearly so plug-and-play as they are now.)</p>
-<h3>February 2012</h3>
+<h3><a name="8.4">February 2012</a></h3>
 <p><a href="https://pip.pypa.io/en/stable/news/#v1-1">Pip v1.1 is released</a>, fixing the issue reported in July 2011.</p>
-<h3>September 2012</h3>
+<h3><a name="8.5">September 2012</a></h3>
 <p><a href="https://github.com/pypa/pip/issues/661">Pip issue 661</a> is the first I can find that directly describes the problem. The issue was deemed a problem with the <code>setup.py</code> of the to-be-downloaded package, added to that package's issue tracker almost two years later, and finally closed in 2017 after no further commentary. A salient comment:</p>
 <blockquote>
 <p>The root problem here is that Python packaging does not yet have static metadata, and thus requires running <code>setup.py</code> to even acquire metadata about a package; to make sure it is actually the right project name and version, to find out what dependencies it has, etc. And projects like psycopg2 or scipy that have build dependencies are not careful to make it possible to get that metadata out of <code>setup.py</code> if you don't have all the build dependencies present on your system, because they primarily think of setup.py as intended for actual installation.</p>
 </blockquote>
 <p>(This issue with build dependencies causing <code>setup.py</code> to fail was a major part of the motivation for introducing <code>pyproject.toml</code>.)</p>
-<h3>December 2013</h3>
+<h3><a name="8.6">December 2013</a></h3>
 <p><a href="https://github.com/pypa/pip/issues/1374">Pip issue 1374</a> is another similar report. A distinction is drawn between building the package vs. running <code>setup.py egg_info</code> (not meaningful with modern <code>pyproject.toml</code>-based builds), which in principle is only supposed to figure out the metadata but in practical terms might invoke compilers for C code etc. anyway. The explanation is offered that "This is necessary to extract dependency information in order to download any dependencies."; everyone apparently overlooks that <code>--no-deps</code> has no effect on this behaviour.</p>
-<h3>June 2014</h3>
+<h3><a name="8.7">June 2014</a></h3>
 <p><a href="https://github.com/pypa/pip/issues/1884">Pip issue 1884</a>, "Avoid generating metadata in <code>pip download --no-deps ...</code>" (as it's currently titled), is opened. This seems to have become the canonical version of the bug report (others are closed as duplicates of it). The first reply offers a choice quote:</p>
 <blockquote>
 <p>It's an unfortunate fact of the Python packaging ecosystem that anything related to packaging always involves arbitrary code execution (referring to <code>setup.py</code>).</p>
 </blockquote>
 <p>(This was before wheels existed, of course, so that would have been even more true.)</p>
 <p>There are several later duplicates of the issue - not all of them recognized and marked as such. For example, <a href="https://github.com/pypa/pip/issues/2103">issue 2103</a> wasn't marked as a duplicate.</p>
-<h3>April 2015</h3>
+<h3><a name="8.8">April 2015</a></h3>
 <p><a href="https://github.com/pypa/pip/issues/2643">The original proposal</a> is made for the <code>pip download</code> command that will be added in Pip 8.0.0, as issue 2643.</p>
-<h3>January 2016</h3>
+<h3><a name="8.9">January 2016</a></h3>
 <p><a href="https://pip.pypa.io/en/stable/news/#v8-0-0">Pip v8.0.0 is released</a>, deprecating <code>pip install --download</code> in favour of the newly added <code>pip download</code>.</p>
-<h3>November 2016</h3>
+<h3><a name="8.10">November 2016</a></h3>
 <p><a href="https://pip.pypa.io/en/stable/news/#v9-0-0">Pip v9.0.0 is released</a>, adding a <code>--platform</code> flag for <code>pip download</code>. This has a bug whereby specifying a platform only works with wheels and errors out unless wheels are demanded. But in a way, this accidentally, partially, temporarily fixes the main issue.</p>
-<h3>February 2017</h3>
+<h3><a name="8.11">February 2017</a></h3>
 <p><a href="https://github.com/pypa/pip/issues/4289">Pip issue 4289</a>, 'Issue with "pip download --platform" semantics', is opened, reporting the (undocumented) restriction mentioned above.</p>
-<h3>May 2017</h3>
+<h3><a name="8.12">May 2017</a></h3>
 <p>Some comments on issue 4289 propose that it shouldn't be necessary to run <code>setup.py</code> when using <code>pip download --no-deps</code>.</p>
-<h3>June 2017</h3>
+<h3><a name="8.13">June 2017</a></h3>
 <p>A proposal is made to close issue 1884 because the <code>pip install --download</code> command syntax no longer exists. In fact, this syntax has only been deprecated, and it's pointed out that the problem still exists with <code>pip download</code>, so the issue isn't closed.</p>
-<h3>March 2018</h3>
+<h3><a name="8.14">March 2018</a></h3>
 <p><a href="https://pip.pypa.io/en/stable/news/#b1-2018-03-31">Pip v10.0.0.b1 is released</a>, fixing issue 4289 (and thereby revealing the main problem again for some users). The deprecated <code>pip install --download</code> is also removed, along with the completely nonsensical ability to specify <code>pip download --editable</code>.</p>
-<h3>November 2019</h3>
+<h3><a name="8.15">November 2019</a></h3>
 <p>The title of issue 1884 is edited for the first time, to reflect the command syntax change from <code>pip install --download</code> to <code>pip download</code>. (This is almost four years after the new command was actually implemented.)</p>
 <p><a href="https://github.com/pypa/pip/issues/7325">Pip issue 7325</a>, 'Disallow execution of setup.py when "pip download --no-deps someproject"', is opened.</p>
-<h3>April 2020</h3>
+<h3><a name="8.16">April 2020</a></h3>
 <p><a href="https://github.com/pypa/pip/issues/7995">Pip issue 7995</a>, "<code>pip download --no-deps --no-binary</code> does some unwanted build steps" is opened. A choice quote:</p>
 <blockquote>
 <blockquote>
@@ -433,11 +472,11 @@ rm<span class="w"> </span>-r<span class="w"> </span>demo_a-0.1.0/<span class="w"
 <p>No, pip is just not smart enough to not do it. The “problem” here is that <code>pip download</code> simply reuses code from <code>pip install</code> and just skips the actual install part.</p>
 </blockquote>
 <p>Meanwhile, a workaround is offered on issue 1884, but it turns out not to work in current versions of Pip.</p>
-<h3>June 2020</h3>
+<h3><a name="8.17">June 2020</a></h3>
 <p><a href="https://github.com/pypa/pip/issues/8387">Pip issue 8387</a>, "Using pip download to fetch package sources seems to trigger building wheels for some packages.", is opened on the Pip bug tracker. This is another duplicate, but it notably reveals the fact that <code>setup.py egg_info</code> is run when <code>--no-use-pep517</code> is passed to <code>pip download</code>. (Again, one may wonder why a download command is accepting options that control the build process; the obvious answer is that the UI <em>explicitly provides for</em> the expectation that the project will be built even though only a download is requested.)</p>
-<h3>July 2020</h3>
+<h3><a name="8.18">July 2020</a></h3>
 <p>PEP 625, <a href="https://peps.python.org/pep-0625/">"Filename of a Source Distribution"</a>, is created. The proposal is supposed to standardize the filenames used for sdists, following existing common-but-not-guaranteed practices, such that Pip could reliably determine the project name and version from the filename. It will take over two years for this proposal to be accepted.</p>
-<h3>August 2020</h3>
+<h3><a name="8.19">August 2020</a></h3>
 <p>Relevant commentary on issue 1884, with links to additional discussion on the Python Discourse forum:</p>
 <blockquote>
 <p>The root problem is that <a href="https://discuss.python.org/t/why-isnt-source-distribution-metadata-trustworthy-can-we-make-it-so/2620">source distribution metadata is not trustworthy</a>, and <a href="https://discuss.python.org/t/pip-download-just-the-source-packages-no-building-no-metadata-etc/4651">it’s difficult to avoid building metadata sinnce pip needs to check for package integrity</a>. The thing we really need to do before any of this can reasonably happen is to have standardisation on essential sdist metadata (namely package name and version) somehow. There has been efforts on this; feel free to contribute to them.</p>
@@ -460,13 +499,13 @@ rm<span class="w"> </span>-r<span class="w"> </span>demo_a-0.1.0/<span class="w"
 </blockquote>
 <p><em>[no response]</em></p>
 </blockquote>
-<h3>September 2020</h3>
+<h3><a name="8.20">September 2020</a></h3>
 <p><a href="https://github.com/pypa/pip/issues/8850">Pip issue 8850</a>, "<code>pip download --no-deps</code> runs <code>setup.py egg_info</code> unnecessarily and fails", is opened. Notably, the name of the <a href="https://setuptools.pypa.io/en/latest/deprecated/commands.html#egg-info-create-egg-metadata-and-set-build-tags"><code>egg_info</code> subcommand</a> refers to the long-outdated "egg" format for packages; Pip still supports this (but at least it's <em>deprecated</em>... since 23.2... on Python 3.11 and up... and there may still be binary distribution formats that use the corresponding <code>.egg-info</code> metadata format). This report was dismissed as a bug in the package (which was trying to use undocumented internals of Pip in its <code>setup.py</code> logic).</p>
-<h3>October 2020</h3>
+<h3><a name="8.21">October 2020</a></h3>
 <p>PEP 643, <a href="https://peps.python.org/pep-0643/">"Metadata for Package Source Distributions"</a> describes version 2.2 of the core metadata (i.e. <code>PKG-INFO</code>) standard. According to this standard, the <code>Name</code> and <code>Version</code> of the project MUST NOT be marked as <code>dynamic</code> in an sdist, and consequently the values for these in the corresponding wheel MUST match.</p>
-<h3>December 2020</h3>
+<h3><a name="8.22">December 2020</a></h3>
 <p>It is <a href="https://github.com/pypa/pip/issues/1884#issuecomment-745568242">discovered and reported on issue 1884</a> that the demand for unnecessary metadata may have to do with the resolver. Pull requests <a href="https://github.com/pypa/pip/pull/9305">9305</a> and <a href="https://github.com/pypa/pip/pull/9311">9311</a> are created accordingly, but ultimately go nowhere. (This appears to explain the problem with the workaround offered in April.)</p>
-<h3>March 2021</h3>
+<h3><a name="8.23">March 2021</a></h3>
 <p><a href="https://github.com/pypa/pip/issues/9701">Pip issue 9701</a>, "pip download --no-deps tries to use PEP517 so badly it is not usable to download stuff", is opened. We get this choice quote:</p>
 <blockquote>
 <p>The problem is that the only way to be sure that a sdist actually provides the version you specify is to build it. Yes, we could rely on the sdist filename, but it's not technically reliable, and we'd need to special-case stuff to make it work.</p>
@@ -490,33 +529,35 @@ rm<span class="w"> </span>-r<span class="w"> </span>demo_a-0.1.0/<span class="w"
 <p>This "pass all the needed context" language appears to refer to the December 2020 discovery. There's also a reference to <a href="https://github.com/pypa/pip/issues/6607">issue 6607</a>, "Build Logic Refactor", from June 2019, which proposes some cleanups for that context chain.</p>
 <p>(Again, the complaints made on issue 1884 in August 2020 are not addressed.)</p>
 <p>Finally the issue was (understandably) duped to 7995.</p>
-<h3>July 2021</h3>
+<h3><a name="8.24">July 2021</a></h3>
 <p>Pip issues 7995 (originally specifically about <code>pyproject.toml</code> based builds) and 1884 (originally specifically about <code>setup.py</code> based builds) are consolidated.</p>
-<h3>October 2021</h3>
+<h3><a name="8.25">October 2021</a></h3>
 <p>An interesting comment from issue 1884:</p>
 <blockquote>
 <p>Apologies, I got confused between PEP 621 (Storing project metadata in pyproject.toml) and PEP 643 (Metadata for Package Source Distributions). PEP 621 is irrelevant here, as tools should not read metadata from pyproject.toml. Reading metadata from a sdist via PEP 643 would be useful, and is valid, though. While I guess it's tempting to assume that pip can read pyproject.toml and if it finds PEP 621 data, then use it, it would be wrong because there's no guarantee that the backend supports PEP 621, so there's no reason to believe that the metadata in the generated wheel/sdist would bear any relationship to the PEP 621 data.</p>
 </blockquote>
-<h3>August 2022</h3>
+<h3><a name="8.26">August 2022</a></h3>
 <p>Issue 1884 is locked, with the comment:</p>
 <blockquote>
 <p>...an easy way to restart discussion is if someone creates a PR with a suggested solution 🙂</p>
 </blockquote>
-<h3>September 2022</h3>
+<h3><a name="8.27">September 2022</a></h3>
 <p>PEP 625 is accepted.</p>
 <p><a href="https://github.com/pypa/setuptools/issues/3593">Setuptools issue 3593</a>, "[FR] Implement PEP 625 - File Name of a Source Distribution", is opened.</p>
-<h3>April 2024</h3>
+<h3><a name="8.28">April 2024</a></h3>
 <p>Setuptools issue 3593 is closed and then promptly reopened due to confusion over "trailing zeros" in version numbers (e.g. a version number like <code>1.0.0</code> being normalized to <code>1</code>).</p>
-<h3>June 2024</h3>
+<h3><a name="8.29">June 2024</a></h3>
 <p>Setuptools issue 3593 <a href="https://github.com/pypa/setuptools/pull/4434">is properly closed again, fixed by PR 4434</a> - although there is additional discussion in the meantime of other backwards compatibility issues which may not have been addressed.</p>
 <p><br></p>
         </div>
-    </article><hr>
-<section class="comments hidden-print"><hr style="margin-top:1rem; margin-bottom:1rem">
-<h2>Comments</h2>
-        <div class="giscus" id="giscus-comments"></div>
+    </article><hr class="giscus">
+<section class="comments hidden-print"><h2 id="comment-section">Comments</h2>
+            <div class="giscus" id="giscus-comments">
+                <noscript>Please allow JavaScript from <b>giscus.app</b> to see the comment section.</noscript>
+            </div>
         </section><script src="https://giscus.app/client.js" data-repo="zahlman/zahlman.github.io" data-repo-id="R_kgDOG78NTA" data-category="Announcements" data-category-id="DIC_kwDOG78NTM4ClvWS" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async>
-        </script><nav aria-label="Post navigation"><ul class="pager hidden-print">
+        </script><hr class="giscus">
+<nav aria-label="Post navigation"><ul class="pager hidden-print">
 <li class="previous">
         <a href="../oxidation/" class="page-link" aria-label="Next post (December 31, 2025)">
                 <span aria-hidden="true">« Next post (December 31, 2025)</span>

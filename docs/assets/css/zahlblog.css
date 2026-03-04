@@ -1,67 +1,404 @@
-/* stylelint-disable selector-list-comma-newline-after */
+/* Important stuff taken or adapted from bootstrap. */
+
+/* Make the box model work properly. */
+*,::after,::before { box-sizing:border-box }
+
+/* Centers everything within the flex. */
+.align-items-center {
+    -ms-flex-align:center!important;
+    align-items:center!important;
+}
+
+/* For now, just use a single container class. */
+.container {
+    width:100%;
+    padding-right:15px;
+    padding-left:15px;
+    margin-right:auto;
+    margin-left:auto
+}
+/* The "hamburger" width refers to what used to be the flex column used
+ * to lay out a hamburger-icon menu for mobile specifically.
+ * The current design has a column reserved on both sides, which will
+ * work the same way on all layouts, containing a layout switcher (left)
+ * and theme switcher (right).
+ *
+ * For now, sidebar is always full width (so main content appears underneath)
+ * on narrow layouts, and 1/3 width (main content 2/3, side by side) otherwise.
+ * */
+:root {
+    --sidebar-width: 100%;
+    --main-width: 100%;
+    --hamburger-width: calc(100% / 6);
+    --banner-width: calc(100% - 2 * var(--hamburger-width));
+}
+@media (min-width:768px) {
+    :root {
+        --sidebar-width: calc(100% / 3);
+        --main-width: calc(100% - var(--sidebar-width));
+    }
+}
+@media (min-width:576px) { /* sm */
+    .container {max-width:540px};
+}
+@media (min-width:768px) { /* md */
+    .container {max-width:720px};
+}
+@media (min-width:992px) { .container {max-width:960px} } /* lg */
+@media (min-width:1200px) { .container {max-width:1140px} } /* xl */
+.container {
+    --hamburger-size: 0 0 var(--hamburger-width);
+    --banner-size: 0 0 var(--banner-width);
+    --sidebar-size: 0 0 var(--sidebar-width);
+    --main-size: 0 0 var(--main-width);
+}
+
+/* the display:flex is important here for children. */
+.row {
+    display:-ms-flexbox;
+    display:flex;
+    -ms-flex-wrap:wrap;
+    flex-wrap:wrap;
+    margin-right:-15px;
+    margin-left:-15px
+}
+
+/* Adapted and greatly simplified to use only the column types we need. */
+.column {
+    position:relative;
+    width:100%;
+    padding-right:15px;
+    padding-left:15px
+}
+
+.col-main {
+    -ms-flex:var(--main-size);
+    flex:var(--main-size);
+    max-width:var(--main-width)
+}
+
+/* TODO re: sidebar scrolling, see:
+ * https://stackoverflow.com/questions/21515042 */
+.col-sidebar {
+    -ms-flex:var(--sidebar-size);
+    flex:var(--sidebar-size);
+    max-width:var(--sidebar-width)
+}
+
+.col-banner {
+    -ms-flex:var(--banner-size);
+    flex:var(--banner-size);
+    max-width:var(--banner-width);
+    text-align: center;
+}
+
+.col-hamburger {
+    -ms-flex:var(--hamburger-size);
+    flex:var(--hamburger-size);
+    max-width:var(--hamburger-width)
+}
+
+/* Light and dark mode. */
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg:#f8f9fa;
+        --text:#343a40;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg:#121416;
+        --text:#cbd3da;
+    }
+}
+
+/* Colours derived from the background and text colour settings. */
+:root {
+    background-color:var(--bg);
+    color:var(--text);
+    /* Shading between the text colour and background colour. */
+    --faded-1: color-mix(in srgb-linear, var(--text) 90%, var(--bg) 10%);
+    --faded-2: color-mix(in srgb-linear, var(--text) 80%, var(--bg) 20%);
+    --faded-3: color-mix(in srgb-linear, var(--text) 70%, var(--bg) 30%);
+    --faded-4: color-mix(in srgb-linear, var(--text) 60%, var(--bg) 40%);
+    --grey: color-mix(in srgb-linear, var(--text) 50%, var(--bg) 50%);
+    --shaded-4: color-mix(in srgb-linear, var(--text) 40%, var(--bg) 60%);
+    --shaded-3: color-mix(in srgb-linear, var(--text) 30%, var(--bg) 70%);
+    --shaded-2: color-mix(in srgb-linear, var(--text) 20%, var(--bg) 80%);
+    --shaded-1: color-mix(in srgb-linear, var(--text) 10%, var(--bg) 90%);
+    /* Theme blue and green: nearly as light/dark as text, intense. */
+    --green: oklch(from var(--faded-2) l 100% 135deg);
+    --blue: oklch(from var(--faded-2) l 100% 255deg);
+}
+
+/* make <a> match the bottom header stripe (blue)? */
+/* bootstrap uses 007bff (0b56b3 on hover); old theme 00aefe */
+a {color:var(--blue);text-decoration:underline;background-color:transparent}
+h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+    text-decoration: none;
+    /* Make page headings stay below the title bar when jumped to
+     * with a TOC anchor, instead of being occluded underneath. */
+    padding-top: 96px; /* See .blog-header-spacer . */
+}
+.col-banner a {text-decoration: none; color:var(--text)}
+
+/* Since there are blue links all over, visually balance with green <hr>s. */
+hr {background:var(--green); border: none; width: 90%; height: 4px}
+
+/* Nice boxes around inline code spans. */
+code {
+    display: inline-block;
+    background-color: var(--shaded-2);
+    outline-style: solid;
+    outline-width: thin;
+    outline-color: var(--text);
+    border-radius: 0.25em;
+    margin: 0 0.25em 0 0.25em;
+    padding: 0 0.25em 0 0.25em;
+    /* Specifying this as `mono` seems to work around a glitch in Firefox
+     * where it may or may not shrink the text. `monospace` does NOT work
+     * for this purpose even though it does set a monospace font. */
+    font-family: mono;
+    /* For easier inspection. */
+    font-size: inherit;
+}
+
+
+/* Don't use boxes for links with code styling; they're links to programs. */
+a code {background:inherit; outline:inherit; border:inherit; margin:inherit;}
+
+/* Make code boxes terminal-esque. */
+pre, pre code {
+    white-space: pre;
+    word-wrap: normal;
+    overflow: auto;
+}
+
+pre {
+    border: 1px solid var(--shaded-2);
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+}
+
+pre.code {
+    /* Some layouts might need to reduce the text size. */
+    white-space: pre-wrap;
+    max-width: 100%;
+    /* Have to calculate this manually so that max-width can work. */
+    width: calc(80ch + 1.5rem + 2px);
+}
+
+/* Use sans-serif, except for headings and where explicitly requested. */
+:root { font-family: sans-serif }
+.serif { font-family: serif }
+
+/* Header styling. */
+h1,h2,h3,h4,h5,h6 {
+    margin-top: 0;
+    margin-bottom: .5rem;
+    font-weight: bold;
+    line-height: 1.2;
+    font-family: serif
+}
+h1 {font-size:2.5rem}
+h2 {font-size:2rem}
+h3 {font-size:1.75rem}
+h4 {font-size:1.5rem}
+h5 {font-size:1.25rem}
+h6 {font-size:1rem}
+/* Set up <small> tags as always proportionate.
+ * Currently, only used for subtitles in h1 and h2. */
+small {font-size:75%}
+
+/* Hide stuff that's for screen readers. */
+.sr-only {
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0
+}
+.sr-only-focusable:active,.sr-only-focusable:focus {
+    position:static;
+    width:auto;
+    height:auto;
+    overflow:visible;
+    clip:auto;
+    white-space:normal
+}
+
+img {
+    max-width: 100%;
+}
+
+blockquote {
+    margin-left: 2em;
+    margin-right: 0.25em;
+    border-left: 4px solid var(--green);
+    padding: 0.25em;
+    /* Use transparency so that nested blockquotes stack prettily. */
+    background: rgba(from var(--text) r g b / 10%);
+}
+
+/* Indent subsequent levels less than the first. */
+blockquote blockquote {margin-left:1em;}
+
+/* Avoid space at the top and bottom of the blockquote panel, but allow
+ * space between paragraphs without having to add it explicitly. */
+blockquote :first-child {margin-top:0;}
+blockquote :last-child {margin-bottom:0;}
+
+/* for a <ul> of tags to show on a post, under the title.
+ * Make sure to harmonize this with the 'badge' CSS used on the
+ * "Tags and Series" page. */
+.tags {
+    padding-left: 0;
+    margin-left: -5px;
+    list-style: none;
+    text-align: center;
+
+}
+
+.tags > li {
+    display: inline-block;
+}
+.tags > li a {
+    display: inline-block;
+    padding: .25em .4em;
+    font-size: 75%;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: .25rem;
+    background-color: #868e96;
+}
+
+.tags > li a:hover {
+    color: #fff;
+    text-decoration: none;
+    background-color: #6c757d;
+}
+
+.metadata p:before, .postlist .listdate:after {
+    content: " — ";
+}
+
+.metadata p:first-of-type:before {
+    content: "";
+}
+
+.metadata p {
+    display: inline;
+}
+
+.entry-content {
+    margin-top: 1em;
+}
+
+/* for alignment with Bootstrap's .entry-content styling */
+.entry-summary {
+    margin-top: 1em;
+}
+
+/* Custom page footer */
+#footer {
+    padding-top: 19px;
+    color: var(--faded-4);
+    border-top: 4px solid var(--green);
+}
+
+/* Pagination widgets. */
+ul.pager {
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+    border-radius: .25rem;
+    padding-left: 0;
+    margin: 0.5rem 0;
+}
+
+.page-link {
+    color:var(--text);
+    text-decoration:none;
+}
+
+.page-link.disabled {
+    background-color:var(--shaded-2);
+    color:var(--faded-2);
+    pointer-events:none;
+    cursor:auto;
+}
+
+ul.pager li.previous {
+    margin-right: auto;
+    display: inline;
+}
+
+ul.pager li.next {
+    margin-left: auto;
+    display: inline;
+}
+
+ul.pager li a {
+    display: inline;
+    position: relative;
+    padding: .5rem .75rem;
+    margin-left: -1px;
+    line-height: 1.25;
+    border: 1px solid var(--grey);
+    border-radius: .25rem;
+}
+
+.byline a:not(:last-child):after {
+    content: ",";
+}
 
 .blog-header {
-  line-height: 0;
-  margin-top: 1em;
-  border-top: 4px solid #02b983;
-  border-bottom: 4px solid #00aefe;
+    /* the old line-height:0 was weird and demanding hacks elsewhere. */
+    margin-top: 1em;
+    border-top: 4px solid var(--green); /* old #02b983; */
+    border-bottom: 4px solid var(--blue); /* old #00aefe; */
+}
+
+#header {
+    /* Stick it in place at the top. */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    background: var(--bg);
 }
 
 .blog-header-logo {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: 2.25rem;
+    font-size: 3rem;
+    font-family: serif;
+    font-weight: 900;
+    /* normalize height allowance.
+     * For me in Firefox, the 3rem serif text has a height of 67px. */
+    align-content: center;
+    display: inline-block;
+    height: 72px;
 }
 
-.blog-header-logo:hover {
-  text-decoration: none;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+/* A hack to space out the main content so it doesn't start out stuck
+ * underneath the floating title bar. */
+.blog-header-spacer {
+    /* logo height + header border + margin. */
+    height: 96px;
 }
 
 .small, small {
   font-size: 0.75em;
-}
-
-code {
-  display: inline-block;
-}
-
-.display-4 {
-  font-size: 2.5rem;
-}
-@media (min-width: 768px) {
-  .display-4 {
-    font-size: 3rem;
-  }
-}
-
-.nav-scroller {
-  position: relative;
-  z-index: 2;
-  height: 2.75rem;
-  overflow-y: hidden;
-}
-
-.nav-scroller .nav {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-wrap: nowrap;
-  flex-wrap: nowrap;
-  padding-bottom: 1rem;
-  margin-top: -1px;
-  overflow-x: auto;
-  text-align: center;
-  white-space: nowrap;
-  -webkit-overflow-scrolling: touch;
-}
-
-.nav-scroller .nav-link {
-  padding-top: .75rem;
-  padding-bottom: .75rem;
-  font-size: .875rem;
 }
 
 .sidebar-heading {
@@ -75,62 +412,7 @@ code {
   font-size: 1.5rem;
 }
 
-.card-img-right {
-  height: 100%;
-  border-radius: 0 3px 3px 0;
-}
-
-.flex-auto {
-  -ms-flex: 0 0 auto;
-  -webkit-box-flex: 0;
-  flex: 0 0 auto;
-}
-
-.h-150 { height: 150px; }
-@media (min-width: 768px) {
-  .h-md-150 { height: 150px; }
-}
-
-.h-250 { height: 250px; }
-@media (min-width: 768px) {
-  .h-md-250 { height: 250px; }
-}
-
-.border-top { border-top: 4px solid #02b983; }
-.border-bottom { border-bottom: 4px solid #00aefe; }
-
-.box-shadow { box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05); }
-
-/*
- * Blog name and description
- */
-.blog-title {
-  margin-bottom: 0;
-  font-size: 2rem;
-  font-weight: 400;
-}
-.blog-description {
-  font-size: 1.1rem;
-  color: #999;
-}
-
-@media (min-width: 40em) {
-  .blog-title {
-    font-size: 3.5rem;
-  }
-}
-
-/* Pagination */
-.blog-pagination {
-  margin-bottom: 4rem;
-}
-.blog-pagination > .btn {
-  border-radius: 2rem;
-}
-
-/*
- * Blog posts
- */
+/* Blog posts */
 article {
   margin-bottom: 1.25rem;
 }
@@ -146,101 +428,7 @@ article .metadata {
   color: #999;
 }
 
-/*
- * Footer
- */
-.blog-footer {
-  padding: 2.5rem 0;
-  color: #999;
-  text-align: center;
-  background-color: #f9f9f9;
-  border-top: .05rem solid #e5e5e5;
-}
-.blog-footer p:last-child {
-  margin-bottom: 0;
-}
+/* Make space around Giscus comments. */
+.giscus {margin-top:1em;margin-bottom:1em;}
 
-@media (min-width: 576px) {
-  .nbb-navbar-toggler {
-    display: none;
-  }
-
-  .nbb-header {
-    -webkit-box-pack: justify!important;
-    -ms-flex-pack: justify!important;
-    justify-content: space-between!important;
-  }
-}
-
-/* Various fixes that make this theme look better for Nikola's needs */
-.navbar-brand {
-    padding: 0;
-    white-space: initial;
-}
-
-.bootblog4-featured-large-image {
-    height: 100%;
-    border-top-right-radius: .25rem!important;
-    border-bottom-right-radius: .25rem!important;
-}
-
-.bootblog4-featured-jumbotron-row {
-    margin-left: 0;
-    margin-right: 0;
-}
-
-.bootblog4-right-nav {
-    flex-direction: row;
-}
-
-.bootblog4-right-nav .nav-link {
-    padding-right: .5rem;
-    padding-left: .5rem;
-}
-
-.bootblog4-featured-text {
-    overflow: auto;
-}
-/* extend the mobile appearance to `sm`, because otherwise weird things happen */
-@media (min-width: 576px) {
-    .nbb-navbar-toggler {
-        display: block;
-    }
-}
-
-@media (max-width: 767px) {
-    .bootblog4-right-nav {
-        margin-top: 1rem;
-    }
-
-    .bootblog4-search-form-holder {
-        position: absolute;
-        top: 2.75rem;
-    }
-
-    .bootblog4-search-form-holder input.form-control {
-        width: 6rem;
-    }
-
-    .bootblog4-brand {
-        text-align: left;
-    }
-}
-
-@media (min-width: 768px) {
-    .nbb-navbar-toggler {
-        display: none;
-    }
-
-    .flex-collapse {
-        display: flex !important;
-    }
-
-    .bootblog4-search-form-holder {
-        display: block !important;
-    }
-
-    .bootblog4-brand {
-        text-align: center;
-    }
-}
+div.giscus {border: 1px solid --var(text);}

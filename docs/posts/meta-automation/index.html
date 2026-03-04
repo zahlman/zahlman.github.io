@@ -4,18 +4,16 @@
 <meta charset="utf-8">
 <meta name="description" content="">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meta-automation | Zahlblog</title>
-<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
-<link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900" rel="stylesheet">
+<title>Meta-automation | ℤahlblog</title>
+<link href="../../assets/css/zahlblog.css" rel="stylesheet" type="text/css">
 <meta name="theme-color" content="#5670d4">
 <meta name="generator" content="Nikola (getnikola.com)">
 <link rel="alternate" type="application/rss+xml" title="RSS" hreflang="en" href="../../rss.xml">
 <link rel="canonical" href="https://zahlman.github.io/posts/meta-automation/">
 <link rel="icon" href="../../icon_32x32.png" sizes="32x32">
-<link rel="icon" href="../../icon_192x192.png" sizes="192x192">
 <meta name="author" content="Karl Knechtel">
-<link rel="prev" href="../oxidation/" title="Python Packaging 外伝１: Oxidation and Radiation - The Rise of uv in 2025" type="text/html">
-<meta property="og:site_name" content="Zahlblog">
+<link rel="prev" href="../oxidation/" title="Python Packaging 外伝１: Oxidation and Radiation — The Rise of uv in 2025" type="text/html">
+<meta property="og:site_name" content="ℤahlblog">
 <meta property="og:title" content="Meta-automation">
 <meta property="og:url" content="https://zahlman.github.io/posts/meta-automation/">
 <meta property="og:description" content="One of the really fun things about switching to Linux is realizing just how much you can accomplish with a few lines of Bash. Especially when those lines are taking advantage of, not just built-in pro">
@@ -29,17 +27,16 @@
 <body>
         <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
 
-        <div class="container">
-            <header class="blog-header py-3"><div class="row nbb-header align-items-center">
-        <div class="col-md-0 col-xs-2 col-sm-2" style="width: auto;">
-            <button class="navbar-toggler navbar-light bg-light nbb-navbar-toggler" type="button" data-toggle="collapse" data-target=".bs-nav-collapsible" aria-controls="zb-sidebar" aria-expanded="true" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <div class="container" id="header">
+            <header class="blog-header"><div class="row nbb-header align-items-center">
+        <div class="col-hamburger">
         </div>
-        <div class="col-md-12 col-xs-10 col-sm-10 bootblog4-brand" style="width: auto;">
-            <a class="navbar-brand blog-header-logo text-dark" href="../../">
-            <span id="blog-title">Zahlblog</span>
+        <div class="col-banner">
+            <a class="blog-header-logo text-dark" href="../../">
+            <span id="blog-title">ℤahlblog</span>
             </a>
+        </div>
+        <div class="col-hamburger">
         </div>
     </div>
 
@@ -47,34 +44,45 @@
 </div>
 
         <div class="container" id="content" role="main">
+            <div class="blog-header-spacer"></div>
             <div class="body-content">
                 <div class="row">
-                    <aside id="zb-sidebar" class="col-md-4 blog-sidebar bs-nav-collapsible collapse show"><p class="sidebar-heading">Search</p>
-    
-<!-- DuckDuckGo custom search -->
-<form method="get" id="search" action="https://duckduckgo.com/" class="navbar-form pull-left">
+                    <aside id="zb-sidebar" class="column col-sidebar blog-sidebar bs-nav-collapsible collapse show"><!-- DuckDuckGo custom search --><form method="get" id="search" action="https://duckduckgo.com/" class="navbar-form pull-left">
 <img src="https://duckduckgo.com/assets/logo_header.v109.svg" width="28" height="28"><input type="hidden" name="sites" value="https://zahlman.github.io/"><input type="hidden" name="k8" value="#444444"><input type="hidden" name="k9" value="#D51920"><input type="hidden" name="kt" value="h"><input type="text" name="q" maxlength="255" placeholder="Search…" class="span2" style="margin-top:4px;margin-left:4px;"><input type="submit" value="DuckDuckGo Search" style="visibility: hidden;">
 </form>
 <!-- End of custom search -->
 
-    <p class="sidebar-heading">Posts by year
-    </p>
-<ul>
-<li><a href="../../2025">2025</a></li>
+    <br><span class="sidebar-heading">Archive:</span>
+    <ul class="sidebar-list">
+<li><a href="../../tags-and-series">Tags</a></li>
+        <li><a href="../../2026">2026</a></li>
+        <li><a href="../../2025">2025</a></li>
         <li><a href="../../2024">2024</a></li>
         <li><a href="../../2023">2023</a></li>
         <li><a href="../../2022">2022</a></li>
     </ul>
-<p class="sidebar-standalone"><a href="../../tags-and-series">Tags</a> | <a href="../../rss.xml">RSS feed</a></p>
-<p>
-    </p>
-<hr>
-<p class="sidebar-heading">Info</p>
-    <ul>
-<li><a href="../../pages/about">About Me</a></li>
-        <li><a href="../../pages/codidact">Codidact</a></li>
-        <li><a href="../../pages/dpo">My archived posts from discuss.python.org</a></li>
-    </ul></aside><div class="col-md-8 blog-main">
+<br><span class="sidebar-heading">Pages:</span>
+    <ul class="sidebar-list">
+<li><a href="../../rss.xml">RSS feed</a></li>
+        <li><a href="../../about">About me</a></li>
+        <li><a href="../../codidact">About Codidact</a></li>
+        <li><a href="../../todo/projects">Public project TODO list</a></li>
+        <li><a href="../../work">Hire me</a></li>
+    </ul>
+<p class="sidebar-heading">Table of Contents</p>
+            <ol>
+<li><a href="#1">Intro</a></li>
+<li><a href="#2">Basic functionality</a></li>
+<li><a href="#3">Persistence</a></li>
+<li><a href="#4">Just `type` it for me, please</a></li>
+<li><a href="#5">Tariffs</a></li>
+<li><a href="#6">Adding Hubris to Laziness and Impatience</a></li>
+<li><a href="#7">And Now for Something Completely Different</a></li>
+<li><a href="#8">Meta</a></li>
+</ol>
+<p><small>This page is lovingly crafted and presented <a href="../../nojs">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>, consider allowing JavaScript from <i>giscus.app</i>.</small></p>
+
+                    </aside><div class="column col-main blog-main">
                         
     
         <h1 class="p-name">
@@ -123,7 +131,7 @@
 
                 
         <p class="commentline">
-            <a href="#giscus-comments">Comments</a>
+            <a href="#comment-section">Comments</a>
         </p>
 
             </div>
@@ -132,7 +140,7 @@
 <p>Today I <a href="https://github.com/zahlman/func2cmd/">published</a> a couple of tiny tools I use to make my life easier, and I'd like to talk about them a little bit.</p>
 <!-- TEASER_END -->
 
-<h2>Basic functionality</h2>
+<h2><a name="2">Basic functionality</a></h2>
 <p>Let me set the stage first. Let's imagine that you have access to some <code>magic-tool</code> that checks the current folder name, decides on some content that folder should have, reaches out to the Internet and retrieves it. (Perhaps that is, itself, a wrapper for a more simple-minded application that has to be given a URL directly.) And let's suppose there are a ton of such folders you want to populate.</p>
 <p>You duly start out:</p>
 <div class="code"><pre class="code literal-block">$<span class="w"> </span>mkdir<span class="w"> </span>first-folder<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>first-folder<span class="w"> </span><span class="c1"># Good, it worked; so now I should...</span>
@@ -160,7 +168,7 @@ $<span class="w"> </span>get-content<span class="w"> </span>sixth-folder<span cl
 </pre></div>
 
 <p>Great; we learned something and made something useful for the future...</p>
-<h2>Persistence</h2>
+<h2><a name="3">Persistence</a></h2>
 <p>Except, suppose a few minutes later we close the terminal window (deliberately or not). Or maybe we were working in a subshell (for example, while browsing around with <a href="https://dev.yorhel.nl/ncdu"><code>ncdu</code></a>, which I highly recommend by the way) and exited out of that. Our <code>get-content</code> function is gone! And it also temporarily disappears, by default, if we go <em>into</em> a subshell. (We can fix that with <code>export -f</code>, but it doesn't solve the other problems.)</p>
 <p>The obvious fix is to add the function to a <code>~/.bashrc</code>, <code>~/.bash_aliases</code> or similar file, so that it gets re-created as needed. But, well, hindsight is 20/20, and at the time, that would have been <em>work</em>. In some simple cases we might be able to get the quoting right and do it all on the command line:</p>
 <div class="code"><pre class="code literal-block">$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'get-content() { (mkdir $1 &amp;&amp; cd $1 &amp;&amp; magic-tool) }'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
@@ -169,7 +177,7 @@ $<span class="w"> </span>get-content<span class="w"> </span>sixth-folder<span cl
 <p>... At least, as long as the file already ended with a newline. And as long as the file is writable (I like to leave mine read-only by default, as a security measure; it doesn't do <em>much</em>, but lazily-written malware might not check, and therefore might fail to write some persistent startup hook to <code>~/.bashrc</code> while I'm not looking because it didn't <code>chmod u+w</code> first).</p>
 <p>More generally, we might want to open up the file in an editor, having copied the command to the clipboard, and then try to remember how to paste it in Vim again (<code>"+p</code>, just for reference), and then do a bit more editing... and saving... and re-<code>chmod</code>ding...</p>
 <p>... With that much friction, I ended up forgetting about it a lot of the time. And late last year, I had gotten fed up of getting burned by that.</p>
-<h2>Just <code>type</code> it for me, please</h2>
+<h2><a name="4">Just <code>type</code> it for me, please</a></h2>
 <p>To fix the problem, I decided to make a Python script to automate the writing and saving step. The idea was, I could use the <code>type</code> builtin to output the function (with a bit of decoration) and pipe that to a script, which would parse it a bit and then write out a Bash script file. I already had <code>~/.local/bin</code> set up on my <code>PATH</code>, so that was a natural place both for the Python script and its output.</p>
 <p>For those unfamiliar with <code>type</code>, let's go back in time a bit and see how it works:</p>
 <div class="code"><pre class="code literal-block">$<span class="w"> </span><span class="nb">type</span><span class="w"> </span>get-content<span class="w"> </span>
@@ -187,13 +195,13 @@ get-content<span class="w"> </span><span class="o">()</span><span class="w"> </s
 </pre></div>
 
 <p>Now it's not just persistent; I didn't have to bypass my own write-protection, and I have an independent file I can easily show off to (or share with) others. Actually, since this will run in a separate Bash instance anyway, the parentheses are unnecessary; they'll waste a couple milliseconds, but I could also just edit them out of the file later. More importantly, I won't be punished for <em>forgetting</em> them by ending up with an unexpected current working directory.</p>
-<h2>Tariffs</h2>
+<h2><a name="5">Tariffs</a></h2>
 <p>The ergonomics of the above are still not optimal. So I thought of using <code>func2cmd</code> itself to make a <code>make-command</code> command that just does <code>type $1 | func2cmd</code>. But that doesn't really work, because <em>that command runs in its own instance, like I was just saying</em>, so of course when it invokes <code>type</code> it can't see the function. I would need to <code>export -f</code> before using <code>make-command</code>, and of course it doesn't work to add <em>that</em> to the <code>make-command</code> code (I think I actually did try that at some point). Catch-22. So there's a bit of friction with our exporting.</p>
 <p>After an embarrassingly long period of confusion and ugly half-working hacks, I realized that the solution was to relent and put <em>this</em> part, <em>as a function</em>, in <code>~/.bash_aliases</code>. (But there's also a lot of older stuff in there that I really ought to dump out into scripts instead...)</p>
-<h2>Adding Hubris to Laziness and Impatience</h2>
+<h2><a name="6">Adding Hubris to Laziness and Impatience</a></h2>
 <p>After a while of using this script, I decided to add a <code>/usr/local/bin/share-command</code> which would copy my user-level scripts into <code>/usr/local/bin</code>. The idea is, I have multiple user accounts on my computer, so that I can associate a suite of Internet accounts (email, chat clients, websites...) with each and thus readily assume a different "identity". (No, I'm not telling you any other account names. The point is to be able to use the Internet <em>without</em> association to my real name, like this username has.) By making a system-wide installation, I could switch accounts without losing access to my most useful commands.</p>
 <p>Then, a few days ago, I got the urge to rewrite <code>func2cmd</code> in Bash, and then publish it all on GitHub and tell you about it here (and on Hacker News). It's all under the <a href="https://unlicense.org/">Unlicense</a> because I can't even really see a point in asserting copyright; really anyone could have come up with this and it's... honestly pretty rough. Hopefully you won't have too much difficulty adapting anything in the repository to your own purposes.</p>
-<h2>And Now for Something Completely Different</h2>
+<h2><a name="7">And Now for Something Completely Different</a></h2>
 <p>I'd like to take a moment to plug the excellent (and <a href="https://pypistats.org/packages/pypyp">fairly popular</a>) <a href="https://pypi.org/project/pypyp/">pyp</a> tool, by <a href="https://hauntsaninja.github.io/">Python core developer Shantanu Jain</a>. (I wish I were so cool as to have thought of an anagram of my real name to use as a username. Alas.)</p>
 <p>Part of what motivated the Bash rewrite of <code>func2cmd</code> was the most recent time I <em>used</em> it. Which started out with <a href="https://news.ycombinator.com/item?id=47058446">an HN post a week ago</a>. Someone had posted some interesting-looking Unicode and I wanted to know what character I was looking at:</p>
 <div class="code"><pre class="code literal-block"><span class="err">$</span><span class="w"> </span><span class="n">python</span><span class="w"> </span><span class="o">-</span><span class="n">c</span><span class="w"> </span><span class="s1">'import unicodedata; print(unicodedata.name("ന്ന"))'</span>
@@ -280,18 +288,20 @@ VARIATION<span class="w"> </span>SELECTOR-16
 </pre></div>
 
 <p>Which, for my particular combination of interests, is really handy.</p>
-<h2>Meta</h2>
+<h2><a name="8">Meta</a></h2>
 <p>I've been using a template for my blog posts where I put a "meta" section (including a hit counter) right after the teaser, before getting into the main content. There have been occasions where that made sense, but I think that going forward I'll put this section at the end, and probably update my previous posts as well. If I really <em>need to</em> call attention to something meta, it's probably about the entire blog more than it is about the post, and as such it would deserve a separate post entirely.</p>
 <p>
 <a href="https://hits.sh/zahlman.github.io+meta-automation/"><img alt="Hits (powered by hits.sh)" src="https://hits.sh/zahlman.github.io+meta-automation.svg?view=today-total&amp;label=Hits+%28powered+by+hits.sh%29&amp;color=02b983"></a>
 </p>
         </div>
-    </article><hr>
-<section class="comments hidden-print"><hr style="margin-top:1rem; margin-bottom:1rem">
-<h2>Comments</h2>
-        <div class="giscus" id="giscus-comments"></div>
+    </article><hr class="giscus">
+<section class="comments hidden-print"><h2 id="comment-section">Comments</h2>
+            <div class="giscus" id="giscus-comments">
+                <noscript>Please allow JavaScript from <b>giscus.app</b> to see the comment section.</noscript>
+            </div>
         </section><script src="https://giscus.app/client.js" data-repo="zahlman/zahlman.github.io" data-repo-id="R_kgDOG78NTA" data-category="Announcements" data-category-id="DIC_kwDOG78NTM4ClvWS" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async>
-        </script><nav aria-label="Post navigation"><ul class="pager hidden-print">
+        </script><hr class="giscus">
+<nav aria-label="Post navigation"><ul class="pager hidden-print">
 <li class="previous">
         <a href="#" class="page-link disabled" aria-label="Next post">
                 <span aria-hidden="true">« Next post</span>

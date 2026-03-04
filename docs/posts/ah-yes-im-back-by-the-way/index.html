@@ -4,19 +4,17 @@
 <meta charset="utf-8">
 <meta name="description" content="">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ah yes, I'm back, by the way | Zahlblog</title>
-<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
-<link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900" rel="stylesheet">
+<title>Ah yes, I'm back, by the way | ℤahlblog</title>
+<link href="../../assets/css/zahlblog.css" rel="stylesheet" type="text/css">
 <meta name="theme-color" content="#5670d4">
 <meta name="generator" content="Nikola (getnikola.com)">
 <link rel="alternate" type="application/rss+xml" title="RSS" hreflang="en" href="../../rss.xml">
 <link rel="canonical" href="https://zahlman.github.io/posts/ah-yes-im-back-by-the-way/">
 <link rel="icon" href="../../icon_32x32.png" sizes="32x32">
-<link rel="icon" href="../../icon_192x192.png" sizes="192x192">
 <meta name="author" content="Karl Knechtel">
 <link rel="prev" href="../timing/" title="Timing" type="text/html">
 <link rel="next" href="../where-ive-been/" title="Where I've been" type="text/html">
-<meta property="og:site_name" content="Zahlblog">
+<meta property="og:site_name" content="ℤahlblog">
 <meta property="og:title" content="Ah yes, I'm back, by the way">
 <meta property="og:url" content="https://zahlman.github.io/posts/ah-yes-im-back-by-the-way/">
 <meta property="og:description" content="Attentive readers of my previous post may have found the following bit odd:
@@ -30,17 +28,16 @@ I had originally planned to write about this for the module's 19th anniversary -
 <body>
         <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
 
-        <div class="container">
-            <header class="blog-header py-3"><div class="row nbb-header align-items-center">
-        <div class="col-md-0 col-xs-2 col-sm-2" style="width: auto;">
-            <button class="navbar-toggler navbar-light bg-light nbb-navbar-toggler" type="button" data-toggle="collapse" data-target=".bs-nav-collapsible" aria-controls="zb-sidebar" aria-expanded="true" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <div class="container" id="header">
+            <header class="blog-header"><div class="row nbb-header align-items-center">
+        <div class="col-hamburger">
         </div>
-        <div class="col-md-12 col-xs-10 col-sm-10 bootblog4-brand" style="width: auto;">
-            <a class="navbar-brand blog-header-logo text-dark" href="../../">
-            <span id="blog-title">Zahlblog</span>
+        <div class="col-banner">
+            <a class="blog-header-logo text-dark" href="../../">
+            <span id="blog-title">ℤahlblog</span>
             </a>
+        </div>
+        <div class="col-hamburger">
         </div>
     </div>
 
@@ -48,34 +45,41 @@ I had originally planned to write about this for the module's 19th anniversary -
 </div>
 
         <div class="container" id="content" role="main">
+            <div class="blog-header-spacer"></div>
             <div class="body-content">
                 <div class="row">
-                    <aside id="zb-sidebar" class="col-md-4 blog-sidebar bs-nav-collapsible collapse show"><p class="sidebar-heading">Search</p>
-    
-<!-- DuckDuckGo custom search -->
-<form method="get" id="search" action="https://duckduckgo.com/" class="navbar-form pull-left">
+                    <aside id="zb-sidebar" class="column col-sidebar blog-sidebar bs-nav-collapsible collapse show"><!-- DuckDuckGo custom search --><form method="get" id="search" action="https://duckduckgo.com/" class="navbar-form pull-left">
 <img src="https://duckduckgo.com/assets/logo_header.v109.svg" width="28" height="28"><input type="hidden" name="sites" value="https://zahlman.github.io/"><input type="hidden" name="k8" value="#444444"><input type="hidden" name="k9" value="#D51920"><input type="hidden" name="kt" value="h"><input type="text" name="q" maxlength="255" placeholder="Search…" class="span2" style="margin-top:4px;margin-left:4px;"><input type="submit" value="DuckDuckGo Search" style="visibility: hidden;">
 </form>
 <!-- End of custom search -->
 
-    <p class="sidebar-heading">Posts by year
-    </p>
-<ul>
-<li><a href="../../2025">2025</a></li>
+    <br><span class="sidebar-heading">Archive:</span>
+    <ul class="sidebar-list">
+<li><a href="../../tags-and-series">Tags</a></li>
+        <li><a href="../../2026">2026</a></li>
+        <li><a href="../../2025">2025</a></li>
         <li><a href="../../2024">2024</a></li>
         <li><a href="../../2023">2023</a></li>
         <li><a href="../../2022">2022</a></li>
     </ul>
-<p class="sidebar-standalone"><a href="../../tags-and-series">Tags</a> | <a href="../../rss.xml">RSS feed</a></p>
-<p>
-    </p>
-<hr>
-<p class="sidebar-heading">Info</p>
-    <ul>
-<li><a href="../../pages/about">About Me</a></li>
-        <li><a href="../../pages/codidact">Codidact</a></li>
-        <li><a href="../../pages/dpo">My archived posts from discuss.python.org</a></li>
-    </ul></aside><div class="col-md-8 blog-main">
+<br><span class="sidebar-heading">Pages:</span>
+    <ul class="sidebar-list">
+<li><a href="../../rss.xml">RSS feed</a></li>
+        <li><a href="../../about">About me</a></li>
+        <li><a href="../../codidact">About Codidact</a></li>
+        <li><a href="../../todo/projects">Public project TODO list</a></li>
+        <li><a href="../../work">Hire me</a></li>
+    </ul>
+<p class="sidebar-heading">Table of Contents</p>
+            <ol>
+<li><a href="#1">Intro</a></li>
+<li><a href="#2">Meta</a></li>
+<ol><li><a href="#2.1">Changelog</a></li></ol>
+<li><a href="#3">The plan</a></li>
+</ol>
+<p><small>This page is lovingly crafted and presented <a href="../../nojs">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>, consider allowing JavaScript from <i>giscus.app</i>.</small></p>
+
+                    </aside><div class="column col-main blog-main">
                         
     
         <h1 class="p-name">
@@ -124,7 +128,7 @@ I had originally planned to write about this for the module's 19th anniversary -
 
                 
         <p class="commentline">
-            <a href="#giscus-comments">Comments</a>
+            <a href="#comment-section">Comments</a>
         </p>
 
             </div>
@@ -136,13 +140,13 @@ I had originally planned to write about this for the module's 19th anniversary -
 <p>given that it <em>actually was</em> my second post on this blog.</p>
 <!-- TEASER_END -->
 
-<h2>Meta</h2>
+<h2><a name="2">Meta</a></h2>
 <p>
 <a href="https://hits.sh/zahlman.github.io+ah-yes-im-back-by-the-way/"><img alt="Hits since January 1, 2025 (powered by hits.sh)" src="https://hits.sh/zahlman.github.io+ah-yes-im-back-by-the-way.svg?view=today-total&amp;label=Hits+since+January+1%2C+2025+%28powered+by+hits.sh%29&amp;color=02b983"></a>
 </p>
-<h3>Changelog</h3>
+<h3><a name="2.1">Changelog</a></h3>
 <p><strong>January 1, 2025</strong>: Added this meta section, and a heading (immediately below) for the rest of the article after the teaser.</p>
-<h2>The plan</h2>
+<h2><a name="3">The plan</a></h2>
 <p>As hinted there, it was definitely never my plan to go a year or more between posts. Now that I have committed to starting up again, my current plan is to post three times a week:</p>
 <ul>
 <li>Sundays, something of personal interest</li>
@@ -152,12 +156,14 @@ I had originally planned to write about this for the module's 19th anniversary -
 <p>My guess is that a higher frequency (originally, I planned on posting weekly) will give me less time to forget about the task or otherwise get distracted like last time, and more opportunities to reinforce in my mind that regular blog posts are now an Official Part of my Life. Once the plan has been abandoned, it is apparently <em>very</em> hard to get started again.</p>
 <p>Originally I had planned to write a comeback post with much more detail, including teasers for future articles and a lengthy explanation of why I was away so long and what I got up to in that time. However, I don't think this is really productive. Talking too much about doing things is apparently a very easy way to get distracted from actually doing them. Several old drafts of that comeback post went unpublished, as I kept making up excuses for myself, or backing out of it from... some sort of anxiety? I don't really know. Anyway, I still have the notes.</p>
         </div>
-    </article><hr>
-<section class="comments hidden-print"><hr style="margin-top:1rem; margin-bottom:1rem">
-<h2>Comments</h2>
-        <div class="giscus" id="giscus-comments"></div>
+    </article><hr class="giscus">
+<section class="comments hidden-print"><h2 id="comment-section">Comments</h2>
+            <div class="giscus" id="giscus-comments">
+                <noscript>Please allow JavaScript from <b>giscus.app</b> to see the comment section.</noscript>
+            </div>
         </section><script src="https://giscus.app/client.js" data-repo="zahlman/zahlman.github.io" data-repo-id="R_kgDOG78NTA" data-category="Announcements" data-category-id="DIC_kwDOG78NTM4ClvWS" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async>
-        </script><nav aria-label="Post navigation"><ul class="pager hidden-print">
+        </script><hr class="giscus">
+<nav aria-label="Post navigation"><ul class="pager hidden-print">
 <li class="previous">
         <a href="../where-ive-been/" class="page-link" aria-label="Next post (May 9, 2024)">
                 <span aria-hidden="true">« Next post (May 9, 2024)</span>

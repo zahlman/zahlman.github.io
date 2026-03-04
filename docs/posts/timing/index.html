@@ -4,19 +4,17 @@
 <meta charset="utf-8">
 <meta name="description" content="">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Timing | Zahlblog</title>
-<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
-<link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900" rel="stylesheet">
+<title>Timing | ℤahlblog</title>
+<link href="../../assets/css/zahlblog.css" rel="stylesheet" type="text/css">
 <meta name="theme-color" content="#5670d4">
 <meta name="generator" content="Nikola (getnikola.com)">
 <link rel="alternate" type="application/rss+xml" title="RSS" hreflang="en" href="../../rss.xml">
 <link rel="canonical" href="https://zahlman.github.io/posts/timing/">
 <link rel="icon" href="../../icon_32x32.png" sizes="32x32">
-<link rel="icon" href="../../icon_192x192.png" sizes="192x192">
 <meta name="author" content="Karl Knechtel">
 <link rel="prev" href="../welcome/" title="Welcome to the ZahlBlog" type="text/html">
 <link rel="next" href="../ah-yes-im-back-by-the-way/" title="Ah yes, I'm back, by the way" type="text/html">
-<meta property="og:site_name" content="Zahlblog">
+<meta property="og:site_name" content="ℤahlblog">
 <meta property="og:title" content="Timing">
 <meta property="og:url" content="https://zahlman.github.io/posts/timing/">
 <meta property="og:description" content="Two hundred and forty-one months ago, on March 5, 2023, a then-not-as-well-known man by the name of Guido van Rossum made the first commit of the timeit module in Python's standard library.
@@ -29,17 +27,16 @@ I had orig">
 <body>
         <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
 
-        <div class="container">
-            <header class="blog-header py-3"><div class="row nbb-header align-items-center">
-        <div class="col-md-0 col-xs-2 col-sm-2" style="width: auto;">
-            <button class="navbar-toggler navbar-light bg-light nbb-navbar-toggler" type="button" data-toggle="collapse" data-target=".bs-nav-collapsible" aria-controls="zb-sidebar" aria-expanded="true" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <div class="container" id="header">
+            <header class="blog-header"><div class="row nbb-header align-items-center">
+        <div class="col-hamburger">
         </div>
-        <div class="col-md-12 col-xs-10 col-sm-10 bootblog4-brand" style="width: auto;">
-            <a class="navbar-brand blog-header-logo text-dark" href="../../">
-            <span id="blog-title">Zahlblog</span>
+        <div class="col-banner">
+            <a class="blog-header-logo text-dark" href="../../">
+            <span id="blog-title">ℤahlblog</span>
             </a>
+        </div>
+        <div class="col-hamburger">
         </div>
     </div>
 
@@ -47,34 +44,44 @@ I had orig">
 </div>
 
         <div class="container" id="content" role="main">
+            <div class="blog-header-spacer"></div>
             <div class="body-content">
                 <div class="row">
-                    <aside id="zb-sidebar" class="col-md-4 blog-sidebar bs-nav-collapsible collapse show"><p class="sidebar-heading">Search</p>
-    
-<!-- DuckDuckGo custom search -->
-<form method="get" id="search" action="https://duckduckgo.com/" class="navbar-form pull-left">
+                    <aside id="zb-sidebar" class="column col-sidebar blog-sidebar bs-nav-collapsible collapse show"><!-- DuckDuckGo custom search --><form method="get" id="search" action="https://duckduckgo.com/" class="navbar-form pull-left">
 <img src="https://duckduckgo.com/assets/logo_header.v109.svg" width="28" height="28"><input type="hidden" name="sites" value="https://zahlman.github.io/"><input type="hidden" name="k8" value="#444444"><input type="hidden" name="k9" value="#D51920"><input type="hidden" name="kt" value="h"><input type="text" name="q" maxlength="255" placeholder="Search…" class="span2" style="margin-top:4px;margin-left:4px;"><input type="submit" value="DuckDuckGo Search" style="visibility: hidden;">
 </form>
 <!-- End of custom search -->
 
-    <p class="sidebar-heading">Posts by year
-    </p>
-<ul>
-<li><a href="../../2025">2025</a></li>
+    <br><span class="sidebar-heading">Archive:</span>
+    <ul class="sidebar-list">
+<li><a href="../../tags-and-series">Tags</a></li>
+        <li><a href="../../2026">2026</a></li>
+        <li><a href="../../2025">2025</a></li>
         <li><a href="../../2024">2024</a></li>
         <li><a href="../../2023">2023</a></li>
         <li><a href="../../2022">2022</a></li>
     </ul>
-<p class="sidebar-standalone"><a href="../../tags-and-series">Tags</a> | <a href="../../rss.xml">RSS feed</a></p>
-<p>
-    </p>
-<hr>
-<p class="sidebar-heading">Info</p>
-    <ul>
-<li><a href="../../pages/about">About Me</a></li>
-        <li><a href="../../pages/codidact">Codidact</a></li>
-        <li><a href="../../pages/dpo">My archived posts from discuss.python.org</a></li>
-    </ul></aside><div class="col-md-8 blog-main">
+<br><span class="sidebar-heading">Pages:</span>
+    <ul class="sidebar-list">
+<li><a href="../../rss.xml">RSS feed</a></li>
+        <li><a href="../../about">About me</a></li>
+        <li><a href="../../codidact">About Codidact</a></li>
+        <li><a href="../../todo/projects">Public project TODO list</a></li>
+        <li><a href="../../work">Hire me</a></li>
+    </ul>
+<p class="sidebar-heading">Table of Contents</p>
+            <ol>
+<li><a href="#1">Intro</a></li>
+<li><a href="#2">Meta</a></li>
+<ol><li><a href="#2.1">Changelog</a></li></ol>
+<li><a href="#3">The need for (tools to measure) speed</a></li>
+<li><a href="#4">Addressing the concerns</a></li>
+<li><a href="#5">Standing up to the test of timing</a></li>
+<li><a href="#6">Speaking of Hettinger, there [must be a better way](https://blog.vnmis.net/there-must-be-a-better-way/)</a></li>
+</ol>
+<p><small>This page is lovingly crafted and presented <a href="../../nojs">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>, consider allowing JavaScript from <i>giscus.app</i>.</small></p>
+
+                    </aside><div class="column col-main blog-main">
                         
     
         <h1 class="p-name">
@@ -123,7 +130,7 @@ I had orig">
 
                 
         <p class="commentline">
-            <a href="#giscus-comments">Comments</a>
+            <a href="#comment-section">Comments</a>
         </p>
 
             </div>
@@ -132,14 +139,14 @@ I had orig">
 <p>I had originally planned to write about this for the module's 19th anniversary - as my second post on this blog - before I got distracted from the project. (Long story short, I never actually abandoned the idea - it's just hard to get back into things sometimes.) I've now missed both that anniversary and the 20th. One might say my own sense of timing is not so great - but so it goes.</p>
 <!-- TEASER_END -->
 
-<h2>Meta</h2>
+<h2><a name="2">Meta</a></h2>
 <p>
 <a href="https://hits.sh/zahlman.github.io+timing/"><img alt="Hits since January 1, 2025 (powered by hits.sh)" src="https://hits.sh/zahlman.github.io+timing.svg?view=today-total&amp;label=Hits+since+January+1%2C+2025+%28powered+by+hits.sh%29&amp;color=02b983"></a>
 </p>
-<h3>Changelog</h3>
+<h3><a name="2.1">Changelog</a></h3>
 <p><strong>May 9, 2024</strong>: Somehow, in the original intro for this post, I managed to turn twenty years into thirty, referring to "three hundred and sixty-one months". Perhaps I have a <a href="https://en.wikipedia.org/wiki/Go_%28game%29">particular affinity for the number 361</a>. At any rate, someone on the Python Discourse forum in fact pointed this out to me way back at the time (after I shared the post there), but I somehow never got around to fixing it.</p>
 <p><strong>January 1, 2025</strong>: Added this meta section and moved an old correction notice into it, with a bit of editing.</p>
-<h2>The need for (tools to measure) speed</h2>
+<h2><a name="3">The need for (tools to measure) speed</a></h2>
 <p>The <code>timeit</code> module works quite well for its purpose. One might think that checking how long it takes for some code to run is trivial: simply get a system timestamp before and after, and subtract them - right? Well, GvR seemed to disagree. From the original docstring for the module:</p>
 <blockquote>
 <p>This avoids a number of common traps for timing frameworks (see also Tim Peters' introduction to the timing chapter in the Python Cookbook).</p>
@@ -186,7 +193,7 @@ def add(i, j, indices):
 <p>Finally: on modern multi-tasking machines, timing results will often be less than perfectly consistent no matter what you do - because a) the CPU load of other processes varies and b) for testing slower things where there will only be a few iteration per trial, the first trial might be noticably slower due to various caching effects. Thus, it's necessary to try the code multiple times and think about how to interpret the results. (And yes, the computers of 2003 absolutely were "modern" enough for this to be relevant.)</p>
 </li>
 </ol>
-<h2>Addressing the concerns</h2>
+<h2><a name="4">Addressing the concerns</a></h2>
 <p>The <code>timeit</code> standard library module does a lot of work to deal with these issues.</p>
 <p>It used to choose <code>time.clock</code> on Windows and <code>time.time</code> on Unix; but now it uses <code>time.perf_counter</code> which abstracts away the problem (and might be even better).</p>
 <p>It uses a template string to compile code into a simple loop, which is carefully optimized to minimize timing overhead. The template doesn't attempt the same-line trick - first off because it's hard to debug (the template itself has been tweaked a couple of times over the years) but also because <code>SET_LINENO</code> was <a href="https://github.com/python/cpython/issues/36946">on the way out the door</a> right around the time that the book was published. <code>timeit</code> does, however, do a bunch of fancy stuff to make sure that the code won't break the template, and to make sure that if the code is broken in some other way, any exceptions will be reported in a way that actually makes sense.</p>
@@ -194,14 +201,15 @@ def add(i, j, indices):
 <p><code>timeit</code> supplies the fastest possible iterator (at least when using the reference C implementation) to the template: to count <code>number</code> many iterations, it will use <code>itertools.repeat(None, number)</code> (leveraging the <code>itertools</code> standard library, which creates a special iterator that can take advantage of C-level optimizations). A loop like <code>for i in itertools.repeat(None, number):</code> will make <code>i</code> equal to <code>None</code> each time through the loop - using an object that always already exists and doesn't need to be looked up or created. Doing any better than this would probably require implementing the timing loop itself in C (maybe even that wouldn't work).</p>
 <p>Finally, it provides functionality to call the main timing loop a few times and return a list of the timing results. The command-line tool does some very basic statistics on these results, heeding Peters' warning about over-interpreting them. Specifically: it shows the fastest result from all the trials, and prints a warning if the slowest result was at least four times as slow. It also defaults to five trials, so that people who don't think of specifying a number of trials will automatically follow best practices.</p>
 <p>Not all of these features were present from the beginning. <code>timeit</code>'s source code has nearly tripled from 107 to 318 sloc (as GitHub counts it), and it comes with a 330 sloc test suite (oddly enough, not introduced until <a href="https://github.com/python/cpython/commit/a88da67bcbf8b87af613751796998538afb26be0">2011</a>). Granted, a lot of that "code" is docstrings (automatically used by <code>pydoc</code>), but timing is still a more complex task than one might assume. Aside from avoiding the traps, the module offers a <em>lot</em> of flexibility to customize a timing run.</p>
-<h2>Standing up to the test of timing</h2>
+<h2><a name="5">Standing up to the test of timing</a></h2>
 <p>It's worth noting how many of the original concerns mentioned in the book have become obsolete.</p>
 <p>As noted, the <code>SET_LINENO</code> opcode was being removed from Python's bytecode around the same time; the template never bothered with the same-line trick. (It turns out that keeping track of the line number is just not necessary; instead, Python inspects the stack of its own interpreter <em>when an exception is raised</em>, and can figure out the line number by the opcode position plus some metadata stored in an object representing the code. Starting in 3.11, there's a bit more metadata, which allows Python to highlight relevant <em>parts of</em> a line of the source according to which opcode failed.)</p>
 <p>It's no longer difficult to choose a timing function - as noted, <code>time</code> now includes a <code>perf_counter</code> method, so all you need to do is know it exists.</p>
 <p>Using a compiled code template avoids the overhead of calling a function for each pass through the loop, but that overhead continues to improve with new Python versions. The <code>timeit</code> module does everything it can to reduce that per-iteration overhead - but it <em>also still allows you to pass a callable instead of a string with code</em>, such that you're still timing function-call overhead anyway. (At least in this case the user is well aware that the timing results will include function-call overhead, and can account for this.)</p>
 <p>The main thing where <code>timeit</code> really helps is automatically doing multiple trials, choosing a number of iterations per trial, and presenting the results in a way that avoids common mistakes in interpreting them.</p>
 <p>This isn't really that difficult any more. But then, Python's standard library is all about this kind of convenience, built up in multiple layers. As Raymond Hettinger (another outstanding member of the Python core dev team) <a href="https://youtu.be/Uwuv05aZ6ug?t=1264">describes it</a>, they <em>make new words to make computers easier to use</em>.</p>
-<h2>Speaking of Hettinger, there <a href="https://blog.vnmis.net/there-must-be-a-better-way/">must be a better way</a>
+<h2>
+<a name="6">Speaking of Hettinger, there </a><a href="https://blog.vnmis.net/there-must-be-a-better-way/">must be a better way</a>
 </h2>
 <p>I love Python, but there are still a great many things I think it could do better. Many of them have no realistic chance of being implemented, or would make the language fundamentally different (in a "Python 4.0" sort of way, which absolutely nobody has any real interest in after what happened last time).</p>
 <p>However, a standard library module like <code>timeit</code> is just a few hundred lines of pure Python code; it's primarily used as a command-line tool, so there aren't a whole bunch of other things depending on it, and updating it doesn't require digging into the C API at all. As it happens, shortly before my first blog post, I had been working on <a href="https://github.com/zahlman/peptides/tree/master/peptides/timeit">enhancements for <code>timeit</code></a>. Although the interface is practical and flexible, there are a lot of little things I didn't like about it, so I took on the challenge of fixing them.</p>
@@ -230,12 +238,14 @@ def add(i, j, indices):
 <p>I ended up with 383 sloc of main code across four files (including a utility for generators that I put outside the package), plus 360 sloc of tests (not counting common test infrastructure in the <code>peptides</code> project). It was a fun project that kept me occupied for a few days (spread across a week or so),  and it feels good to be writing about it now and sharing the experience.</p>
 <p>Even if it's past midnight now. Twenty years, one month and one day. Oh well.</p>
         </div>
-    </article><hr>
-<section class="comments hidden-print"><hr style="margin-top:1rem; margin-bottom:1rem">
-<h2>Comments</h2>
-        <div class="giscus" id="giscus-comments"></div>
+    </article><hr class="giscus">
+<section class="comments hidden-print"><h2 id="comment-section">Comments</h2>
+            <div class="giscus" id="giscus-comments">
+                <noscript>Please allow JavaScript from <b>giscus.app</b> to see the comment section.</noscript>
+            </div>
         </section><script src="https://giscus.app/client.js" data-repo="zahlman/zahlman.github.io" data-repo-id="R_kgDOG78NTA" data-category="Announcements" data-category-id="DIC_kwDOG78NTM4ClvWS" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async>
-        </script><nav aria-label="Post navigation"><ul class="pager hidden-print">
+        </script><hr class="giscus">
+<nav aria-label="Post navigation"><ul class="pager hidden-print">
 <li class="previous">
         <a href="../ah-yes-im-back-by-the-way/" class="page-link" aria-label="Next post (April 9, 2023)">
                 <span aria-hidden="true">« Next post (April 9, 2023)</span>
