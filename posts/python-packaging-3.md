@@ -1,7 +1,7 @@
 # Python packaging: Why we can't have nice things @python-packaging
 # Part 3: Premature Compilation #python #pip #security #setuptools ?2025-02-28
 
-Pip 25.0 [has been out](https://discuss.python.org/t/_/78392) for [a bit over a month now](https://github.com/pypa/pip/releases/tag/25.0); and we now also have an [official blog post](https://ichard26.github.io/blog/2025/01/whats-new-in-pip-25.0/) about the release, as well as a 25.0.1 patch for a regression.
+Pip 25.0 [has been out](https://discuss.python.org/t/_/78392) for [a bit over a month now](https://github.com/pypa/pip/releases/tag/25.0); and we now also have an [official blog post](https://ichard26.github.io/blog/2025/01/whats-new-in-pip-25.0/) about the release, as well as a 25.0.1 patch for a [regression](https://github.com/pypa/pip/issues/13186).
 
 Pip 25.0 has what I consider a very serious security vulnerability. In the Python ecosystem, it's normal and expected that third-party packages provide their own, arbitrary "setup" code for installation (for example, to run C compilers in project-specific ways, when the code uses a C extension). But Pip will run such code *in many more situations than you might naively expect*. I think it's obvious that running arbitrary code *when you aren't expecting it and prepared for it* is a much bigger problem. The user should have a chance to decide whether to trust the code, first.
 
@@ -9,11 +9,11 @@ I believe that warnings are more important than baiting people to read the post,
 
 1. **Never use Pip to download, test, "dry-run" etc. an untrusted source distribution (sdist).** [It will try to build the package](https://github.com/pypa/pip/issues/1884), **potentially running arbitrary code** (as building an sdist always entails). Instead, use the [PyPI website](https://pypi.org) directly, or the [API](https://docs.pypi.org/api/json/) it provides.
 
-2. **Never use `sudo` to run Pip** (nor run it with administrative privileges on Windows). Aside from the potential problems caused by conflicting with the system package manager, Pip [**will not drop privileges**](https://github.com/pypa/pip/issues/11034) when it runs as root and attempts to build an sdist - which again, **potentially runs arbitrary code**.
+2. **Never use `sudo` to run Pip** (nor run it with administrative privileges on Windows). Aside from the potential problems caused by conflicting with the system package manager, Pip [**will not drop privileges**](https://github.com/pypa/pip/issues/11034) when it runs as root and attempts to build an sdist — which again, **potentially runs arbitrary code**.
 
 3. If you expect wheels to be available for the packages you want to install with Pip, **strongly consider adding `--only-binary=:all:` to the Pip command** to ensure that only wheels are used. If you really need to use sdists, it's wise to inspect them first, which by definition isn't possible with a fully automated installation.
 
-4. If you release Python packages, [please try to provide wheels for them](https://pradyunsg.me/blog/2022/12/31/wheels-are-faster-pure-python/), even if - no, *especially* if your package includes only Python code and doesn't require explicitly "compiling" anything. An sdist is *much* slower to install than a wheel even in these cases, and making a wheel available allows your users to demand wheels from Pip - raising the overall baseline for trust and safety in the Python ecosystem.
+4. If you release Python packages, [please try to provide wheels for them](https://pradyunsg.me/blog/2022/12/31/wheels-are-faster-pure-python/), even if — no, *especially* if your package includes only Python code and doesn't require explicitly "compiling" anything. An sdist is *much* slower to install than a wheel even in these cases, and making a wheel available allows your users to demand wheels from Pip — raising the overall baseline for trust and safety in the Python ecosystem.
 
 Okay, I did clickbait a bit. This security issue *isn't* some new discovery. In fact, it has plagued Pip *for its entire history*.
 
@@ -21,26 +21,22 @@ Please enjoy my detailed analysis below.
 
 <!-- END_TEASER -->
 
-## Meta
-
-{{% hitcounter %}}
-
 ## Description and Demonstration
 
-Let's say you want to install a package from PyPI that you aren't sure about. (For the purpose of this hypothetical, we'll use the [`issue7325`](https://pypi.org/project/issue7325) package that was created specifically for one of the many bug reports made about the general problem.)
+Let's say you want to install a package from PyPI that you aren't sure about. For the purpose of this hypothetical, we'll use the [`issue7325`](https://pypi.org/project/issue7325) package that was created specifically for one of the many bug reports made about the general problem.
 
 Sure, the PyPI team strives to keep malware off the system, and there are plenty of eyes on big-name projects all the time; but nothing is guaranteed in this life.
 
 You might suppose that you could just inspect the Python code before you ever try running (or `import`ing) it, but that's only safe for a pure-Python wheel. If the project depends on a compiled C library, for example, then you won't be able to inspect it in a wheel (even if the wheel includes `.c` source code files, you can't verify that the compiled code actually corresponds to it). And if you install from an sdist, of course, Pip will try to build the package for you automatically, and you've heard (correctly) that this can run arbitrary code.
 
-Since you don't want to allow unaudited, arbitrary code execution (to "get pwnt", as the kids probably still say), you hatch the plan of *downloading* the sdist first, so that you can manually unpack it first (it's just an ordinary `.tar.gz` file, after all), inspect it, and only then try the installation (knowing that you can specify the `.tar.gz` filename instead of a PyPI package name when you `pip install`).
+Since you don't want to allow unaudited, arbitrary code execution (to "get pwnt", as the kids probably still say), you hatch the plan of *downloading* the sdist first, so that you can manually unpack it first, inspect it, and only then try the installation.[^1]
 
 You've just learned that Pip has a `download` command, so you try:
 
     :::bash
     $ pip download issue7325
 
-... and *promptly get pwnt anyway*. The next thing you know, you're getting a message (because this is white-hat hacking; no actual harm was done - *this time*...) every time you start Python in that environment:
+... and *promptly get pwnt anyway*. The next thing you know, you're getting a message (because this is white-hat hacking; no actual harm was done — *this time*…) every time you start Python in that environment:
 
     WARNING: use of "pip download --no-deps" allowed arbitrary code execution
              see https://github.com/pypa/pip/issues/7325
@@ -56,7 +52,7 @@ Of course, you can avoid this risk by demanding wheels:
     :::bash
     $ pip download --only-binary=:all: issue7325
 
-... which would fail in this case, because a wheel was deliberately not provided for demonstration purposes. Again: if you release Python code, please provide wheels if you can. If your code is pure Python, you have no excuse. If you use [PyPA's standard build front-end](https://build.pypa.io/en/stable/) (which I highly recommend), it will already make the wheel by default - all you have to do is include it when you upload to PyPI. If you don't have a dedicated build front-end, well first off you [shouldn't be running setup.py directly](https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html) (and if you don't use Setuptools for building then you almost certainly do have a build front-end), but [`pip wheel`](https://pip.pypa.io/en/stable/cli/pip_wheel/) works in a pinch.
+…which would fail in this case, because a wheel was deliberately not provided for demonstration purposes. Again: if you release Python code, please provide wheels if you can. If your code is pure Python, you have no excuse. If you use [PyPA's standard build front-end](https://build.pypa.io/en/stable/) (which I highly recommend), it will already make the wheel by default — all you have to do is include it when you upload to PyPI. If you don't have a dedicated build front-end, well first off you [shouldn't be running setup.py directly](https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html) (and if you don't use Setuptools for building then you almost certainly do have a build front-end), but [`pip wheel`](https://pip.pypa.io/en/stable/cli/pip_wheel/) works in a pinch.
 
 And, of course, there are other reasons why you might want to download an sdist. Maybe you know that there's some C code that needs a special patch for your system, or you want to edit some compiler options because you think you can optimize something. Or maybe you really need that package and the wheel just isn't available for your system. Or maybe the *latest version* isn't available as a wheel for your system yet, and you need that.
 
@@ -71,31 +67,23 @@ Whatever your situation, the safe way to get an sdist is from the PyPI website. 
 
 I first noticed this issue as a result of a friend showing me a blog post from 2022 titled [Someone’s Been Messing With My Subnormals!](https://moyix.blogspot.com/2022/09/someones-been-messing-with-my-subnormals.html). Ostensibly, it's not about Pip at all. It's rather about what can happen to floating-point math in your Python program when C extensions are compiled a certain way and then included in the project, however indirectly. Specifically: there's a compiler option `--ffast-math` supported by both GCC and clang, which indirectly causes the compiled code to mess with global process state, which changes the behaviour of ["subnormal"](https://en.wikipedia.org/wiki/Subnormal_number) floating-point values. I think I have a reasonably good understanding of the technical details involved in this -- but they don't normally concern me, so I don't spend a lot of time thinking about them.
 
-So why am I bringing this up, you ask? Well, it turns out that this story has a buried lede. Because the floating-point math problem involves *global* process state, you can trigger it simply by having specific dependencies - even transitively - in your project. In order to verify how widespread the problem is, and figure out which packages most commonly cause downstream problems, the author determined that it would be necessary to examine *every* package on PyPI. And because of how poorly the ecosystem handles package metadata (more on that another time), the natural way to do a properly *thorough* job of that would be to *download* every package, and then try to scrape metadata out of them (which might be represented a few different ways - depending on whether a wheel is available, and whether the package includes `pyproject.toml` and/or `PKG-INFO` per modern standards).
+So why am I bringing this up, you ask? Well, it turns out that this story has a buried lede. Because the floating-point math problem involves *global* process state, you can trigger it simply by having specific dependencies — even transitively — in your project. In order to verify how widespread the problem is, and figure out which packages most commonly cause downstream problems, the author determined that it would be necessary to examine *every* package on PyPI. And because of how poorly the ecosystem handles package metadata (more on that another time), the natural way to do a properly *thorough* job of that would be to *download* every package, and then try to scrape metadata out of them (which might be represented a few different ways — depending on whether a wheel is available, and whether the package includes `pyproject.toml` and/or `PKG-INFO` per modern standards).
 
-And, well, that's where all hell broke loose:
+And, well, that's where all hell broke loose[^2]:
 
 > I actually started down this path and set about running `pip install --dry-run --ignore-installed --report` on all 397,267 packages. This turned out to be a *terrible* idea. Unbeknownst to me, <span style="color: red">**even with \-\-dry-run pip will execute arbitrary code found in the package's setup.py**</span>. In fact, <span style="color: red">**merely asking pip to** *download* **a package can execute arbitrary code**</span> (see pip issues [7325](https://github.com/pypa/pip/issues/7325) and [1884](https://github.com/pypa/pip/issues/1884) for more details)! So when I tried to dry-run install almost 400K Python packages, [hilarity ensued](https://twitter.com/moyix/status/1566561433898426368). I spent a long time [cleaning up the mess](https://twitter.com/moyix/status/1566578412663209984), and discovered some [pretty poor setup.py practices](https://twitter.com/moyix/status/1566609622680608770) along the way. But hey, at least I got [two free pictures of anime catgirls](https://twitter.com/moyix/status/1566612152558944257), deposited directly into my home directory. Convenient!
 >
 > Once I had managed to clean up the mess (or hopefully, anyway—I never did find out what package tried to execute sudo), I decided I needed a different approach.
 
-(Editor's note: Yes, that last link *does* include the catgirl pictures in question.)
-
 So, to reiterate from the introduction: the arbitrary setup code included with an sdist can be run *even for innocuous sounding "download" commands*.
 
-And, again: I don't fault Python for relying on arbitrary code at install time in general. The *requirements* to set up a Python project are pretty well arbitrarily complex, and nobody has really put forward a system that reliably handles even the common cases in any secure manner - at least, aside from pure Python projects where there's nothing to build. The same problem is also seen in other packaging systems for other languages, like NPM. ([Here's just one of many](https://medium.com/@v_pragma/12-strange-things-that-can-happen-after-installing-an-npm-package-45de7fbf39f0) articles on that topic I found with a [quick search](https://duckduckgo.com/?q=npm+arbitrary+code+on+installation).) And, of course, if you're going to *use* an installed library, it can run arbitrary code at `import` time, or when you call any of its functions. That's just how it is with third-party code: ultimately, trust has to come from somewhere.
+And, again: I don't fault Python for relying on arbitrary code at install time in general. The *requirements* to set up a Python project are pretty well arbitrarily complex, and nobody has really put forward a system that reliably handles even the common cases in any secure manner — at least, aside from pure Python projects where there's nothing to build. The same problem is also seen in other packaging systems for other languages, like NPM. ([Here's just one of many](https://medium.com/@v_pragma/12-strange-things-that-can-happen-after-installing-an-npm-package-45de7fbf39f0) articles on that topic I found with a [quick search](https://duckduckgo.com/?q=npm+arbitrary+code+on+installation).) And, of course, if you're going to *use* an installed library, it can run arbitrary code at `import` time, or when you call any of its functions. That's just how it is with third-party code: ultimately, trust has to come from somewhere.
 
-But the *entire point* of having a command like `pip download` is so that Pip's resolver can figure out which package is appropriate for your system and then *just download it for you*, which you'd typically do *specifically so that you can inspect it* before doing anything with it. (After all, you can't just rely on reading the code on GitHub etc. in general - there's no guarantee that code actually matches what you downloaded. [There's a new system to make that possible](https://docs.pypi.org/trusted-publishers/), but publishers have to opt in to it.) Or maybe you want to store it somewhere, perhaps as part of [setting up your own index](https://stackoverflow.com/questions/18052217). But regardless, you *aren't* trying to install it *yet*.
+But the *entire point* of having a command like `pip download` is so that Pip's resolver can figure out which package is appropriate for your system and then *just download it for you*, which you'd typically do *specifically so that you can inspect it* before doing anything with it.[^3] Or maybe you want to store it somewhere, perhaps as part of [setting up your own index](https://stackoverflow.com/questions/18052217). But regardless, you *aren't* trying to install it *yet*.
 
-The above quote uses the only red text in the entire article, and is also, as far as I know, the main reason it got as much attention as it did. True, not all of those packages were actually downloaded; and of course a lot of them would have been available as wheels. So no, our author did not exactly run 397,267 pieces of untrusted code unintentionally.
+The above quote uses the only red text in the entire article, and is also, as far as I know, the main reason it got as much attention as it did. True, not all of those packages were actually downloaded; and of course a lot of them would have been available as wheels. So no, our author did not exactly run 397,267 pieces of untrusted code unintentionally. (Which is, as the kids said a long time ago, [not a small number](https://www.youtube.com/watch?v=Az49aNuYeJs)!)
 
-But still, I can't pass on the opportunity to make the reference:
-
-<iframe style="width:50%;aspect-ratio:16/9;margin:0 auto;display:block" src="https://www.youtube.com/embed/Az49aNuYeJs" title="YouTube video player" frameborder="0" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<!-- It looks like I have to do the whole thing with raw HTML... -->
-<div style="text-align:center"><em>That is not a small number!</em></div><br />
-
-There's something else I need to point out here. The author of that post, [Brendan Dolan-Gavitt](https://x.com/moyix) (@moyix) is not just some random C expert who read the Pip documentation (but not thoroughly enough). No, Brendan Dolan-Gavitt is a **security researcher** with an impressive publication history [going back to at least 2006](https://moyix.blogspot.com/2006/12/malware-with-twist.html).
+There's something else I need to point out here. The author of that post, [Brendan Dolan-Gavitt](https://x.com/moyix) (@moyix), is not just some random C expert who read the Pip documentation (but not thoroughly enough). No, Brendan Dolan-Gavitt is a *security researcher* with an impressive publication history [going back to at least 2006](https://moyix.blogspot.com/2006/12/malware-with-twist.html).
 
 Yeah.
 
@@ -103,13 +91,13 @@ Again: **do not use Pip to download sdists for examination. Instead, go to the [
 
 I don't know of any official, ready-made, secure automation for using the JSON API for this task. If you decide to implement a solution, please share and promote it.
 
-Using the website interface is also, arguably, the best way to protect yourself against typo-squatters and other malware packages - on top of the PyPI maintenance team's own attempts to remove those projects.
+Using the website interface is also, arguably, the best way to protect yourself against typo-squatters and other malware packages — on top of the PyPI maintenance team's own attempts to remove those projects.
 
 ## Let's Make Things Silly
 
-While I'm thankful to [Wim Jeantine-Glenn](https://pypi.org/user/wim.glenn/) for creating an example (for Pip issue 7325) that demonstrates the problem in a reasonably realistic (but minimal) way, in my opinion it really doesn't show off how absurd this all is.
+While I'm thankful to [Wim Jeantine-Glenn](https://pypi.org/user/wim.glenn/) for filing [issue 7325](https://github.com/pypa/pip/issues/7325) and creating the corresponding example, in my opinion it really doesn't show off how absurd this all is.
 
-With that in mind, I prepared the following Bash script you can use to reproduce the problem on Linux - quickly (less than a second on my 10-year-old machine), directly and *without an Internet connection*. All you need is for `pip` to refer to a working copy of Pip. It's also written to highlight many things that might otherwise not be obvious about the nature of the problem.
+So I prepared the following Bash script you can use to reproduce the problem on Linux — quickly (less than a second on my 10-year-old machine), directly and *without an Internet connection*. All you need is for `pip` to refer to a working copy of pip. It's also written to highlight many things that might otherwise not be obvious about the nature of the problem.
 
 ```
 #!/bin/bash
@@ -142,19 +130,19 @@ pip download --no-deps --no-build-isolation ./demo-0.1.0.tar.gz # [6]
 rm -r demo-0.1.0/ demo-0.1.0.tar.gz
 ```
 
-Footnotes from the code:
+Notes on the code:
 
-1. The general approach is to create a [valid sdist - fully compliant with all up-to-date standards](https://packaging.python.org/en/latest/specifications/source-distribution-format/) - locally, and then ask Pip to "download" the file. Yes, this is a perfectly valid (if pointless) use of `pip download`, as the output will make clear. It's actually pretty easy to create such an sdist - it's just a zipped (or should I say [Zzzzzzzzzzzzzzzipped](https://en.wikipedia.org/wiki/Election_Night_Special)?) tar archive, containing "source" metadata in the form of `pyproject.toml` and "built" metadata in the form of `PKG-INFO`. Note in particular that the folder name includes the name and version for the project - that's part of the expected structure for the sdist.
+1. The general approach is to create a [valid sdist - fully compliant with all up-to-date standards](https://packaging.python.org/en/latest/specifications/source-distribution-format/) — locally, and then ask Pip to "download" the file. Yes, this is a perfectly valid (if pointless) use of `pip download`, as the output will make clear. It's actually pretty easy to create such an sdist — it's just a zipped[^4] tar archive, containing "source" metadata in the form of `pyproject.toml` and "built" metadata in the form of `PKG-INFO`. Note in particular that the folder name includes the name and version for the project — that's part of the expected structure for the sdist.
 
-1. Here we create a `pyproject.toml` file [following the appropriate standards](https://packaging.python.org/en/latest/specifications/pyproject-toml/#pyproject-toml-spec). We have a `[project]` table (originally defined by [PEP 621](https://peps.python.org/pep-0621/)) defining name, version and dependency information. Only the name and version are mandatory - and the version could be marked as "dynamic" instead - but that doesn't make sense for our use case. The dependencies would default to an empty list, but it's more amusing IMO to be explicit about this. We also have a `[build-system]` table (originally defined by [PEP 518](https://peps.python.org/pep-0518/)) explaining what tools to use to create a wheel from the sdist. (Normally, the same tool would be used to create the sdist from a source tree - but in this example, the "build system" we specify is a fake.)
+1. Here we create a `pyproject.toml` file [following the appropriate standards](https://packaging.python.org/en/latest/specifications/pyproject-toml/#pyproject-toml-spec). We have a `[project]` table (originally defined by [PEP 621](https://peps.python.org/pep-0621/)) defining name, version and dependency information. Only the name and version are mandatory — and the version could even be marked as "dynamic" instead, but that doesn't make sense for our use case. The dependencies would default to an empty list, but I think it's more amusing to be explicit about this. We also have a `[build-system]` table (originally defined by [PEP 518](https://peps.python.org/pep-0518/)) explaining what tools to use to create a wheel from the sdist.[^5]
 
-1. Here we create the corresponding ["core metadata"](https://packaging.python.org/en/latest/specifications/core-metadata/#core-metadata) `PKG-INFO` file. Normally this would end up copied verbatim into any corresponding wheel (named `METADATA` inside wheels), unless the project uses dynamic metadata. In order to conform to modern standards, we need to implement at least version 2.2 of the metadata spec - but it turns out that we can trivially implement version 2.4, the most recent. Updates to the spec generally *allow* us to add information, but don't *require* it - for example, version 2.4 allows for [using license files](https://peps.python.org/pep-0639/) in an up-to-date way - but our example project, being ephemeral, doesn't have its own license. As with `pyproject.toml`, only the name and version (and the metadata version) need to be specified.
+1. Here we create the corresponding ["core metadata"](https://packaging.python.org/en/latest/specifications/core-metadata/#core-metadata) `PKG-INFO` file. Normally this would end up copied verbatim into any corresponding wheel (named `METADATA` inside wheels), unless the project uses dynamic metadata. In order to conform to modern standards, we need to implement at least version 2.2 of the metadata spec — but it turns out that we can trivially implement version 2.4, the most recent. Updates to the spec generally *allow* us to add information, but don't *require* it — for example, version 2.4 allows for [using license files](https://peps.python.org/pep-0639/) in an up-to-date way — but our example project, being ephemeral, doesn't have its own license. As with `pyproject.toml`, only the name and version (and the metadata version) need to be specified.
 
 1. Here we define a fake "build system" for the sdist, which just immediately errors out. The name `build.py` corresponds to what was defined in `pyproject.toml`. The main thing I want to highlight here is that **Setuptools has nothing to do with the problem**. For projects that use Setuptools (the default if you don't include a `[build-system]` table), Pip would tell Setuptools to build the project, and Setuptools would (among other things) potentially run a top-level `setup.py` script in order to do so. But this is purely an implementation detail. Setuptools is, in these cases, only doing what it's told. It's entirely Pip's fault that Pip tells Setuptools to do this.
 
-1. Finally we can create the sdist. Notice in particular that the only actual Python code included is the "build system". As described [in part 1](https://zahlman.github.io/posts/2024/12/24/python-packaging-1/), it's perfectly valid for the sdist - as well as any resulting wheel - to define no installable code packages at all. The name `demo` applies to the *distribution* - not to anything that will be `import`ed by users. Anyway, we name the file with the distribution name and version, according to rules [defined in PEP 625](https://peps.python.org/pep-0625/) - there's no wiggle room here.
+1. Finally we can create the sdist. Notice in particular that the only actual Python code included is the "build system". As described [in part 1](https://zahlman.github.io/posts/2024/12/24/python-packaging-1/), it's perfectly valid for the sdist — as well as any resulting wheel — to define no installable code packages at all. The name `demo` applies to the *distribution* — not to anything that will be `import`ed by users. Anyway, we name the file with the distribution name and version, according to rules [defined in PEP 625](https://peps.python.org/pep-0625/); there's no wiggle room here.
 
-1. Now that we have an sdist, we can tell Pip to "download" it, and then we'll clean up by deleting the sdist archive and the corresponding folder. Pip won't actually modify any `site-packages` contents, but it will try to build the sdist into a wheel. Note in particular the `--no-deps` and `--no-build-isolation` flags here, for later.
+1. Now that we have an sdist, we can tell Pip to "download" it, and then we'll clean up by deleting the sdist archive and the corresponding folder. Pip won't actually modify any `site-packages` contents, but it *will* try to build the sdist into a wheel. Note in particular the `--no-deps` and `--no-build-isolation` flags here, for later.
 
 When you try this, you should get a result like:
 
@@ -180,17 +168,17 @@ note: This is an issue with the package mentioned above, not pip.
 hint: See above for details.
 ```
 
-The `Arbitrary code could have been executed here.` message, of course, comes from `build.py` - it's not a warning from Pip.
+The `Arbitrary code could have been executed here.` message, of course, comes from `build.py` — it's not a warning from Pip.
 
-Perhaps the funniest part here is that there are two disclaimers of responsibility from Pip. These are standard messages, and normally make sense - when Pip tells the build system to build a wheel, it can't do anything about bugs in the build system itself, nor about errors in the project's build configuration. But, of course, it *is* a problem with Pip in this case *that a build is attempted at all*.
+Perhaps the funniest thing about this is that there are two disclaimers of responsibility from Pip. These are standard messages, and normally make sense — when Pip tells the build system to build a wheel, it can't do anything about bugs in the build system itself, nor about errors in the project's build configuration. But, of course, it *is* a problem with Pip in this case *that a build is attempted at all*.
 
 It does this even though the file is *already right there in the current directory*, and Pip *knows* that it's right there (`File was already downloaded`) and simply uses the existing file directly.
 
 It does this even though we explicitly told it that we only want to "download" the code, not to build nor install it.
 
-It does this even though we explicitly told it that we don't want to obtain any project dependencies (`--no-deps`). (The `--no-build-isolation` flag is more just for entertainment. It's perfectly valid to include this flag for `pip download` and that it does something meaningful - although not *relevant* to the demo. Normally, when Pip starts a build process, it would create a temporary venv for it, and install *the build system's* dependencies there - along with the build system itself, if not included. Since we include our fake "build system" and it has no dependencies of its own, we save some time by asking Pip to just build in the current environment. This build system isolation, by the way, often results in needing an Internet connection to build projects even though you already have everything necessary installed - a topic for another day.)
+It does this even though we explicitly told it that we don't want to obtain any project dependencies (`--no-deps`).[^6]
 
-It does this with every version of Pip that's compatible with currently supported versions of Python, and would do it with much older versions as well - going back for almost the entire history of Pip, adjusting for UI tweaks and changes to standards made along the way.
+It does this with every version of Pip that's compatible with currently supported versions of Python, and would do it with much older versions as well — going back for almost the entire history of Pip, adjusting for UI tweaks and changes to standards made along the way.
 
 It does this even though we follow every modern packaging standard to the letter. Including some updates that were *specifically* intended to facilitate Pip in avoiding unnecessary builds of this sort.
 
@@ -212,23 +200,23 @@ The name and version already present, and matching, in the `PKG-INFO` file, per 
 
 That name and version.
 
-It's not about dependencies - we explicitly specify `--no-deps` in this test, and I've traced the code and verified that it passes information all the way along the chain to the effect of "we don't need to find out what the dependencies are when we build this project and get the metadata". (If we add a dependency specification, Pip won't try to download it, unless we remove the `--no-deps` flag.)
+It's not about dependencies — we explicitly specify `--no-deps` in this test, and I've traced the code and verified that it passes information all the way along the chain to the effect of "we don't need to find out what the dependencies are when we build this project and get the metadata". (If we add a dependency specification, Pip won't try to download it, unless we remove the `--no-deps` flag.)
 
-Now, it could be argued that, once upon a time, most of that information wasn't reliable. After all, it wasn't until fairly recently that we actually had PEP 625 fully implemented in Setuptools, even though it pretty much matches what Setuptools was already doing - well, aside from the handling of hyphens and underscores, I guess. (And Pip won't complain if you try to install a local file with a non-conforming filename, either. After all, there theoretically are a few old, pre-standard projects already up on PyPI that don't conform, even though Setuptools would have usually generated conforming names back then, and even though Setuptools used to be the only game in town.) And it's not like an installer really needs to care about the name of that top-level folder; it can just extract the archive.
+Now, it could be argued that, once upon a time, most of that information wasn't reliable. After all, it wasn't until fairly recently that we actually had PEP 625 fully implemented in Setuptools, even though it pretty much matches what Setuptools was already doing — well, aside from the handling of hyphens and underscores, I guess.[^7]
 
-And there's no guarantee that build systems actually implement PEP 621 (when creating the sdist), either. It's the official stance of the Pip development team, accordingly, that "tools should not read metadata from `pyproject.toml`" - which makes sense as long as the core metadata specification is still a thing. Notably, Poetry [didn't implement PEP 621 until last September](https://github.com/python-poetry/roadmap/issues/3)). Besides, Pip still supports legacy `setup.py`-based builds, therefore sdists aren't actually required to contain a `pyproject.toml` at all - even though this file is part of the official specification of the "source distribution format".
+And it's not like an installer really needs to care about the name of that top-level folder; it can just extract the archive.
 
-But a `PKG-INFO` file is - and, as far as I can tell, always has been - supposed to be canonical metadata. If the build system adds it to the sdist, anything that's actually in there is supposed to be authoritative, and not subject to change when creating a wheel (or an egg, to consider legacy processes). The *specific purpose* of the version 2.2 update to the core metadata format was to make sure that this file provides reliable name and version info. Those values must now be listed explicitly and cannot be marked as "dynamic" (i.e., to be calculated when creating a wheel) - they must be determined at sdist creation time (i.e., tools that compute a version number from source control history, need to do that when making an sdist from the repository). But as it stands, Pip doesn't even *check if the file is present*.
+And there's no guarantee that build systems actually implement PEP 621 (when creating the sdist), either. It's the official stance of the Pip development team, accordingly, that "tools should not read metadata from `pyproject.toml`" — which makes sense as long as the core metadata specification is still a thing. Notably, Poetry [didn't implement PEP 621 until last September](https://github.com/python-poetry/roadmap/issues/3)). Besides, Pip still supports legacy `setup.py`-based builds, therefore sdists aren't actually required to contain a `pyproject.toml` at all — even though this file is part of the official specification of the "source distribution format".
 
-And Pip is, in a meaningful sense, *supposed to* leverage PEP 625 - since it was written by a Pip developer specifically to avoid this headache, with the expectation that it won't cause a real problem. Quoting from the PEP:
+But a `PKG-INFO` file is — and, as far as I can tell, always has been — supposed to be canonical metadata. If the build system adds it to the sdist, anything that's actually in there is supposed to be authoritative, and not subject to change when creating a wheel (or an egg, to consider legacy processes). The *specific purpose* of the version 2.2 update to the core metadata format was to make sure that this file provides reliable name and version info. Those values must now be listed explicitly and cannot be marked as "dynamic" (i.e., to be calculated when creating a wheel) — they must be determined at sdist creation time (i.e., tools that compute a version number from source control history, need to do that when making an sdist from the repository). But as it stands, Pip doesn't even *check if the file is present*.
+
+And Pip is, in a meaningful sense, *supposed to* leverage PEP 625 — since it was written by a Pip developer specifically to avoid this headache, with the expectation that it won't cause a real problem.[^8] Quoting from the PEP:
 
 > The filename contains the distribution name and version, to aid tools identifying a distribution without needing to download, unarchive the file, and perform costly metadata generation for introspection, if all the information they need is available in the filename.
 >
 > ...
 >
 > Currently, tools that consume sdists should, if they are to be fully correct, treat the name and version parsed from the filename as provisional, and verify them by downloading the file and generating the actual metadata (or reading it, if the sdist conforms to [PEP 643](https://peps.python.org/pep-0643/)). Tools supporting this specification can treat the name and version from the filename as definitive. In theory, this could risk mistakes if a legacy filename is assumed to conform to this PEP, but in practice the chance of this appears to be vanishingly small.
-
-(Just to emphasize: PEP 625 standardizes a *file naming convention*. It took *over two years* to approve, and *almost four years in total* to see its final implementation in Setuptools - never mind any other build backends. And Pip *still* isn't able to take advantage of it, half a year after that.)
 
 Besides, if you're "downloading" a local file, then surely you shouldn't need to check the name and version like this. If you're asking to get a file from PyPI (or another index), meanwhile, you're already requesting it by name and version - and it should be the index's responsibility to ensure that it gives you the right file. Even if you don't trust the index (why are you using it, then?), nothing in the Pip command we're using actually *asks* to verify that the download correctly represents the name and version requested.
 
@@ -277,7 +265,7 @@ Notes:
 
 3. We make a `PKG-INFO` "built metadata" file as before, and here we'll specify a third conflicting name of `demo-c` and version `0.3.0`.
 
-4. Although the standard (as far as I can tell) allows you to distribute wheels with no Python modules or packages in them, Flit insists on a top-level name (because it only does automatic discovery of whether or not you use [src layout](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/), and thus doesn't offer explicit configuration options for what packages are present). So we create an empty `demo_b.py` to avoid an error from Flit. (Note that the Python filename uses an underscore so that it would hypothetically work with `import`; but *distribution* names are allowed to contain hyphens - which are then normalized to underscores in filenames, so that it's clear where the name ends and the version begins.)
+4. Although the standard (as far as I can tell) allows you to distribute wheels with no Python modules or packages in them, Flit insists on a top-level name[^9]. So we create an empty `demo_b.py` to avoid an error from Flit.
 
 5. We set up the final conflicting name, `demo-d`, and version, `0.4.0`, in the filename for the sdist.
 
@@ -300,13 +288,13 @@ Now, to some extent it's Flit's choice that we end up with `demo-b` as the repor
 
 Notably, though, the file names aren't used: `flit-core` can't see the name of the original tarball, nor the name of the top-level folder in that tarball - following the standard, the build system is given already-unpacked source, and runs within that directory. Although the information in these filenames is supposed to be reliable following PEP 625, not only does Pip not use it, but the build backend *can't* use it (because the build *front*end doesn't *provide* it).
 
-But the real reason I'm showing you this, of course, is because **Pip doesn't report any error**. Pip receives an sdist with all sorts of contradictory information, goes out of its way to invoke `flit-core` to build a wheel, gets a wheel for a `demo-b` package that doesn't match the original filename... *and then it doesn't care*. This result is, apparently, a "successful download". Oh, and that wheel is ultimately discarded - it doesn't show up in `pip cache list` afterward. Ultimately, the result of all that work was just to make the output say `Successfully downloaded demo-b` rather than `Successfully downloaded demo_d`. (Of course, `demo-d` and `demo_d` are both valid distribution names, so the filename doesn't unambiguously represent the distribution name.)
+But the real reason I'm showing you this, of course, is because **Pip doesn't report any error**. Pip receives an sdist with all sorts of contradictory information, goes out of its way to invoke `flit-core` to build a wheel, gets a wheel for a `demo-b` package that doesn't match the original filename... *and then it doesn't care*. This result is, apparently, a "successful download". Oh, and that wheel is ultimately discarded — it doesn't show up in `pip cache list` afterward. Ultimately, the result of all that work was just to make the output say `Successfully downloaded demo-b` rather than `Successfully downloaded demo_d`. (Of course, `demo-d` and `demo_d` are both valid distribution names, so the filename doesn't unambiguously represent the distribution name.)
 
 (But considering that *we already had the file*, would it be any less ridiculous for Pip to say the download was *un*successful?)
 
 ## History
 
-When I started writing this post, I knew that this issue had existed for a long time, but I wasn't completely sure when it had been introduced. I did know that PyPI hosts versions of Pip going all the way back to [0.2](https://pypi.org/project/pip/0.2/), which is the first to bear the name "Pip" (having been [originally named](https://en.wikipedia.org/wiki/Pip_%28package_manage%29#History) "pyinstall"). Since I was lagging behind on editing, I decided I might as well do a bit more research. With some difficulty (and perhaps a story for another time), I managed to set up Pip 0.2 in a separate environment for testing.
+When I started writing this post, I knew that this issue had existed for a long time, but I wasn't completely sure when it had been introduced. I did know that PyPI hosts versions of Pip going all the way back to [0.2](https://pypi.org/project/pip/0.2/), which is the first to bear the name "Pip" (having been [originally named](https://en.wikipedia.org/wiki/Pip_%28package_manage%29#History) "pyinstall"). Since I was lagging behind on editing, I decided I might as well do a bit more research. With some difficulty, I managed to set up Pip 0.2 in a separate environment for testing.
 
 Of course, it requires Python 2.x, and the command syntax has changed over the years, and so have the packaging standards. And in those days, Pip explicitly had Setuptools as a dependency.
 
@@ -314,7 +302,7 @@ But I did eventually manage to create a compatible test project (with actually a
 
 And just as I expected, the "download" and "unpack" process would still "build" the project separately, and therefore run arbitrary code from `setup.py`.
 
-So there you have it - the problem has existed for Pip's entire history, over 16 years.
+So there you have it — the problem has existed for Pip's entire history, over 16 years.
 
 Just to round things off, I've assembled a timeline of relevant events, thus:
 
@@ -448,15 +436,13 @@ It is [discovered and reported on issue 1884](https://github.com/pypa/pip/issues
 
 ### March 2021
 
-[Pip issue 9701](https://github.com/pypa/pip/issues/9701), "pip download \-\-no-deps tries to use PEP517 so badly it is not usable to download stuff", is opened. We get this choice quote:
+[Pip issue 9701](https://github.com/pypa/pip/issues/9701), "pip download \-\-no-deps tries to use PEP517 so badly it is not usable to download stuff", is opened. We get this choice quote[^10]:
 
 > The problem is that the only way to be sure that a sdist actually provides the version you specify is to build it. Yes, we could rely on the sdist filename, but it's not technically reliable, and we'd need to special-case stuff to make it work.
 >
 > If and when build backends start including [PEP 643](https://peps.python.org/pep-0643/) style metadata in sdists, to a level where it's worth the effort to check it before trying a build, we could use that to avoid the build step where the data is available statically. But I'm not even sure if any tools have implemented PEP 643 yet...
 >
 > To be honest, though, if you want to just download a sdist from PyPI, pip probably isn't the tool you want. It's not that hard to query the PyPI JSON interface for the sdist url, and wget it. If I were doing this often enough that manually downloading via the web interface was insufficient, that's what I'd do.
-
-(Editor's note: the link to PEP 643, "Metadata for Package Source Distributions", is not present in the original. To be fair, at this point the PEP had only been accepted a few months ago. Before that point, to my understanding, sdists were still expected to include a `PKG-INFO` file, but it's unclear what if anything one could actually *do with* that information.)
 
 Meanwhile, back on issue 1884, in response to someone ruminating about forking Pip or starting work on a replacement:
 
@@ -513,3 +499,37 @@ Setuptools issue 3593 is closed and then promptly reopened due to confusion over
 ### June 2024
 
 Setuptools issue 3593 [is properly closed again, fixed by PR 4434](https://github.com/pypa/setuptools/pull/4434) - although there is additional discussion in the meantime of other backwards compatibility issues which may not have been addressed.
+
+## Meta
+
+{{% hitcounter %}}
+
+### Changelog
+
+**March 29, 2026**: Moved this meta section to the bottom; did some minor copyediting (in particular, extracting footnotes from long parentheticals).
+
+----
+
+[^1]: After all, sdists are just ordinary `.tar.gz` files. Pip lets you install from local files (by specifying a file path instead of a PyPI package name), too, so you can download the file separately and then install it explicitly.
+
+[^2]: In case youre wondering: yes, the tweet linked at the end of the quote *does* include the catgirl pictures it refers to.
+
+[^3]: After all, you can't just rely on reading the code on GitHub etc. in general. There's no guarantee that the code on GitHub actually matches what you downloaded — again, much the same as with other package systems such as NPM. ([There's a new system to make that possible](https://docs.pypi.org/trusted-publishers/), but publishers have to opt in to it.)
+
+[^4]: Or should I say [Zzzzzzzzzzzzzzzipped](https://en.wikipedia.org/wiki/Election_Night_Special)?
+
+[^5]: Normally, the same tool would be used to create the sdist from a source tree — but as described further down, in this example, the "build system" we specify is a fake anyway.
+
+[^6]: The `--no-build-isolation` flag here is really just for entertainment. It's perfectly valid to include this flag for `pip download` and it even does something meaningful — although not *relevant* to the demo. Normally, when Pip starts a build process, it would create a temporary venv for it, and install *the build system's* dependencies there — along with the build system itself, if not included. Since we include our fake "build system" and it has no dependencies of its own, we save some time by asking Pip to just build in the current environment. (By the way, this "build system isolation" system often results in needing an Internet connection to build projects *even though you already have everything necessary installed*.)
+
+[^7]: And Pip won't complain if you try to install a local file with a non-conforming filename, either. After all, there theoretically are a few old, pre-standard projects already up on PyPI that don't conform, even though Setuptools would have usually generated conforming names back then, and even though Setuptools used to be the only game in town.
+
+[^8]: Just to emphasize: PEP 625 standardizes a *file naming convention*. It took *over two years* to approve, and *almost four years in total* to see its final implementation in Setuptools — never mind any other build backends. And Pip *still* isn't able to take advantage of it, half a year after that.
+
+[^9]: As I understood it when I originally wrote the post: "this is because Flit only does automatic discovery of whether or not you use [src layout](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/), and thus doesn't offer explicit configuration options for what packages are present." But considering that it [*does* let you choose a separate import package name](https://flit.pypa.io/en/stable/pyproject_toml.html#module-section), now it seems to me like it should be possible to support multiple top-level packages easily enough, too.
+
+In `bbbb` my intent is not to do automatic discovery at all, but instead allow (and expect) explicit configuration of what top-level packages are in the project.
+
+Also note here: the Python filename uses an underscore so that it would hypothetically work with `import`; but *distribution* names are allowed to contain hyphens — which are then normalized to underscores in filenames, so that it's clear where the name ends and the version begins. So Flit would be rather less useful without this `[tool.flit.module]` configuration option.
+
+[^10]: The link to PEP 643, "Metadata for Package Source Distributions", is not present in the original; I added it. To be fair, that PEP had only been accepted a few months earlier. Before that point, to my understanding, sdists were still expected to include a `PKG-INFO` file, but it's unclear what (if anything) one could actually *do with* the information there.
