@@ -16,7 +16,7 @@ Anyway, building Jekyll pages locally was literally the only reason I had Ruby i
 
 But while I would have switched anyway as long as I could make things work, I *have* noticed that the Default Nikola Blog Experience (TM) feels a lot better than what Jekyll offers me:
 
-* Post links on the main page show the post contents by default, and make it very easy to trim that down to a teaser. I get a "Read more..." link out of box with straightforward customization.
+* Post links on the main page show the post contents by default, and make it very easy to trim that down to a teaser. I get a "Read more…" link out of box with straightforward customization.
 
 * The CSS is nicer for the default blog theme, despite still being quite minimal. In particular, font sizes for header tags make more sense, especially with inline code formatting within a header.
 

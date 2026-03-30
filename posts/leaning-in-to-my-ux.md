@@ -48,7 +48,7 @@ As I mentioned in the introduction, when I set up the system originally, I had i
 
 But as it happens, that one time that I ran into a serious space crunch with Linux ended up being the *only* time I booted Windows ever since. I think I can safely say I've left it behind for good, although I still have the old SSD (which, I suppose, serves as one more backup of some of my old data).
 
-Late last year, after upgrading Mint (all the way from 20.3 to 22), I decided to repurpose the partition I'd made on the new SSD for Windows. It's now where my home folders reside, while the original "Linux user-space" partition is now for large data (shared between user accounts). I've also ended up with a rather complex system of bind mounts and redirections, *intended* to make things easier for myself should I ever try my hand at distro-hopping. (Of course, no plan survives first contact with the enemy....)
+Late last year, after upgrading Mint (all the way from 20.3 to 22), I decided to repurpose the partition I'd made on the new SSD for Windows. It's now where my home folders reside, while the original "Linux user-space" partition is now for large data (shared between user accounts). I've also ended up with a rather complex system of bind mounts and redirections, *intended* to make things easier for myself should I ever try my hand at distro-hopping. (Of course, no plan survives first contact with the enemy….)
 
 Specifically, my setup involves:
 

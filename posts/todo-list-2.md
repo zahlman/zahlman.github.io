@@ -7,7 +7,7 @@ Today's post is about a folder on my desktop named `dev`. It's where I've kept (
 
 <!-- END_TEASER -->
 
-## But first...
+## But first…
 
 [A little while back, I resolved](/meta/2024/12/20/todo-finish-todo-list.html) to establish a daily habit of work on this blog and/or my code projects, with the goal of posting every weekday.
 
@@ -121,11 +121,11 @@ It seems hard to make these points briefly — perhaps my ideas will be clearer 
 
 * I really want to make some kind of tool for handling common simple representations of structured text data — so, XML, TOML, JSON, CSV (viewing the data as simply a list of dicts or list of lists) and possibly a few others — and converting between them (with warnings for structures too complex to store into CSV). It would preserve comments where applicable, as well as metadata about how the original data was represented in cases where multiple representations are possible (like how [tomlkit](https://github.com/python-poetry/tomlkit) can preserve these things for TOML specifically). And for the in-code representation (which of course you could modify before writing out data), it would "auto-vivify" like traditional Perl data strucutres.
 
-  However, there are probably a lot of unknown unknowns in putting together a coherent design for something like this; I really haven't thought about it as much as I'd like to pretend I have. Scope creep is a definite issue here. (Rules for filtering or otherwise transforming the data? Schema validation? etc. etc....)
+  However, there are probably a lot of unknown unknowns in putting together a coherent design for something like this; I really haven't thought about it as much as I'd like to pretend I have. Scope creep is a definite issue here. (Rules for filtering or otherwise transforming the data? Schema validation? etc. etc.…)
 
   (Also, [my first choice of name was taken for some machine-learning thing](https://pypi.org/project/automl/).)
 
-## Shelved... ?
+## Shelved… ?
 
 There are many more old scraps of code in my `dev/` folder that I'll likely never touch again — including projects that were prototypes for, or superseded by, other things mentioned above.
 

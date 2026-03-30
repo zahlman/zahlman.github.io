@@ -125,7 +125,7 @@ As explained in the previous section, practically speaking you can only have one
 
 Plus, if you want your users to have a smooth installation experience (and not go yelling at the Pip maintainers about something that was *your* fault), you'll want to test deploying your code. That requires the ability to start from scratch, which you do with a new virtual environment.
 
-But now perhaps you wonder: the system environment should be fine for *non-programmers*, who just want to use someone else's application written in Python... right?
+But now perhaps you wonder: the system environment should be fine for *non-programmers*, who just want to use someone else's application written in Python… right?
 
 *No, not really.*
 
@@ -159,7 +159,7 @@ On the other hand, *developers* have all of those needs *plus several more, whic
 
 And then many others will need *none* of that, and be overwhelmed with a tool that documents way too many options.
 
-Something that isn't intended to be a secret, but doesn't get mentioned nearly often enough: the PEPs that [describe pyproject.toml](https://packaging.python.org/en/latest/specifications/pyproject-toml/) were conceived with the *explicit intent* that third parties would create multiple different build backends. And the `[tool]` table was provided so that existing single-purpose tools (such as Black and other linters or formatters, and MyPy and other type checkers, and automation systems like Tox and Nox, etc....) could all put their config data in a single "project" file. (Even though the file *nominally* existed specifically to *describe the wheel-building process*, leading to an [identity crisis](https://discuss.python.org/t/_/29684) of sorts.) But what ended up happening, of course, is that we got competition in *workflow tools* trying to manage everything, because that's what the community felt was lacking. And then each of those tools implemented its own build backend anyway.
+Something that isn't intended to be a secret, but doesn't get mentioned nearly often enough: the PEPs that [describe pyproject.toml](https://packaging.python.org/en/latest/specifications/pyproject-toml/) were conceived with the *explicit intent* that third parties would create multiple different build backends. And the `[tool]` table was provided so that existing single-purpose tools (such as Black and other linters or formatters, and MyPy and other type checkers, and automation systems like Tox and Nox, etc….) could all put their config data in a single "project" file. (Even though the file *nominally* existed specifically to *describe the wheel-building process*, leading to an [identity crisis](https://discuss.python.org/t/_/29684) of sorts.) But what ended up happening, of course, is that we got competition in *workflow tools* trying to manage everything, because that's what the community felt was lacking. And then each of those tools implemented its own build backend anyway.
 
 ## Yeah, yeah, yeah
 

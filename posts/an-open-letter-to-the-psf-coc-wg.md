@@ -138,7 +138,7 @@ I, Karl Knechtel, am a Pythonista with close to 20 years of experience using Pyt
 
 ### Corrections and disputes
 
-**December 29, 2024**: In the "Dramatis Personae" section, I described Joannah Nanjekye as "as far as I am able to discern... the only female core [Python] dev who is not white". In private correspondence from a third party, it was brought to my attention that [Mariatta](https://mariatta.ca/) ([Wijaya](https://ca.linkedin.com/in/mariatta), but it appears she normally goes by first name only) could also be described that way.
+**December 29, 2024**: In the "Dramatis Personae" section, I described Joannah Nanjekye as "as far as I am able to discern… the only female core [Python] dev who is not white". In private correspondence from a third party, it was brought to my attention that [Mariatta](https://mariatta.ca/) ([Wijaya](https://ca.linkedin.com/in/mariatta), but it appears she normally goes by first name only) could also be described that way.
 
 I don't think that accords with my personal construction of race, but this is not at all an objective matter and others are welcome to see things differently. Although not directly relevant to the post, Mariatta is a prominent figure on the Python dev team (for example, she [ran (unsuccessfully) in the recent Steering Council election](https://discuss.python.org/t/_/71950), and is a two-time PyCon chair) so this note is definitely worth including. I apologize for the delay in doing so.
 

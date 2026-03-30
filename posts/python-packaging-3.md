@@ -36,7 +36,7 @@ You've just learned that Pip has a `download` command, so you try:
     :::bash
     $ pip download issue7325
 
-... and *promptly get pwnt anyway*. The next thing you know, you're getting a message (because this is white-hat hacking; no actual harm was done — *this time*…) every time you start Python in that environment:
+…and *promptly get pwnt anyway*. The next thing you know, you're getting a message (because this is white-hat hacking; no actual harm was done — *this time*…) every time you start Python in that environment:
 
     WARNING: use of "pip download --no-deps" allowed arbitrary code execution
              see https://github.com/pypa/pip/issues/7325
@@ -288,7 +288,7 @@ Now, to some extent it's Flit's choice that we end up with `demo-b` as the repor
 
 Notably, though, the file names aren't used: `flit-core` can't see the name of the original tarball, nor the name of the top-level folder in that tarball - following the standard, the build system is given already-unpacked source, and runs within that directory. Although the information in these filenames is supposed to be reliable following PEP 625, not only does Pip not use it, but the build backend *can't* use it (because the build *front*end doesn't *provide* it).
 
-But the real reason I'm showing you this, of course, is because **Pip doesn't report any error**. Pip receives an sdist with all sorts of contradictory information, goes out of its way to invoke `flit-core` to build a wheel, gets a wheel for a `demo-b` package that doesn't match the original filename... *and then it doesn't care*. This result is, apparently, a "successful download". Oh, and that wheel is ultimately discarded — it doesn't show up in `pip cache list` afterward. Ultimately, the result of all that work was just to make the output say `Successfully downloaded demo-b` rather than `Successfully downloaded demo_d`. (Of course, `demo-d` and `demo_d` are both valid distribution names, so the filename doesn't unambiguously represent the distribution name.)
+But the real reason I'm showing you this, of course, is because **Pip doesn't report any error**. Pip receives an sdist with all sorts of contradictory information, goes out of its way to invoke `flit-core` to build a wheel, gets a wheel for a `demo-b` package that doesn't match the original filename… *and then it doesn't care*. This result is, apparently, a "successful download". Oh, and that wheel is ultimately discarded — it doesn't show up in `pip cache list` afterward. Ultimately, the result of all that work was just to make the output say `Successfully downloaded demo-b` rather than `Successfully downloaded demo_d`. (Of course, `demo-d` and `demo_d` are both valid distribution names, so the filename doesn't unambiguously represent the distribution name.)
 
 (But considering that *we already had the file*, would it be any less ridiculous for Pip to say the download was *un*successful?)
 
@@ -424,7 +424,7 @@ It is not really explained why such a hypothetical result should be a problem (o
 
 ### September 2020
 
-[Pip issue 8850](https://github.com/pypa/pip/issues/8850), "`pip download --no-deps` runs `setup.py egg_info` unnecessarily and fails", is opened. Notably, the name of the [`egg_info` subcommand](https://setuptools.pypa.io/en/latest/deprecated/commands.html#egg-info-create-egg-metadata-and-set-build-tags) refers to the long-outdated "egg" format for packages; Pip still supports this (but at least it's *deprecated*... since 23.2... on Python 3.11 and up... and there may still be binary distribution formats that use the corresponding `.egg-info` metadata format). This report was dismissed as a bug in the package (which was trying to use undocumented internals of Pip in its `setup.py` logic).
+[Pip issue 8850](https://github.com/pypa/pip/issues/8850), "`pip download --no-deps` runs `setup.py egg_info` unnecessarily and fails", is opened. Notably, the name of the [`egg_info` subcommand](https://setuptools.pypa.io/en/latest/deprecated/commands.html#egg-info-create-egg-metadata-and-set-build-tags) refers to the long-outdated "egg" format for packages; Pip still supports this (but at least it's *deprecated*… since 23.2… on Python 3.11 and up… and there may still be binary distribution formats that use the corresponding `.egg-info` metadata format). This report was dismissed as a bug in the package (which was trying to use undocumented internals of Pip in its `setup.py` logic).
 
 ### October 2020
 
