@@ -130,6 +130,9 @@
     /* Theme blue and green: nearly as light/dark as text, intense. */
     --green: oklch(from var(--faded-2) l 100% 135deg);
     --blue: oklch(from var(--faded-2) l 100% 255deg);
+    /* background-ish colour for badges. */
+    --bggreen: oklch(from var(--shaded-2) l 100% 135deg);
+    --bgblue: oklch(from var(--shaded-2) l 100% 255deg);
 }
 
 /* make <a> match the bottom header stripe (blue)? */
@@ -437,6 +440,7 @@ div.giscus {border: 1px solid --var(text);}
 
 /* Badge style. */
 .badge {
+    color:var(--faded-2);
     display:inline-block;
     padding:.25em .4em;
     font-size:75%;
@@ -445,19 +449,12 @@ div.giscus {border: 1px solid --var(text);}
     text-align:center;
     white-space:nowrap;
     vertical-align:baseline;
-    border-radius:.25rem;
-    border:1px solid #000; /* This was separate and further down before */
-    transition:color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out
+    border-radius:.25em;
+    outline:0.25em solid var(--shaded-2);
+    text-decoration:none;
+    margin-top:0.5em;
+    margin-bottom:0.5em;
 }
-
-@media (prefers-reduced-motion:reduce) {
-    .badge {transition:none}
-}
-
-a.badge:focus, a.badge:hover {text-decoration:none}
-.badge:empty {display:none}
-.btn .badge {position:relative;top:-1px}
-.badge-pill {padding-right:.6em;padding-left:.6em;border-radius:10rem}
 
 /* The template currently generates everything as 'badge-secondary'.
  * (This uses `_tcat_link` in `tag_helper.tmpl`.)
@@ -467,9 +464,14 @@ a.badge:focus, a.badge:hover {text-decoration:none}
 a.badge-primary:focus,a.badge-primary:hover {color:#fff;background-color:#0062cc}
 a.badge-primary.focus,a.badge-primary:focus {outline:0;box-shadow:0 0 0 .2rem rgba(0,123,255,.5)}
 
-.badge-secondary {color:#fff;background-color:#6c757d}
-a.badge-secondary:focus,a.badge-secondary:hover {color:#fff;background-color:#545b62}
-a.badge-secondary.focus,a.badge-secondary:focus {outline:0;box-shadow:0 0 0 .2rem rgba(108,117,125,.5)}
+.badge-secondary {
+    background-color:var(--bggreen);
+    outline-color:color-mix(in srgb-linear, var(--bg) 50%, var(--bggreen) 50%);
+}
+a.badge-secondary:focus,a.badge-secondary:hover {
+    color:var(--text);
+    outline-color:var(--green);
+}
 
 /* Make badges appear side by side. */
 .list-inline
