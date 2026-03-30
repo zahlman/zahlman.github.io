@@ -1,6 +1,6 @@
 # New year, new blog #meta #python #nikola #jekyll ?2025-01-01
 
-You're not imagining things - the blog has a whole new look, in large part as a result of switching to the [Nikola](https://getnikola.com) site generator.
+You're not imagining things — the blog has a whole new look, in large part as a result of switching to the [Nikola](https://getnikola.com) site generator.
 
 <!-- END_TEASER -->
 
@@ -24,7 +24,7 @@ But while I would have switched anyway as long as I could make things work, I *h
 
 * Posts automatically get previous/next links at the bottom, and controlling pagination for the main index is trivial.[^3]
 
-Overall, I'm much happier with what I have now. Aside from what I got for free (or at least very cheap) from Nikola, I've also set up a new system for hit counters - going forward, every post will have one, absent a compelling reason to exclude it. I'm restarting all the counters today, although you can still access the stats for the old counters I considered temporary — you just won't automatically bump them by refreshing the page.
+Overall, I'm much happier with what I have now. Aside from what I got for free (or at least very cheap) from Nikola, I've also set up a new system for hit counters — going forward, every post will have one, absent a compelling reason to exclude it. I'm restarting all the counters today, although you can still access the stats for the old counters I considered temporary — you just won't automatically bump them by refreshing the page.
 
 ## Meta
 

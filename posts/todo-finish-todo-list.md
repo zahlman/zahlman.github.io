@@ -18,7 +18,7 @@ A statement, not a question.
 
 I checked. It was indeed empty.
 
-Of course, my original intent was clear. Despite all the time that I'd spent vaguely thinking about things I wanted to get done, mentally categorizing them, despairing over my repeated failure to engage with them - and of course not actually doing them - I simply had never gotten around to writing them down.
+Of course, my original intent was clear. Despite all the time that I'd spent vaguely thinking about things I wanted to get done, mentally categorizing them, despairing over my repeated failure to engage with them — and of course not actually doing them — I simply had never gotten around to writing them down.
 
 Perhaps I should have put something in that file right away. Anything. Even just "write something here".
 
@@ -70,7 +70,7 @@ I even started drafting some more blog posts. I just didn't finish any of them.
 
 I've come to realize that, for non-recreational purposes, posting on forums **really isn't an efficient use of my time** (and neither was most of what I was writing on the Discourse). My recent forum posts show me that I really do enjoy writing about these topics[^2] — but helping someone troubleshoot a problem on a forum generally only helps that person. Even if I write, say, a guide or a tutorial or other useful information that helps people understand Python packaging, it's only useful if people who need that information can find it.
 
-With a blog, I can at least refer people to past articles instead of rewriting explanations. And with luck, eventually other people will start linking them, too. For reasons I'll have to cover separately, I no longer write questions or answers on Stack Overflow — although I do edit content there. I've also written questions and answers on [Codidact](https://codidact.com) - and I hope to get back into that in the new year.
+With a blog, I can at least refer people to past articles instead of rewriting explanations. And with luck, eventually other people will start linking them, too. For reasons I'll have to cover separately, I no longer write questions or answers on Stack Overflow — although I do edit content there. I've also written questions and answers on [Codidact](https://codidact.com) — and I hope to get back into that in the new year.
 
 But for now, I'm focusing on the blog, and on the code projects I currently find most important: a replacement for Pip and Pipx which I'm calling PAPER (still in planning), and a [build backend for Python packages called `bbbb`](https://github.com/zahlman/bbbb/). (In its current state, `bbbb` is… technically usable, but perhaps only by me. Please don't mind the broken link in `README.md`. During my various attempts to get back into coding in the last few months, I set up some new-project tooling with a template that doesn't quite suit my current workflow. At least not until I get up to speed with [RTD](https://about.readthedocs.com/), anyway.)
 

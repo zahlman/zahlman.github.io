@@ -132,7 +132,7 @@ rm -r demo-0.1.0/ demo-0.1.0.tar.gz
 
 Notes on the code:
 
-1. The general approach is to create a [valid sdist - fully compliant with all up-to-date standards](https://packaging.python.org/en/latest/specifications/source-distribution-format/) — locally, and then ask Pip to "download" the file. Yes, this is a perfectly valid (if pointless) use of `pip download`, as the output will make clear. It's actually pretty easy to create such an sdist — it's just a zipped[^4] tar archive, containing "source" metadata in the form of `pyproject.toml` and "built" metadata in the form of `PKG-INFO`. Note in particular that the folder name includes the name and version for the project — that's part of the expected structure for the sdist.
+1. The general approach is to create a [valid sdist that is fully compliant with all up-to-date standards](https://packaging.python.org/en/latest/specifications/source-distribution-format/) in the current directory, and then ask Pip to "download" the file. Yes, this is a perfectly valid (if pointless) use of `pip download`, as the output will make clear. It's actually pretty easy to create such an sdist — it's just a zipped[^4] tar archive, containing "source" metadata in the form of `pyproject.toml` and "built" metadata in the form of `PKG-INFO`. Note in particular that the folder name includes the name and version for the project — that's part of the expected structure for the sdist.
 
 1. Here we create a `pyproject.toml` file [following the appropriate standards](https://packaging.python.org/en/latest/specifications/pyproject-toml/#pyproject-toml-spec). We have a `[project]` table (originally defined by [PEP 621](https://peps.python.org/pep-0621/)) defining name, version and dependency information. Only the name and version are mandatory — and the version could even be marked as "dynamic" instead, but that doesn't make sense for our use case. The dependencies would default to an empty list, but I think it's more amusing to be explicit about this. We also have a `[build-system]` table (originally defined by [PEP 518](https://peps.python.org/pep-0518/)) explaining what tools to use to create a wheel from the sdist.[^5]
 
@@ -218,7 +218,7 @@ And Pip is, in a meaningful sense, *supposed to* leverage PEP 625 — since it w
 >
 > Currently, tools that consume sdists should, if they are to be fully correct, treat the name and version parsed from the filename as provisional, and verify them by downloading the file and generating the actual metadata (or reading it, if the sdist conforms to [PEP 643](https://peps.python.org/pep-0643/)). Tools supporting this specification can treat the name and version from the filename as definitive. In theory, this could risk mistakes if a legacy filename is assumed to conform to this PEP, but in practice the chance of this appears to be vanishingly small.
 
-Besides, if you're "downloading" a local file, then surely you shouldn't need to check the name and version like this. If you're asking to get a file from PyPI (or another index), meanwhile, you're already requesting it by name and version - and it should be the index's responsibility to ensure that it gives you the right file. Even if you don't trust the index (why are you using it, then?), nothing in the Pip command we're using actually *asks* to verify that the download correctly represents the name and version requested.
+Besides, if you're "downloading" a local file, then surely you shouldn't need to check the name and version like this. If you're asking to get a file from PyPI (or another index), meanwhile, you're already requesting it by name and version — and it should be the index's responsibility to ensure that it gives you the right file. Even if you don't trust the index (why are you using it, then?), nothing in the Pip command we're using actually *asks* to verify that the download correctly represents the name and version requested.
 
 ## In the End, it Doesn't Even Matter
 
@@ -286,7 +286,7 @@ Successfully downloaded demo-b
 
 Now, to some extent it's Flit's choice that we end up with `demo-b` as the reported "successfully downloaded" package. Normally, the sdist provided to `flit-core` would also have been created by `flit-core`, so the mismatch between the `pyproject.toml` and `PKG-INFO` couldn't happen. Flit's choice, apparently, is to ignore the `PKG-INFO` file completely and re-create `METADATA` based on the `pyproject.toml` contents.
 
-Notably, though, the file names aren't used: `flit-core` can't see the name of the original tarball, nor the name of the top-level folder in that tarball - following the standard, the build system is given already-unpacked source, and runs within that directory. Although the information in these filenames is supposed to be reliable following PEP 625, not only does Pip not use it, but the build backend *can't* use it (because the build *front*end doesn't *provide* it).
+Notably, though, the file names aren't used: `flit-core` can't see the name of the original tarball, nor the name of the top-level folder in that tarball — following the standard, the build system is given already-unpacked source, and runs within that directory. Although the information in these filenames is supposed to be reliable following PEP 625, not only does Pip not use it, but the build backend *can't* use it (because the build *front*end doesn't *provide* it).
 
 But the real reason I'm showing you this, of course, is because **Pip doesn't report any error**. Pip receives an sdist with all sorts of contradictory information, goes out of its way to invoke `flit-core` to build a wheel, gets a wheel for a `demo-b` package that doesn't match the original filename… *and then it doesn't care*. This result is, apparently, a "successful download". Oh, and that wheel is ultimately discarded — it doesn't show up in `pip cache list` afterward. Ultimately, the result of all that work was just to make the output say `Successfully downloaded demo-b` rather than `Successfully downloaded demo_d`. (Of course, `demo-d` and `demo_d` are both valid distribution names, so the filename doesn't unambiguously represent the distribution name.)
 
@@ -316,7 +316,7 @@ It's reported in [Pip issue 315](https://github.com/pypa/pip/issues/315) that `p
 
 ### January 2012
 
-It's pointed out in [Pip issue 425](https://github.com/pypa/pip/issues/425) that Pip runs arbitrary code from `setup.py` in a separate context - the risk of the connection to PyPI being spoofed. (In those days, SSL and HTTPS were not nearly so plug-and-play as they are now.)
+It's pointed out in [Pip issue 425](https://github.com/pypa/pip/issues/425) that Pip runs arbitrary code from `setup.py` in a separate context — the risk of the connection to PyPI being spoofed. (In those days, SSL and HTTPS were not nearly so plug-and-play as they are now.)
 
 ### February 2012
 
@@ -342,7 +342,7 @@ It's pointed out in [Pip issue 425](https://github.com/pypa/pip/issues/425) that
 
 (This was before wheels existed, of course, so that would have been even more true.)
 
-There are several later duplicates of the issue - not all of them recognized and marked as such. For example, [issue 2103](https://github.com/pypa/pip/issues/2103) wasn't marked as a duplicate.
+There are several later duplicates of the issue — not all of them recognized and marked as such. For example, [issue 2103](https://github.com/pypa/pip/issues/2103) wasn't marked as a duplicate.
 
 ### April 2015
 
@@ -498,7 +498,7 @@ Setuptools issue 3593 is closed and then promptly reopened due to confusion over
 
 ### June 2024
 
-Setuptools issue 3593 [is properly closed again, fixed by PR 4434](https://github.com/pypa/setuptools/pull/4434) - although there is additional discussion in the meantime of other backwards compatibility issues which may not have been addressed.
+Setuptools issue 3593 [is properly closed again, fixed by PR 4434](https://github.com/pypa/setuptools/pull/4434) — although there is additional discussion in the meantime of other backwards compatibility issues which may not have been addressed.
 
 ## Meta
 
