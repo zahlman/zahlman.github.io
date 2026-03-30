@@ -102,14 +102,14 @@
 @media (prefers-color-scheme: light) {
     :root {
         --bg:#f8f9fa;
-        --text:#343a40;
+        --text:#000000; /* #343a40; */
     }
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
         --bg:#121416;
-        --text:#cbd3da;
+        --text:#e2e6ea; /* #cbd3da; */
     }
 }
 
