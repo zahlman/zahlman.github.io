@@ -1,24 +1,14 @@
 # Timing #python #python-standard-library ?2023-04-06
 
-Two hundred and forty-one months ago, on March 5, 2023, a then-not-as-well-known man by the name of Guido van Rossum made the [first commit](https://github.com/python/cpython/commit/b3f09d4331e7d23eeb8166dda0504b56ec4e7edc) of the `timeit` module in Python's standard library.
+Two hundred and forty-one months ago, on March 5, 2003, a then-not-as-well-known man by the name of Guido van Rossum made the [first commit](https://github.com/python/cpython/commit/b3f09d4331e7d23eeb8166dda0504b56ec4e7edc) of the `timeit` module in Python's standard library.
 
-I had originally planned to write about this for the module's 19th anniversary - as my second post on this blog - before I got distracted from the project. (Long story short, I never actually abandoned the idea - it's just hard to get back into things sometimes.) I've now missed both that anniversary and the 20th. One might say my own sense of timing is not so great - but so it goes.
+I had originally planned to write about this for the module's 19th anniversary — as my second post on this blog — before I got distracted from the project. (I never actually abandoned the idea; it's just hard to get back into things sometimes.) I've now missed both that anniversary and the 20th. One might say my own sense of timing is not so great — but so it goes.
 
 <!-- TEASER_END -->
 
-## Meta
-
-{{% hitcounter %}}
-
-### Changelog
-
-**May 9, 2024**: Somehow, in the original intro for this post, I managed to turn twenty years into thirty, referring to "three hundred and sixty-one months". Perhaps I have a [particular affinity for the number 361](https://en.wikipedia.org/wiki/Go_%28game%29). At any rate, someone on the Python Discourse forum in fact pointed this out to me way back at the time (after I shared the post there), but I somehow never got around to fixing it.
-
-**January 1, 2025**: Added this meta section and moved an old correction notice into it, with a bit of editing.
-
 ## The need for (tools to measure) speed
 
-The `timeit` module works quite well for its purpose. One might think that checking how long it takes for some code to run is trivial: simply get a system timestamp before and after, and subtract them - right? Well, GvR seemed to disagree. From the original docstring for the module:
+The `timeit` module works quite well for its purpose. One might think that checking how long it takes for some code to run is trivial: simply get a system timestamp before and after, and subtract them — right? Well, Van Rossum seemed to disagree. From the original docstring for the module:
 
 > This avoids a number of common traps for timing frameworks (see also Tim Peters' introduction to the timing chapter in the Python Cookbook).
 
@@ -26,13 +16,13 @@ This commentary has been edited for clarity, but otherwise preserved for more th
 
 > This module avoids a number of common traps for measuring execution times.  See also Tim Peters' introduction to the Algorithms chapter in the Python Cookbook, published by O'Reilly.
 
-It still is referencing the same book. Just imagine. Learning about programming, from *books*? Physical objects produced from dead trees, in 2023? Surely this information must be outdated? Can it even be *found* any more?
+It still is referencing the same book. Just imagine. Learning about programming, from *books*? Physical objects produced from dead trees, in 2023?[^1] Surely this information must be outdated? Can it even be *found* any more?
 
-On the other hand - what traps? Might there be some value in the wisdom of the "ancients"? (For those who don't recognize the name: Tim Peters is a core developer for Python, probably best known for implementing the standard library sorting routine.)
+On the other hand — what traps? Might there be some value in the wisdom of the "ancients"?[^2]
 
 Unfortunately for the story, I don't own a physical copy of the Python Cookbook. Fortunately, however, O'Reilly keeps track of books that are more than 20 years old, and thus has a page dedicated to the [first edition](https://www.oreilly.com/library/view/python-cookbook/0596001673/) of the book, published in 2002. Better yet, they offer the content online, and thus I was able to view the aforementioned [Algorithms chapter](https://www.oreilly.com/library/view/python-cookbook/0596001673/ch17.html), including Peters' commentary.
 
-Here's a summary of what Tim Peters has to say about performance timing:
+Here's a summary of what Tim Peters had to say about performance timing:
 
 1. It's important to select a good method for actually getting the before-and-after timestamps. On Windows, `time.time` accesses a timer with a resolution of about 18.2 milliseconds, which is really unacceptable for timing code in normal cases. On Unix-like systems (i.e. including Linux and MacOS), it has much better resolution, but measures wall-clock time. On the other hand, `time.clock` uses `QueryPerformanceCounter` on Windows, with microsecond or better resolution; on Unix-like systems, it measures "user time" (i.e., time that the CPU actually allocated to running the Python process), but usually with resolution no better than 10 milliseconds or so. (As far as I know, none of this has changed in 20+ years.)
 
@@ -51,7 +41,7 @@ Here's a summary of what Tim Peters has to say about performance timing:
         return (finish - start) / n
     ```
 
-    and notes that, in between the calls to `now` (assumed to be a wrapper for either `time.time` or `time.clock`) there is not only code to add the two numbers repeatedly, but to call the `add` function repeatedly, and to build a `range` of numbers (since this was before Python 3.x, `range` would create a list, which is also O(N)). To work around this, he proposes hoisting the loop into the function:
+    and notes that, in between the calls to `now` (assumed to be a wrapper for either `time.time` or `time.clock`) there is not only code to add the two numbers repeatedly, but to call the `add` function repeatedly, and to build a `range` of numbers[^3]. To work around this, he proposes hoisting the loop into the function[^4]:
 
     ```python
     def add(i, j, indices):
@@ -65,9 +55,7 @@ Here's a summary of what Tim Peters has to say about performance timing:
         return (finish - start) / n
     ```
 
-    Notice that Peters also puts the `i + j` code on the same line as the `for` loop. In versions of Python that a lot of people were using at the time, Python's bytecode included `SET_LINENO` opcodes when compiled without optimizations, to keep track of the line number in the source code corresponding to the current instruction (so that it could be reported in exceptions).
-
-1. Finally: on modern multi-tasking machines, timing results will often be less than perfectly consistent no matter what you do - because a) the CPU load of other processes varies and b) for testing slower things where there will only be a few iteration per trial, the first trial might be noticably slower due to various caching effects. Thus, it's necessary to try the code multiple times and think about how to interpret the results. (And yes, the computers of 2003 absolutely were "modern" enough for this to be relevant.)
+1. Finally: on modern multi-tasking machines, timing results will often be less than perfectly consistent no matter what you do — because a) the CPU load of other processes varies and b) for testing slower things where there will only be a few iteration per trial, the first trial might be noticably slower due to various caching effects. Thus, it's necessary to try the code multiple times and think about how to interpret the results. (And yes, the computers of 2003 absolutely were "modern" enough for this to be relevant.)
 
 ## Addressing the concerns
 
@@ -75,11 +63,9 @@ The `timeit` standard library module does a lot of work to deal with these issue
 
 It used to choose `time.clock` on Windows and `time.time` on Unix; but now it uses `time.perf_counter` which abstracts away the problem (and might be even better).
 
-It uses a template string to compile code into a simple loop, which is carefully optimized to minimize timing overhead. The template doesn't attempt the same-line trick - first off because it's hard to debug (the template itself has been tweaked a couple of times over the years) but also because `SET_LINENO` was [on the way out the door](https://github.com/python/cpython/issues/36946) right around the time that the book was published. `timeit` does, however, do a bunch of fancy stuff to make sure that the code won't break the template, and to make sure that if the code is broken in some other way, any exceptions will be reported in a way that actually makes sense.
+It uses a template string to compile code into a simple loop, which is carefully optimized to minimize timing overhead. It also does a bunch of fancy stuff to make sure that the code won't break the template, and to make sure that if the code is broken in some other way, any exceptions will be reported in a way that actually makes sense. The compiled template produces a reusable function that accepts an iterator for its loop. Thus, it doesn't have to construct a `range` on the fly.[^5]
 
-The compiled template produces a reusable function that accepts an iterator for its loop, so that it doesn't have to construct a `range` on the fly. (This doesn't seem obviously necessary: starting with 2.5, the code could have used `xrange` instead of `range` to get O(1) construction cost, and in 3.x `range` is already O(1).)
-
-`timeit` supplies the fastest possible iterator (at least when using the reference C implementation) to the template: to count `number` many iterations, it will use `itertools.repeat(None, number)` (leveraging the `itertools` standard library, which creates a special iterator that can take advantage of C-level optimizations). A loop like `for i in itertools.repeat(None, number):` will make `i` equal to `None` each time through the loop - using an object that always already exists and doesn't need to be looked up or created. Doing any better than this would probably require implementing the timing loop itself in C (maybe even that wouldn't work).
+`timeit` supplies the fastest possible iterator (at least when using the reference C implementation) to the template: to count `number` many iterations, it will use `itertools.repeat(None, number)` (leveraging the `itertools` standard library, which creates a special iterator that can take advantage of C-level optimizations). A loop like `for i in itertools.repeat(None, number):` will make `i` equal to `None` each time through the loop — using an object (`None`) that always already exists and doesn't need to be looked up or created. Doing any better than this would probably require implementing the timing loop itself in C (maybe even that wouldn't work).
   
 Finally, it provides functionality to call the main timing loop a few times and return a list of the timing results. The command-line tool does some very basic statistics on these results, heeding Peters' warning about over-interpreting them. Specifically: it shows the fastest result from all the trials, and prints a warning if the slowest result was at least four times as slow. It also defaults to five trials, so that people who don't think of specifying a number of trials will automatically follow best practices.
 
@@ -89,33 +75,33 @@ Not all of these features were present from the beginning. `timeit`'s source cod
 
 It's worth noting how many of the original concerns mentioned in the book have become obsolete.
 
-As noted, the `SET_LINENO` opcode was being removed from Python's bytecode around the same time; the template never bothered with the same-line trick. (It turns out that keeping track of the line number is just not necessary; instead, Python inspects the stack of its own interpreter *when an exception is raised*, and can figure out the line number by the opcode position plus some metadata stored in an object representing the code. Starting in 3.11, there's a bit more metadata, which allows Python to highlight relevant *parts of* a line of the source according to which opcode failed.)
+As noted, the `SET_LINENO` opcode was being removed from Python's bytecode around the same time; the template never bothered with the same-line trick.
 
-It's no longer difficult to choose a timing function - as noted, `time` now includes a `perf_counter` method, so all you need to do is know it exists.
+It's no longer difficult to choose a timing function — as noted, `time` now includes a `perf_counter` method, so all you need to do is know it exists.
 
-Using a compiled code template avoids the overhead of calling a function for each pass through the loop, but that overhead continues to improve with new Python versions. The `timeit` module does everything it can to reduce that per-iteration overhead - but it *also still allows you to pass a callable instead of a string with code*, such that you're still timing function-call overhead anyway. (At least in this case the user is well aware that the timing results will include function-call overhead, and can account for this.)
+Using a compiled code template avoids the overhead of calling a function for each pass through the loop, but that overhead continues to improve with new Python versions. The `timeit` module does everything it can to reduce that per-iteration overhead — but it *also still allows you to pass a callable instead of a string with code*, such that you're still timing function-call overhead anyway.[^6]
 
 The main thing where `timeit` really helps is automatically doing multiple trials, choosing a number of iterations per trial, and presenting the results in a way that avoids common mistakes in interpreting them.
 
-This isn't really that difficult any more. But then, Python's standard library is all about this kind of convenience, built up in multiple layers. As Raymond Hettinger (another outstanding member of the Python core dev team) [describes it](https://youtu.be/Uwuv05aZ6ug?t=1264), they *make new words to make computers easier to use*.
+This isn't really that difficult any more. But then, Python's standard library is all about this kind of convenience, built up in multiple layers. As Raymond Hettinger (another outstanding member of the Python core dev team) [describes it](https://youtu.be/Uwuv05aZ6ug?t=1264), Python developers *make new words to make computers easier to use*.
 
 ## Speaking of Hettinger, there [must be a better way](https://blog.vnmis.net/there-must-be-a-better-way/)
   
 I love Python, but there are still a great many things I think it could do better. Many of them have no realistic chance of being implemented, or would make the language fundamentally different (in a "Python 4.0" sort of way, which absolutely nobody has any real interest in after what happened last time).
 
-However, a standard library module like `timeit` is just a few hundred lines of pure Python code; it's primarily used as a command-line tool, so there aren't a whole bunch of other things depending on it, and updating it doesn't require digging into the C API at all. As it happens, shortly before my first blog post, I had been working on [enhancements for `timeit`](https://github.com/zahlman/peptides/tree/master/peptides/timeit). Although the interface is practical and flexible, there are a lot of little things I didn't like about it, so I took on the challenge of fixing them.
+However, a standard library module like `timeit` is just a few hundred lines of pure Python code; it's primarily used as a command-line tool, so there aren't a whole bunch of other things depending on it, and updating it doesn't require digging into the C API at all. As it happens, shortly before [my first blog post](/posts/welcome), I had been working on [enhancements for `timeit`](https://github.com/zahlman/peptides/tree/master/peptides/timeit). Although the interface is practical and flexible, there are a lot of little things I didn't like about it, so I took on the challenge of fixing them.
 
 I ended up making several changes:
 
-1. I converted the corresponding tests to use the third-party [`pytest`](https://pytest.org), rather than the standard library [`unittest`](https://docs.python.org/3/library/unittest.html). To be frank, `unittest` is ugly and not at all Pythonic - it was based on JUnit as well as a Smalltalk test framework, and is [even older](https://github.com/python/cpython/commit/02538200b34c7f51852b8759f78c31da6d726964) than `timeit`.
+1. I converted the corresponding tests to use the third-party [`pytest`](https://pytest.org), rather than the standard library [`unittest`](https://docs.python.org/3/library/unittest.html). To be frank, `unittest` is ugly and not at all Pythonic — it was based on JUnit as well as a Smalltalk test framework, and is [even older](https://github.com/python/cpython/commit/02538200b34c7f51852b8759f78c31da6d726964) than `timeit`.
 
     This would of course be a non-starter for actual incorporation into the Python standard library, unless `pytest` itself [were incorporated](https://discuss.python.org/t/why-pytest-is-not-a-battery/24331) and the rest of the tests were similarly converted. I strongly doubt there's impetus for that. On the other hand, for a separate project it's entirely reasonable.
 
-    While I was at it, I used `pytest`'s functionality to mark certain tests as "slow" for conditional skipping. (They take a few seconds, by design; with a full CI/CD system, this really adds up.) The original code has these commented out; I'm not sure why, because `unittest` certainly offers plenty of methods for conditionally skipping tests. I also refactored the test code to avoid redundancy - `pytest` really shines here, in my opinion.
+    While I was at it, I used `pytest`'s functionality to mark certain tests as "slow" for conditional skipping. (They take a few seconds, by design; with a full CI/CD system, this really adds up.) The original code has these commented out; I'm not sure why, because `unittest` certainly offers plenty of methods for conditionally skipping tests. I also refactored the test code to avoid redundancy — `pytest` really shines here, in my opinion.
 
-1. I converted the UI to use [`argparse`](https://docs.python.org/3/library/argparse.html) rather than [`optparse`](https://docs.python.org/3/library/optparse.html) to parse command-line arguments. Hardly anyone has heard of `optparse` nowadays, never mind using it; but 20 years ago it was popular enough. To be honest, I have my qualms about `argparse` as well - more on that in a future post - but it's definitely nicer and *more standard* than `optparse`, which has been deprecated since 3.2.
+1. I converted the UI to use [`argparse`](https://docs.python.org/3/library/argparse.html) rather than [`optparse`](https://docs.python.org/3/library/optparse.html) to parse command-line arguments. Hardly anyone has heard of `optparse` nowadays, never mind using it; but 20 years ago it was popular enough. To be honest, I have my qualms about `argparse` as well[^7] but it's definitely nicer and *more standard* than `optparse`, which has been deprecated since 3.2.
 
-1. I did a *lot* of refactoring, as I often do. This ranges from trivial changes (there is [code that explicitly added a trailing space](https://github.com/zahlman/peptides/commit/1a2b554616bc6b51500a500b6e1dd76abb9c04b1) to the output of `python -m timeit -h`, which seems like it can't have been intentional) to complete reorganization (the code is now a package, with the programmatic API separated out from the command-line interface in separate files). After splitting up the core code into smaller functions, I was also able to expose a lot of other bits of functionality that seem like they could be useful from within a program.
+1. I did a *lot* of refactoring, as I often do. This ranges from trivial changes, to complete reorganization[^8]. After splitting up the core code into smaller functions, I was also able to expose many other bits of functionality that seem like they could be useful from within a program. Eventually the single module file turned into a package with separate files defining the CLI and the programmatic API.
 
 1. I tried to improve the experience of using the code programmatically. In particular, you now have much better options to specify how many iterations to use for each trial. 
 
@@ -128,3 +114,37 @@ I ended up making several changes:
 I ended up with 383 sloc of main code across four files (including a utility for generators that I put outside the package), plus 360 sloc of tests (not counting common test infrastructure in the `peptides` project). It was a fun project that kept me occupied for a few days (spread across a week or so),  and it feels good to be writing about it now and sharing the experience.
 
 Even if it's past midnight now. Twenty years, one month and one day. Oh well.
+
+## Meta
+
+{{% hitcounter %}}
+
+### Changelog
+
+**May 9, 2024**: Somehow, in the original intro for this post, I managed to turn twenty years into thirty, referring to "three hundred and sixty-one months". Perhaps I have a [particular affinity for the number 361](https://en.wikipedia.org/wiki/Go_%28game%29). At any rate, someone on the Python Discourse forum in fact pointed this out to me way back at the time (after I shared the post there), but I somehow never got around to fixing it.
+
+**January 1, 2025**: Added this meta section and moved an old correction notice into it, with a bit of editing.
+
+**March 29, 2026**: As part of a general clean-up, moved this meta section to the end, and did some copyediting. Notably, when I fixed the month count back in 2024, I somehow also overlooked that I wrote the year of `timeit`'s creation as 2023 rather than 2003.
+
+----
+
+[^1]: Still in 2026, even.
+
+[^2]: Of course, when I originally wrote this, I didn't realize that I'd be discussing Peters [quite](/posts/an-open-letter-to-the-psf-coc-wg.md) a bit [more](/posts/open-letter-psf-coc-wg-addendum-1-tim-peters) a year and a bit later. But for those who haven't read my other posts, and don't recognize the name: Tim Peters is a core developer for Python, probably best known for implementing the standard library sorting routine.
+
+[^3]: This was, after all, written before Python 3.x even existed. Recall that in 2.x, `range` would create a list; so this adds O(N) work to our O(N) algorithm — i.e. it won't become irrelevant if we increase N.
+
+[^4]: Notice here that Peters also puts the `i + j` code on the same line as the `for` loop. At the time, a lot of people would have been using older 2.x versions whose bytecode included `SET_LINENO` opcodes (at least without passing optimization flags to `python`). These were used to keep track of the line number in the source code corresponding to the current instruction, so that it could be reported in exceptions.
+
+Of course, now the line numbers are only figured out when an exception is raised and falls all the way through to the last-chance exception handler. Python inspects the stack of its own interpreter *when an exception is raised*, and can figure out the line number by the opcode position plus some metadata stored in an object representing the code. (Starting in 3.11, there's a bit more metadata, which allows Python to highlight relevant *parts of* a line of the source according to which opcode failed.) The `SET_LINENO` opcode was never really necessary, but it made the implementation of Python easier early on.
+
+As it happens, `SET_LINENO` was [on the way out the door](https://github.com/python/cpython/issues/36946) right around the time that the book was published. And [the original code](https://github.com/python/cpython/commit/b3f09d4331e7d23eeb8166dda0504b56ec4e7edc) didn't attempt the same-line trick — perhaps because of that, but also perhaps because it would have made debugging harder.
+
+[^5]: This might not seem obviously necessary: starting with 2.5, the code could have used `xrange` instead of `range` to get O(1) construction cost, and in 3.x `range` is already O(1). Digging into it further, now, it seems that the [real reason was to support even older Python versions](https://github.com/python/cpython/commit/6e31aad9834d3bbca256d34e17faae7d2ffff097) that didn't offer the `itertools` standard library module.
+
+[^6]: Though, at least in this case the user is well aware that the timing results will include function-call overhead, and can account for this.
+
+[^7]: Originally I said here "more on that in a future post". I think it's fairly unlikely that I get around to discussing `argparse` in any detail any time soon. Although I certainly have thought about how I'd do an argument parsing library.
+
+[^8]: On the trivial end, there's [code that explicitly added a trailing space](https://github.com/zahlman/peptides/commit/1a2b554616bc6b51500a500b6e1dd76abb9c04b1) to the output of `python -m timeit -h`, which seems like it can't have been intentional. 
