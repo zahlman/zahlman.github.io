@@ -130,9 +130,9 @@
     /* Theme blue and green: nearly as light/dark as text, intense. */
     --green: oklch(from var(--faded-2) l 100% 135deg);
     --blue: oklch(from var(--faded-2) l 100% 255deg);
-    /* background-ish colour for badges. */
-    --bggreen: oklch(from var(--shaded-2) l 100% 135deg);
-    --bgblue: oklch(from var(--shaded-2) l 100% 255deg);
+    /* background-ish colour for badges. Less intense. */
+    --bggreen: oklch(from var(--shaded-2) l 50% 135deg);
+    --bgblue: oklch(from var(--shaded-2) l 50% 255deg);
 }
 
 /* make <a> match the bottom header stripe (blue)? */
@@ -456,21 +456,22 @@ div.giscus {border: 1px solid --var(text);}
     margin-bottom:0.5em;
 }
 
-/* The template currently generates everything as 'badge-secondary'.
- * (This uses `_tcat_link` in `tag_helper.tmpl`.)
- * Make a 'badge-tag' in green and a 'badge-series' in blue. */
-
-.badge-primary {color:#fff;background-color:#007bff}
-a.badge-primary:focus,a.badge-primary:hover {color:#fff;background-color:#0062cc}
-a.badge-primary.focus,a.badge-primary:focus {outline:0;box-shadow:0 0 0 .2rem rgba(0,123,255,.5)}
-
-.badge-secondary {
+.badge-tag {
     background-color:var(--bggreen);
     outline-color:color-mix(in srgb-linear, var(--bg) 50%, var(--bggreen) 50%);
 }
-a.badge-secondary:focus,a.badge-secondary:hover {
+a.badge-tag:focus,a.badge-tag:hover {
     color:var(--text);
     outline-color:var(--green);
+}
+
+.badge-category {
+    background-color:var(--bgblue);
+    outline-color:color-mix(in srgb-linear, var(--bg) 50%, var(--bgblue) 50%);
+}
+a.badge-category:focus,a.badge-category:hover {
+    color:var(--text);
+    outline-color:var(--blue);
 }
 
 /* Make badges appear side by side. */
