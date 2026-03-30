@@ -131,7 +131,7 @@ There are many more old scraps of code in my `dev/` folder that I'll likely neve
 
 But I can identify a few standouts:
 
-* `burglar` is a hack to set up libraries in new venvs with Pipx and create your own entry points for them — so that you can quickly get at some library function instead of having to spin up a REPL or make your own CLI. I'm not sure if I'll come back to this after working on Paper, but it does also offer some potential for the standard library (by making it easier to get at e.g. `random` functionality without having to figure out a whole line of code for `python -c`).
+* `burglar` is a hack to set up libraries in new venvs with Pipx and create your own entry points for them — so that you can quickly get at some library function instead of having to spin up a REPL or make your own CLI. I'm not sure if I'll come back to this after working on PAPER, but it does also offer some potential for the standard library (by making it easier to get at e.g. `random` functionality without having to figure out a whole line of code for `python -c`).
 
 * `cli` was my entry in the Click/Cloup/etc. genre, predating `cmdargs`. I think it'll make much more sense to develop `cmdargs` first, because I want to decouple from the idea that the input is a *command line*, making it more feasible to implement an interactive prompt loop with the same parsing strategies.
 
@@ -145,7 +145,7 @@ But I can identify a few standouts:
 
 * `ivp` is a little wrapper I made for pip and `venv`: when a venv is active, it delegates to its own copy of pip but using the `--python` option to install into the active venv. When there's no `venv` active, it offers a simple interface to make one. The idea is that you'd install this with Pipx and then you can use it regardless of whether a venv is active, and it'd install into the active venv even though it has its own environment, and it'd use Pipx's copy of pip for this.
 
-  However, like with `burglar`, this seems pointless now that I'm working on Paper. Even more so, really. I don't even use it now (I'll explain what I do instead, in part 2 of the Python packaging series).
+  However, like with `burglar`, this seems pointless now that I'm working on PAPER. Even more so, really. I don't even use it now (I'll explain what I do instead, in part 2 of the Python packaging series).
 
 * [`larch`](https://github.com/zahlman/larch) was the realization of a wild idea I had in early 2023 that every algorithm is really a graph traversal. I guess compiler writers are intimately familiar with the idea of viewing code as a graph of basic blocks connected by jumps; but this was an attempt to empower the Python programmer to view the Python code that way while writing it — and then process the graph in Python. — I think. Honestly, I'm not sure what I was hoping to accomplish here.
 
