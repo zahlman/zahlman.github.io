@@ -129,7 +129,7 @@ At any rate, since I've let so many opportunities slip past this year, I *really
 
 [^2]: Since originally posting this, I've been working on some library support for this, providing a nicer interface than `compileall` and also making it possible in earlier Python versions (targeting 3.6, like with my other work).
 
-[^3]: Admittedly, I've really never had any difficult package resolution cases for my own projects, so I haven't really gotten to test this sort of thing. That's largely also why it took me so long to understand how many problems there are with Pip, and how severe they are. I regret that I wasn't thinking seriously about Python packaging, say, a decade ago; perhaps I could have made a real difference in the world if I'd really applied myself. Focusing on tools and libraries has its drawbacks, I suppose.
+[^3]: Admittedly, I've really never had any difficult package resolution cases for my own projects, so I haven't really gotten to test this sort of thing. That's largely also why it took me so long to understand how many problems there are with pip, and how severe they are. I regret that I wasn't thinking seriously about Python packaging, say, a decade ago; perhaps I could have made a real difference in the world if I'd really applied myself. Focusing on tools and libraries has its drawbacks, I suppose.
 
 [^4]: However, the [reference documentation doesn't explain this](https://pipx.pypa.io/stable/docs/#pipx-run) and you [have to dig pretty deep](https://pipx.pypa.io/stable/examples/#pipx-run-examples) to find it mentioned in the examples. Worse, Pipx works as a `pip` wrapper, adding more overhead to an already slow installer.
 

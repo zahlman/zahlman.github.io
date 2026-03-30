@@ -33,7 +33,7 @@ The two projects at the forefront of my mind right now are a Python [build backe
 
 * [bbbb](https://github.com/zahlman/bbbb/) is the "Bare-Bones Build Backend".
 
-    * The main goal is to improve on Flit's ideas (like having a separate wheel for *just* the wheel building backend that an installer like Pip can use, vs. a full environment for devs to create wheels and sdists), by focusing even more on size and simplicity (using `build` to provide a frontend for developers, and taking extra steps to ensure that the "core" wheel contains *only* what is needed to make wheels).
+    * The main goal is to improve on Flit's ideas (like having a separate wheel for *just* the wheel building backend that an installer like pip can use, vs. a full environment for devs to create wheels and sdists), by focusing even more on size and simplicity (using `build` to provide a frontend for developers, and taking extra steps to ensure that the "core" wheel contains *only* what is needed to make wheels).
 
     * On the other hand, it will provide *simple* hooks that make it possible to invoke a customization module in the wheel-building process, and also to use a separate script to customize making an sdist from the source tree. Unlike with Setuptools, the wheel-customization code has clear, specific, narrow purposes (not specifying metadata!), and it implements some basic hooks (here's an entry point where you can shell out to compilers; there's a hook to rearrange package folders in the build environment) rather than calling a "setup" function or working with a giant plugin class library.
 
@@ -43,7 +43,7 @@ The two projects at the forefront of my mind right now are a Python [build backe
 
     * Initial versions will support Linux only until the basic idea is worked out.
 
-    * The expected way to install PAPER for command-line use is to download and run a zipapp, which bootstraps PAPER into its own isolated environment (similar to how Pipx sets up a Pip environment and reuses the same copy of pip, but much more [ouroboros](https://en.wikipedia.org/wiki/Ouroboros)-y).
+    * The expected way to install PAPER for command-line use is to download and run a zipapp, which bootstraps PAPER into its own isolated environment (similar to how Pipx sets up a pip environment and reuses the same copy of pip, but much more [ouroboros](https://en.wikipedia.org/wiki/Ouroboros)-y).
 
     * It will explicitly offer an actual programmatic API from the start, even though you shouldn't ordinarily need one. Instead of using `subprocess.call` to run PAPER through the command line, you explicitly declare one of its internal packages as a dependency, and call its functions (which might involve decorators to spawn the code in a new process or run asynchronously).
 
@@ -51,7 +51,7 @@ The two projects at the forefront of my mind right now are a Python [build backe
 
     * The planned strategy for caching downloads is much simpler, saving tons of code while also making it much easier to work with the cache externally. (In particular, the wheels are already right there in the cache, saved as plain files with their actual names, rather than a `cachecontrol` database.) 
 
-It seems hard to make these points briefly — perhaps my ideas will be clearer after I've done my other posts explaining the problems with Pip and Setuptools.
+It seems hard to make these points briefly — perhaps my ideas will be clearer after I've done my other posts explaining the problems with pip and Setuptools.
 
 ## Upcoming
 
@@ -135,7 +135,7 @@ But I can identify a few standouts:
 
 * `cli` was my entry in the Click/Cloup/etc. genre, predating `cmdargs`. I think it'll make much more sense to develop `cmdargs` first, because I want to decouple from the idea that the input is a *command line*, making it more feasible to implement an interactive prompt loop with the same parsing strategies.
 
-* [`epmanager`](https://github.com/zahlman/epmanager) was a tool specifically for Poetry projects to help manage entry points. The idea is that a decorator added `.invoke` "methods" (using a `functools.partial` trick) to functions you wanted to use as entry points. Then you could use an included tool to scan the codebase for the decorated functions and update `pyproject.toml` with Poetry-specific entry-point descriptions. When the package is installed, Pip would then generate an executable wrapper that calls the `.invoke` method, which would parse `sys.argv` and make the appropriate call to the original function. Yes, of course this idea overlapped with `cli` a fair bit.
+* [`epmanager`](https://github.com/zahlman/epmanager) was a tool specifically for Poetry projects to help manage entry points. The idea is that a decorator added `.invoke` "methods" (using a `functools.partial` trick) to functions you wanted to use as entry points. Then you could use an included tool to scan the codebase for the decorated functions and update `pyproject.toml` with Poetry-specific entry-point descriptions. When the package is installed, pip would then generate an executable wrapper that calls the `.invoke` method, which would parse `sys.argv` and make the appropriate call to the original function. Yes, of course this idea overlapped with `cli` a fair bit.
 
   I don't use Poetry any more, but I'd like to come back to this now that there's widespread support for [*standard* `pyproject.toml` contents](https://packaging.python.org/en/latest/specifications/pyproject-toml/) (in particular, `[project.entry-points]`) as described in [PEP 621](https://peps.python.org/pep-0621/).
 
@@ -143,7 +143,7 @@ But I can identify a few standouts:
 
 * `fspath` was an attempt to add even higher-level functionality to the standard library `pathlib.Path`. Acceptable equivalents, for at least some of it, were probably added to `pathlib` between the time I had the idea and now. I'd have to completely re-evaluate to decide if there's anything worth salvaging here.
 
-* `ivp` is a little wrapper I made for Pip and `venv`: when a venv is active, it delegates to its own copy of Pip but using the `--python` option to install into the active venv. When there's no `venv` active, it offers a simple interface to make one. The idea is that you'd install this with Pipx and then you can use it regardless of whether a venv is active, and it'd install into the active venv even though it has its own environment, and it'd use Pipx's copy of Pip for this.
+* `ivp` is a little wrapper I made for pip and `venv`: when a venv is active, it delegates to its own copy of pip but using the `--python` option to install into the active venv. When there's no `venv` active, it offers a simple interface to make one. The idea is that you'd install this with Pipx and then you can use it regardless of whether a venv is active, and it'd install into the active venv even though it has its own environment, and it'd use Pipx's copy of pip for this.
 
   However, like with `burglar`, this seems pointless now that I'm working on Paper. Even more so, really. I don't even use it now (I'll explain what I do instead, in part 2 of the Python packaging series).
 

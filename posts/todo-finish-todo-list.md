@@ -58,7 +58,7 @@ When I got banned, I wrote up an initial draft for my first post promptly — th
 
 Of course, there was plenty I could have written about in the interim. 
 
-Such as the [Python 3.13 release](https://www.python.org/downloads/release/python-3130/), or the [Pip 24.3 release](https://pip.pypa.io/en/stable/news/#v24-3-1). Or, for that matter, the current topic.
+Such as the [Python 3.13 release](https://www.python.org/downloads/release/python-3130/), or the [pip 24.3 release](https://pip.pypa.io/en/stable/news/#v24-3-1). Or, for that matter, the current topic.
 
 I just… didn't.
 
@@ -72,7 +72,7 @@ I've come to realize that, for non-recreational purposes, posting on forums **re
 
 With a blog, I can at least refer people to past articles instead of rewriting explanations. And with luck, eventually other people will start linking them, too. For reasons I'll have to cover separately, I no longer write questions or answers on Stack Overflow — although I do edit content there. I've also written questions and answers on [Codidact](https://codidact.com) — and I hope to get back into that in the new year.
 
-But for now, I'm focusing on the blog, and on the code projects I currently find most important: a replacement for Pip and Pipx which I'm calling PAPER (still in planning), and a [build backend for Python packages called `bbbb`](https://github.com/zahlman/bbbb/). (In its current state, `bbbb` is… technically usable, but perhaps only by me. Please don't mind the broken link in `README.md`. During my various attempts to get back into coding in the last few months, I set up some new-project tooling with a template that doesn't quite suit my current workflow. At least not until I get up to speed with [RTD](https://about.readthedocs.com/), anyway.)
+But for now, I'm focusing on the blog, and on the code projects I currently find most important: a replacement for pip and Pipx which I'm calling PAPER (still in planning), and a [build backend for Python packages called `bbbb`](https://github.com/zahlman/bbbb/). (In its current state, `bbbb` is… technically usable, but perhaps only by me. Please don't mind the broken link in `README.md`. During my various attempts to get back into coding in the last few months, I set up some new-project tooling with a template that doesn't quite suit my current workflow. At least not until I get up to speed with [RTD](https://about.readthedocs.com/), anyway.)
 
 <!-- TODO update previous when bbbb is in better shape. -->
 

@@ -145,7 +145,7 @@ I can't really think of a good way to conclude the prose for this post, so inste
 
 {{% hitcounter %}}
 
-It's been almost two weeks since [my last post](/posts/2025/01/11/a-brief-annotation/) and I certainly hoped I would have something else written up in that time. I've been struggling with the next post in my [Python packaging series](/tags-and-series/series-python-packaging/), which is supposed to be about a long-standing Pip bug. But I've been feeling rather distracted from it, at least in part because Pip 25.0 [is in development](https://pip.pypa.io/en/latest/) and [probably coming out soon](https://pip.pypa.io/en/stable/development/release-process/). I don't expect that the bug will be fixed, but it would be a bit embarrassing if it were and I went on at length about it just days before.
+It's been almost two weeks since [my last post](/posts/2025/01/11/a-brief-annotation/) and I certainly hoped I would have something else written up in that time. I've been struggling with the next post in my [Python packaging series](/tags-and-series/series-python-packaging/), which is supposed to be about a long-standing pip bug. But I've been feeling rather distracted from it, at least in part because pip 25.0 [is in development](https://pip.pypa.io/en/latest/) and [probably coming out soon](https://pip.pypa.io/en/stable/development/release-process/). I don't expect that the bug will be fixed, but it would be a bit embarrassing if it were and I went on at length about it just days before.
 
 I really should have written something else in the mean time, but I didn't really commit to the decision until now — I knew long in advance that I would be writing this post, because I knew this anniversary was coming up.
 
