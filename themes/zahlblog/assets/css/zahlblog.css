@@ -432,3 +432,49 @@ article .metadata {
 .giscus {margin-top:1em;margin-bottom:1em;}
 
 div.giscus {border: 1px solid --var(text);}
+
+/* Tag badges. */
+
+/* Badge style. */
+.badge {
+    display:inline-block;
+    padding:.25em .4em;
+    font-size:75%;
+    font-weight:700;
+    line-height:1;
+    text-align:center;
+    white-space:nowrap;
+    vertical-align:baseline;
+    border-radius:.25rem;
+    border:1px solid #000; /* This was separate and further down before */
+    transition:color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .badge {transition:none}
+}
+
+a.badge:focus, a.badge:hover {text-decoration:none}
+.badge:empty {display:none}
+.btn .badge {position:relative;top:-1px}
+.badge-pill {padding-right:.6em;padding-left:.6em;border-radius:10rem}
+
+/* The template currently generates everything as 'badge-secondary'.
+ * (This uses `_tcat_link` in `tag_helper.tmpl`.)
+ * Make a 'badge-tag' in green and a 'badge-series' in blue. */
+
+.badge-primary {color:#fff;background-color:#007bff}
+a.badge-primary:focus,a.badge-primary:hover {color:#fff;background-color:#0062cc}
+a.badge-primary.focus,a.badge-primary:focus {outline:0;box-shadow:0 0 0 .2rem rgba(0,123,255,.5)}
+
+.badge-secondary {color:#fff;background-color:#6c757d}
+a.badge-secondary:focus,a.badge-secondary:hover {color:#fff;background-color:#545b62}
+a.badge-secondary.focus,a.badge-secondary:focus {outline:0;box-shadow:0 0 0 .2rem rgba(108,117,125,.5)}
+
+/* Make badges appear side by side. */
+.list-inline
+{padding-left:0;list-style:none}
+.list-inline-item
+{display:inline-block}
+.list-inline-item:not(:last-child)
+{margin-right:.5rem}
