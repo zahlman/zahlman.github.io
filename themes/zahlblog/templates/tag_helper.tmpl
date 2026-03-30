@@ -1,18 +1,14 @@
 ## -*- coding: utf-8 -*-
 
-<%def name="_tcat_link(link, text)">
-    <a class="reference badge badge-secondary" href="${link}">
-        ${text|h}
-    </a>
-</%def>
-
 <%def name="category_list(cat_hierarchy)">
     % for text, full_name, path, link, indent_levels, indent_change_before, indent_change_after in cat_hierarchy:
         % for i in range(indent_change_before):
             <ul class="list-inline">
         % endfor
         <li class="list-inline-item">
-            ${_tcat_link(link, text)}
+            <a class="badge badge-category" href="${link}">
+                ${text|h}
+            </a>
             % if indent_change_after <= 0:
                 </li>
             % endif
@@ -30,7 +26,9 @@
         % for text, link in tags:
             % if text not in hidden_tags:
                 <li class="list-inline-item">
-                    ${_tcat_link(link, text)}
+                    <a class="badge badge-tag" href="${link}">
+                        ${text|h}
+                    </a>
                 </li>
             % endif
         % endfor

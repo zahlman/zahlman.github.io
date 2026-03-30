@@ -29,6 +29,26 @@
                 ${post.meta['en']['formatted_title']}
             </a>
         </h1>
+        <ul class="list-inline">
+            ## When un-set, the magic meta dict will still produce a value
+            ## (specifically the empty string). That isn't a valid series
+            ## name so we can just search for that instead of wrestling
+            ## with Nikola even more.
+            % if post.meta['en']['category'] != '':
+                <li class="list-inline-item">
+                    <a href="/tags-and-series/series-${post.meta['en']['category']}" class="badge badge-category">
+                        ${post.meta['en']['category']}
+                    </a>
+                </li>
+            % endif
+            % for tag in post.meta['en']['tags']:
+                <li class="list-inline-item">
+                    <a href="/tags-and-series/${tag}" class="badge badge-tag">
+                        ${tag|h}
+                    </a>
+                </li>
+            % endfor
+        </ul>
     </%block>
 
     ${pagination.post_navigation(post.prev_post, post.next_post)}
