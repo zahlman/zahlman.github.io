@@ -34,8 +34,6 @@ Overall, I'm much happier with what I have now. Aside from what I got for free (
 
 **March 2026**: Moved the meta section to the bottom; fixed some em-dashes and converted parentheticals to footnotes.
 
-----
-
 [^1]: I'm also not a fan of having to write `irb` rather than `ruby` at a command prompt to get an interactive interpreter; the design makes sense from a Unix philosophy standpoint, but still somehow feels wrong.
 
 [^2]: I have since re-arranged things — after fighting some unexpected issues with GitHub Actions — such that branches are used normally, but the blog is served from the `docs/` folder (which required a configuration change to make Nikola use this name).

@@ -179,29 +179,27 @@ And most of all, please don't [throw together a bunch of unrelated names from co
 
 **March 29, 2026**: Moved this Meta section to the end, and did some copyediting (reworking some paragraphs, turning long parentheticals into footnotes, using proper em-dashes and ellipses etc.).
 
-----
-
 [^1]: 15 months later, nearly 3 years after its original submission, PEP 725 is still a draft. The [problems that need to be solved](https://pypackaging-native.github.io/) are really quite thorny. Please have a read through if you're unfamiliar with projects that combine Python with other programming languages.
 
 [^2]: Of course, this supposes that the library is indeed missing. One should also rule out [configuration issues](https://stackoverflow.com/questions/14295680) first.
 
 [^3]: Originally, I had a note here:
 
-> There are multiple different ways to specify metadata declaratively in an sdist. Right now you aren't really required to use any of them; this *is* a problem and I will cover it properly in due time.
+    > There are multiple different ways to specify metadata declaratively in an sdist. Right now you aren't really required to use any of them; this *is* a problem and I will cover it properly in due time.
 
-I'm not *exactly* sure what I meant by that. The current [standard](https://packaging.python.org/en/latest/specifications/source-distribution-format/) (which is the same now as when I originally wrote this) is that sdists contain the `pyproject.toml` file that everyone should be familiar with by now, and also a `PKG-INFO` file that is in the same format as a wheel's `METADATA`, except that it might also list some entries as explicitly `dynamic` (i.e. metadata that will be determined by the wheel-building process). That format is the ["core metadata"](https://packaging.python.org/en/latest/specifications/core-metadata) format, and can be thought of as the "(partially) built" version of (the relevant parts of) `pyproject.toml`.
+    I'm not *exactly* sure what I meant by that. The current [standard](https://packaging.python.org/en/latest/specifications/source-distribution-format/) (which is the same now as when I originally wrote this) is that sdists contain the `pyproject.toml` file that everyone should be familiar with by now, and also a `PKG-INFO` file that is in the same format as a wheel's `METADATA`, except that it might also list some entries as explicitly `dynamic` (i.e. metadata that will be determined by the wheel-building process). That format is the ["core metadata"](https://packaging.python.org/en/latest/specifications/core-metadata) format, and can be thought of as the "(partially) built" version of (the relevant parts of) `pyproject.toml`.
 
-But in March 2026 you can still use all up-to-date tools, make an empty folder with just a `setup.py` that imports and calls the Setuptools `setup` function, and get both an sdist (complete with "modern" `PKG-INFO`) and wheel from it. And you can also use older tools, build and publish an sdist that lacks either `pyproject.toml` or `PKG-INFO`, and pip will happily build a wheel for it locally, using Setuptools. Despite the reputation, the Python ecosystem actually builds in quite a lot of backwards compatibility.
+    But in March 2026 you can still use all up-to-date tools, make an empty folder with just a `setup.py` that imports and calls the Setuptools `setup` function, and get both an sdist (complete with "modern" `PKG-INFO`) and wheel from it. And you can also use older tools, build and publish an sdist that lacks either `pyproject.toml` or `PKG-INFO`, and pip will happily build a wheel for it locally, using Setuptools. Despite the reputation, the Python ecosystem actually builds in quite a lot of backwards compatibility.
 
-And that's bad, because these old ways of doing things have serious problems, and we can't get rid of them, and won't be able to get rid of them for a long time yet. It's also not great that we even have to entertain the idea of "package metadata that can't be determined until an attempt is made to build the code", but we do. And that has a lot to do with the issues PEP 725 is tackling, actually.
+    And that's bad, because these old ways of doing things have serious problems, and we can't get rid of them, and won't be able to get rid of them for a long time yet. It's also not great that we even have to entertain the idea of "package metadata that can't be determined until an attempt is made to build the code", but we do. And that has a lot to do with the issues PEP 725 is tackling, actually.
 
 [^4]: That is: you're allowed to offer something installable that is installed purely for side effects of the installation process. For example, the "build instructions" in an sdist might just configure something on your system and then not actually install any Python code. Or they might "build a wheel" by inspecting your system and then choosing the right wheel to download from a private index.
 
-IIRC, NVidia used to distribute CUDA code this way, because the system of "wheel tags" wasn't enough information to choose the exact pre-compiled code for the user's system, but compiling it locally was an unreasonable expectation. Yeah, that would be another PEP 725 related issue. Anyway, I haven't really kept up with what they're doing now.
+    IIRC, NVidia used to distribute CUDA code this way, because the system of "wheel tags" wasn't enough information to choose the exact pre-compiled code for the user's system, but compiling it locally was an unreasonable expectation. Yeah, that would be another PEP 725 related issue. Anyway, I haven't really kept up with what they're doing now.
 
 [^5]: Actually, the OpenCV use case isn't so vital any more, because of the ability to give lists of "optional" dependencies. But this fails if you need to change the rest of the code to account for the presence or absence of an optional dependency; and for the "headless" version it's awkward since you'd prefer to *default* to including certain dependencies and have a way to *withhold* them — which optional dependency lists can't do.
 
-Since I originally wrote this, though, there's been a [new proposal](https://peps.python.org/pep-0771/) for "default extras" for a package.
+    Since I originally wrote this, though, there's been a [new proposal](https://peps.python.org/pep-0771/) for "default extras" for a package.
 
 [^6]: In my opinion, they frequently they care *far too much*, which causes problems like, er, the one in footnote 3. I really should write a post about backward compatibility as a general topic.
 
@@ -217,7 +215,7 @@ Since I originally wrote this, though, there's been a [new proposal](https://pep
 
 [^12]: To reiterate: installation from an sdist can **run arbitrary code, at install time**, before you've had a change to inspect anything. And whatever you get from PyPI hasn't been vetted by your distro.[^13]
 
-Even if you install from a wheel, simply having that code in the wrong place can cause problems for tools written in Python that come with your system, which may find the installed packages on the import path instead of the expected system-provided ones.
+    Even if you install from a wheel, simply having that code in the wrong place can cause problems for tools written in Python that come with your system, which may find the installed packages on the import path instead of the expected system-provided ones.
 
 This can happen even for packages installed with `--user`, when the tools are run as you — which is why the PEP 668 protection is also extended to those installations. Keep reading for more.
 

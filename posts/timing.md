@@ -127,8 +127,6 @@ Even if it's past midnight now. Twenty years, one month and one day. Oh well.
 
 **March 29, 2026**: As part of a general clean-up, moved this meta section to the end, and did some copyediting. Notably, when I fixed the month count back in 2024, I somehow also overlooked that I wrote the year of `timeit`'s creation as 2023 rather than 2003.
 
-----
-
 [^1]: Still in 2026, even.
 
 [^2]: Of course, when I originally wrote this, I didn't realize that I'd be discussing Peters [quite](/posts/an-open-letter-to-the-psf-coc-wg.md) a bit [more](/posts/open-letter-psf-coc-wg-addendum-1-tim-peters) a year and a bit later. But for those who haven't read my other posts, and don't recognize the name: Tim Peters is a core developer for Python, probably best known for implementing the standard library sorting routine.
@@ -137,9 +135,9 @@ Even if it's past midnight now. Twenty years, one month and one day. Oh well.
 
 [^4]: Notice here that Peters also puts the `i + j` code on the same line as the `for` loop. At the time, a lot of people would have been using older 2.x versions whose bytecode included `SET_LINENO` opcodes (at least without passing optimization flags to `python`). These were used to keep track of the line number in the source code corresponding to the current instruction, so that it could be reported in exceptions.
 
-Of course, now the line numbers are only figured out when an exception is raised and falls all the way through to the last-chance exception handler. Python inspects the stack of its own interpreter *when an exception is raised*, and can figure out the line number by the opcode position plus some metadata stored in an object representing the code. (Starting in 3.11, there's a bit more metadata, which allows Python to highlight relevant *parts of* a line of the source according to which opcode failed.) The `SET_LINENO` opcode was never really necessary, but it made the implementation of Python easier early on.
+    Of course, now the line numbers are only figured out when an exception is raised and falls all the way through to the last-chance exception handler. Python inspects the stack of its own interpreter *when an exception is raised*, and can figure out the line number by the opcode position plus some metadata stored in an object representing the code. (Starting in 3.11, there's a bit more metadata, which allows Python to highlight relevant *parts of* a line of the source according to which opcode failed.) The `SET_LINENO` opcode was never really necessary, but it made the implementation of Python easier early on.
 
-As it happens, `SET_LINENO` was [on the way out the door](https://github.com/python/cpython/issues/36946) right around the time that the book was published. And [the original code](https://github.com/python/cpython/commit/b3f09d4331e7d23eeb8166dda0504b56ec4e7edc) didn't attempt the same-line trick — perhaps because of that, but also perhaps because it would have made debugging harder.
+    As it happens, `SET_LINENO` was [on the way out the door](https://github.com/python/cpython/issues/36946) right around the time that the book was published. And [the original code](https://github.com/python/cpython/commit/b3f09d4331e7d23eeb8166dda0504b56ec4e7edc) didn't attempt the same-line trick — perhaps because of that, but also perhaps because it would have made debugging harder.
 
 [^5]: This might not seem obviously necessary: starting with 2.5, the code could have used `xrange` instead of `range` to get O(1) construction cost, and in 3.x `range` is already O(1). Digging into it further, now, it seems that the [real reason was to support even older Python versions](https://github.com/python/cpython/commit/6e31aad9834d3bbca256d34e17faae7d2ffff097) that didn't offer the `itertools` standard library module.
 

@@ -123,8 +123,6 @@ At any rate, since I've let so many opportunities slip past this year, I *really
 
 **March 28 2026**: Per the original (now removed) commentary, moved this section to the end. Also did some minor copyediting (in particular moving some parentheticals to footnotes).
 
-----
-
 [^1]: Precompilation helps if you're installing something as root into a root-owned folder, that will later be run by an unprivileged user. But even then, the unprivileged user can still run the code; it just won't ever produce cached bytecode. On the flip side, some modules of some packages might *never* be touched by some users of the library, so precompiling them is just a waste.
 
 [^2]: Since originally posting this, I've been working on some library support for this, providing a nicer interface than `compileall` and also making it possible in earlier Python versions (targeting 3.6, like with my other work).

@@ -46,8 +46,6 @@ And I suppose that's as good a place as any to leave off for now. No real overar
 
 **March 29, 2026**: Moved the meta section to the end, and did some copyediting, in particular to move some parentheticals to footnotes.
 
-----
-
 [^1]: The link is really not so easily found on the main site; but it was still stunning to learn that this forum had existed for years — from what I can tell, [since late September of 2018](https://discuss.python.org/t/about-the-discourse-feedback-category/2).
 
 [^2]: That changed fairly soon after I originally posted this; it seems that the [controversy](/posts/an-open-letter-to-the-psf-coc-wg) in July incidentally drew attention to the matter, which was ultimately resolved in November.

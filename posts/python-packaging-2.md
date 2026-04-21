@@ -136,8 +136,6 @@ Speaking of posting frequency: the last several days, instead of writing this co
 
 **March 29, 2026**: Moved this meta section to the bottom; did some copy-editing in particular to move some parentheticals to footnotes.
 
-----
-
 [^1]: In theory, "applications" are also supposed to pin their dependencies very strictly, but I feel like developers really shouldn't be forced into that. It does presumably mean less testing and tracking down of obscure bugs with unusual dependency setups. But it also restricts the user's ability to share dependencies that could totally work just fine together, and thus save disk space. I guess hardly anyone cares about disk space any more, but to me there's still an important principle here.
 
 [^2]: In particular, some programs want to be able to [run pip in their own subprocess](https://til.simonwillison.net/python/call-pip-programatically) without having declared it as a dependency. (Keep in mind that pip [*does not provide*](https://pip.pypa.io/en/latest/user_guide/#using-pip-from-your-program) a supported programmatic API, hence the subprocess call.) Traditionally it's been common to assume that the Python environment will just have pip in it — because traditionally pip just installs into its own environment, so *of course* you have it if you have the code that it installed. But these assumptions are not reliable nowadays, for many reasons.

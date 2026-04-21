@@ -502,8 +502,6 @@ Setuptools issue 3593 [is properly closed again, fixed by PR 4434](https://githu
 
 **March 29, 2026**: Moved this meta section to the bottom; did some minor copyediting (in particular, extracting footnotes from long parentheticals).
 
-----
-
 [^1]: After all, sdists are just ordinary `.tar.gz` files. Pip lets you install from local files (by specifying a file path instead of a PyPI package name), too, so you can download the file separately and then install it explicitly.
 
 [^2]: In case youre wondering: yes, the tweet linked at the end of the quote *does* include the catgirl pictures it refers to.
@@ -522,8 +520,8 @@ Setuptools issue 3593 [is properly closed again, fixed by PR 4434](https://githu
 
 [^9]: As I understood it when I originally wrote the post: "this is because Flit only does automatic discovery of whether or not you use [src layout](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/), and thus doesn't offer explicit configuration options for what packages are present." But considering that it [*does* let you choose a separate import package name](https://flit.pypa.io/en/stable/pyproject_toml.html#module-section), now it seems to me like it should be possible to support multiple top-level packages easily enough, too.
 
-In `bbbb` my intent is not to do automatic discovery at all, but instead allow (and expect) explicit configuration of what top-level packages are in the project.
+    In `bbbb` my intent is not to do automatic discovery at all, but instead allow (and expect) explicit configuration of what top-level packages are in the project.
 
-Also note here: the Python filename uses an underscore so that it would hypothetically work with `import`; but *distribution* names are allowed to contain hyphens — which are then normalized to underscores in filenames, so that it's clear where the name ends and the version begins. So Flit would be rather less useful without this `[tool.flit.module]` configuration option.
+    Also note here: the Python filename uses an underscore so that it would hypothetically work with `import`; but *distribution* names are allowed to contain hyphens — which are then normalized to underscores in filenames, so that it's clear where the name ends and the version begins. So Flit would be rather less useful without this `[tool.flit.module]` configuration option.
 
 [^10]: The link to PEP 643, "Metadata for Package Source Distributions", is not present in the original; I added it. To be fair, that PEP had only been accepted a few months earlier. Before that point, to my understanding, sdists were still expected to include a `PKG-INFO` file, but it's unclear what (if anything) one could actually *do with* the information there.

@@ -153,8 +153,6 @@ I really should have written something else in the mean time, but I didn't reall
 
 March 2026: Fixed some typos and typography as part of a general cleanup. (In particular, replaced a lot of hyphens with proper em-dashes, and converted some parentheticals to footnotes.) Added some additional footnotes and links. Also moved the Meta section to the bottom.
 
-----
-
 [^1]: As of March 2026 I have not rethought it in any serious way. Life is indeed too short, it seems.
 
 [^2]: Such as [CUPS](https://en.wikipedia.org/wiki/CUPS); it's been many years since I felt the need to print anything, let alone own a printer, so it seems like just that much more attack surface for security vulnerabilities. 
@@ -175,6 +173,6 @@ March 2026: Fixed some typos and typography as part of a general cleanup. (In pa
 
 [^9]: Later I discovered that actually Secure Boot had been enabled the entire time. By that point I didn't care, because it didn't cause any problems booting Linux (although it [might threaten to](https://forums.linuxmint.com/viewtopic.php?p=2739548) eventually, but [then again maybe not](https://forums.linuxmint.com/viewtopic.php?p=2659807).)
 
-[^10] And, of course, it doesn't really matter if files in `/tmp` are preserved. Which reminds me, one of these days I should try [putting `/tmp` on a `tmpfs`](https://wiki.archlinux.org/title/Tmpfs).
+[^10]: And, of course, it doesn't really matter if files in `/tmp` are preserved. Which reminds me, one of these days I should try [putting `/tmp` on a `tmpfs`](https://wiki.archlinux.org/title/Tmpfs).
     
-[^11] How's that for alliteration?
+[^11]: How's that for alliteration?

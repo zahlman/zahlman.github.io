@@ -165,8 +165,6 @@ Also, I might do more in-depth posts about some of these concepts in the future.
 
 (Really, there are a *ton* of parentheticals in here, and I struggled to choose a few that really would be better off as footnotes.)
 
-----
-
 [^1]: At least, the previous one and this one are in that ballpark — I didn't really expect to end up with 30 top-level bullet points in this list of project ideas!
 
 [^2]: Which I actually finished after midnight, and didn't [share](https://news.ycombinator.com/item?id=42511439) on Hacker News until the afternoon of the 25th.

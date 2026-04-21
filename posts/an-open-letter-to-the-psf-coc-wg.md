@@ -142,13 +142,11 @@ I, Karl Knechtel, am a Pythonista with close to 20 years of experience using Pyt
 
 I don't think that accords with my personal construction of race, but this is not at all an objective matter and others are welcome to see things differently. Although not directly relevant to the post, Mariatta is a prominent figure on the Python dev team (for example, she [ran (unsuccessfully) in the recent Steering Council election](https://discuss.python.org/t/_/71950), and is a two-time PyCon chair) so this note is definitely worth including. I apologize for the delay in doing so.
 
-----
-
 [^1]: I first got to interact with Mr. Peters — whom I consider something of a personal hero — [on Stack Overflow](https://stackoverflow.com/questions/21297887/), on a question related to sorting, receiving praise for my answer. You can imagine how star-struck I was, and thus the extra importance this issue has for me.
 
 [^2]: Or so I felt at the time of writing. As of March 2026 I have, fairly conspicuously, not had much more to say about it — just [one more](/posts/open-letter-psf-coc-wg-addendum-1-tim-peters) blog post, and perhaps a few random comments elsewhere. While I do indeed have extensive notes on things I *could* say, I've largely lost the appetite for saying it, at least unless prompted. (Although I am still considering a post about neurodiversity as it generally impacts on Internet forum use.)
 
-As it happens, while I don't recall interacting with Łukasz Langa (or other DPO moderators, or PSF Board members, or CoC WG members) since the incident, I *have* spoken with people who weren't exactly sympathetic to me or my positions there. And while I'll note that at least one of them seems to have me blocked on GitHub, *generally* it's been pleasant enough — as if they don't recall what happened, or don't recognize me. Maybe they don't.
+    As it happens, while I don't recall interacting with Łukasz Langa (or other DPO moderators, or PSF Board members, or CoC WG members) since the incident, I *have* spoken with people who weren't exactly sympathetic to me or my positions there. And while I'll note that at least one of them seems to have me blocked on GitHub, *generally* it's been pleasant enough — as if they don't recall what happened, or don't recognize me. Maybe they don't.
 
 [^3]: Previously, I linked my archive of DPO posts directly in the sidebar. Because I want to maintain a more professional image, I have removed the sidebar link. But to reiterate: [you can find the DPO posts here](/dpo).
 

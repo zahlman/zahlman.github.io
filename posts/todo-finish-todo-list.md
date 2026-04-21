@@ -102,8 +102,6 @@ And now that I have it written down, I can tell myself "for real, this time"[^4]
 
 **March 29, 2026**: moved the meta section to the end, and did some copyediting (such as to convert some parentheticals to footnotes).
 
-----
-
 [^1]: Of 2024; i.e., about another year after joining the Discourse.
 
 [^2]: As well as other topics that I'd rather keep off the blog.
@@ -112,4 +110,4 @@ And now that I have it written down, I can tell myself "for real, this time"[^4]
 
 [^4]: In retrospect, the plan was more or less a complete bust. My blog post history is still spotty at best; I have far more ideas for Codidact content than completed content; and I haven't touched `bbbb` since while PAPER development has spiralled into sub-projects.
 
-But, you know, baby steps.
+    But, you know, baby steps.

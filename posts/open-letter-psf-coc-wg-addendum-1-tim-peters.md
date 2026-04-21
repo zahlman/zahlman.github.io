@@ -111,8 +111,6 @@ As for a "stereotype that neurodivergent people are hard to interact with" — i
 
 **March 28, 2026**: Moved this meta section to the bottom and did some minor copyediting, such as to turn some parentheticals into footnotes. There was at least one typo in there somewhere, too.
 
-----
-
 [^1]: "Explicit is better than implicit", after all — now where have I heard that before? 😉
 
 [^2]: As far as I can discern, Ms. Nicholson is the only member common to the PSF Staff and the WG; she and three others are common to the Board of Directors and the WG.
