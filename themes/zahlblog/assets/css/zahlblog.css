@@ -34,7 +34,7 @@
 }
 @media (min-width:768px) {
     :root {
-        --sidebar-width: calc(100% / 3);
+        --sidebar-width: 25%; /* calc(100% / 3); */
         --main-width: calc(100% - var(--sidebar-width));
     }
 }
@@ -147,21 +147,28 @@ a {color:var(--blue);text-decoration:underline;background-color:transparent}
 h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
     text-decoration: none;
 }
-.col-banner a {text-decoration: none; color:var(--text)}
+.col-banner a { text-decoration: none; color:var(--text) }
 
 /* Since there are blue links all over, visually balance with green <hr>s. */
-hr {background:var(--green); border: none; width: 90%; height: 4px}
+hr { background:var(--green); border: none; width: 90%; height: 4px }
+
+/* Enough space between lines to accommodate code boxes. */
+p { line-height: 1.6; }
 
 /* Nice boxes around inline code spans. */
 code {
     display: inline-block;
     background-color: var(--shaded-2);
+    /* Might try to reintroduce this…
     outline-style: solid;
     outline-width: thin;
-    outline-color: var(--text);
+    outline-color: var(--text); */
+    /* allow for the box margin/padding not to bloat the height of the
+     * containing line. */
+    line-height: 1.0;
     border-radius: 0.25em;
     margin: 0 0.25em 0 0.25em;
-    padding: 0 0.25em 0 0.25em;
+    padding: 0.25em;
     /* Specifying this as `mono` seems to work around a glitch in Firefox
      * where it may or may not shrink the text. `monospace` does NOT work
      * for this purpose even though it does set a monospace font. */
@@ -172,7 +179,14 @@ code {
 
 
 /* Don't use boxes for links with code styling; they're links to programs. */
-a code {background:inherit; outline:inherit; border:inherit; margin:inherit;}
+a code {
+    background: inherit;
+    outline: inherit;
+    border: inherit;
+    margin: inherit;
+    padding: inherit;
+    text-decoration: inherit;
+}
 
 /* Make code boxes terminal-esque. */
 pre, pre code {
