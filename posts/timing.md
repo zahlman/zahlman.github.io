@@ -6,7 +6,7 @@ I had originally planned to write about this for the module's 19th anniversary �
 
 <!-- TEASER_END -->
 
-## The need for (tools to measure) speed
+## The Need for Speed (Measurement)
 
 The `timeit` module works quite well for its purpose. One might think that checking how long it takes for some code to run is trivial: simply get a system timestamp before and after, and subtract them — right? Well, Van Rossum seemed to disagree. From the original docstring for the module:
 
@@ -28,32 +28,30 @@ Here's a summary of what Tim Peters had to say about performance timing:
 
 1. It's important to minimize the overhead of the actual timing setup, especially if the thing being timed is relatively simple. Peters gives this example:
 
-    ```python
-    def add(i, j):
-        i + j
-    
-    def timer(n):
-        start = now(  )
-        for i in range(n):
-            add(1, 2)
-        finish = now(  )
-        # Return average elapsed time per call
-        return (finish - start) / n
-    ```
+        def add(i, j):
+            i + j
 
-    and notes that, in between the calls to `now` (assumed to be a wrapper for either `time.time` or `time.clock`) there is not only code to add the two numbers repeatedly, but to call the `add` function repeatedly, and to build a `range` of numbers[^3]. To work around this, he proposes hoisting the loop into the function[^4]:
+        def timer(n):
+            start = now(  )
+            for i in range(n):
+                add(1, 2)
+            finish = now(  )
+            # Return average elapsed time per call
+            return (finish - start) / n
 
-    ```python
-    def add(i, j, indices):
-        for k in indices: i + j
+    and notes that, in between the calls to `now` (assumed to be a wrapper for either `time.time` or `time.clock`) there is not only code to add the two numbers repeatedly, but to call the `add` function repeatedly, and to build a `range` of numbers[^3]. To work around this, he proposes hoisting the loop into the function:
 
-    def timer(n):
-        indices = [None] * n  # may be more convenient as a module global
-        start = now(  )
-        add(1, 2, indices)
-        finish = now(  )
-        return (finish - start) / n
-    ```
+        def add(i, j, indices):
+            for k in indices: i + j
+
+        def timer(n):
+            indices = [None] * n  # may be more convenient as a module global
+            start = now(  )
+            add(1, 2, indices)
+            finish = now(  )
+            return (finish - start) / n
+
+    Notice here that Peters also puts the `i + j` code on the same line as the `for` loop. At the time, a lot of people would have been using older 2.x versions whose bytecode normally included `SET_LINENO` opcodes. These were used to keep track of the line number in the source code corresponding to the current instruction, so that it could be reported in exceptions. As it happens, though, a more efficient system was in the works already, and `SET_LINENO` was [on the way out the door](https://github.com/python/cpython/issues/36946) right around the time that the book was published.[^4]
 
 1. Finally: on modern multi-tasking machines, timing results will often be less than perfectly consistent no matter what you do — because a) the CPU load of other processes varies and b) for testing slower things where there will only be a few iteration per trial, the first trial might be noticably slower due to various caching effects. Thus, it's necessary to try the code multiple times and think about how to interpret the results. (And yes, the computers of 2003 absolutely were "modern" enough for this to be relevant.)
 
@@ -85,7 +83,9 @@ The main thing where `timeit` really helps is automatically doing multiple trial
 
 This isn't really that difficult any more. But then, Python's standard library is all about this kind of convenience, built up in multiple layers. As Raymond Hettinger (another outstanding member of the Python core dev team) [describes it](https://youtu.be/Uwuv05aZ6ug?t=1264), Python developers *make new words to make computers easier to use*.
 
-## Speaking of Hettinger, there [must be a better way](https://blog.vnmis.net/there-must-be-a-better-way/)
+## Speaking of Hettinger…
+
+"There [must be a better way](https://blog.vnmis.net/there-must-be-a-better-way/)!"
   
 I love Python, but there are still a great many things I think it could do better. Many of them have no realistic chance of being implemented, or would make the language fundamentally different (in a "Python 4.0" sort of way, which absolutely nobody has any real interest in after what happened last time).
 
@@ -125,19 +125,17 @@ Even if it's past midnight now. Twenty years, one month and one day. Oh well.
 
 **January 1, 2025**: Added this meta section and moved an old correction notice into it, with a bit of editing.
 
-**March 29, 2026**: As part of a general clean-up, moved this meta section to the end, and did some copyediting. Notably, when I fixed the month count back in 2024, I somehow also overlooked that I wrote the year of `timeit`'s creation as 2023 rather than 2003.
+**March 29, 2026**: As part of a general clean-up, moved this meta section to the end, and did some copyediting. Notably, when I fixed the month count back in 2024, I somehow also overlooked that I wrote the year of `timeit`'s creation as 2023 rather than 2003. In the process of creating appropriate footnotes, I also ended up having to do a bit more research. So actually quite a bit has changed.
 
 [^1]: Still in 2026, even.
 
-[^2]: Of course, when I originally wrote this, I didn't realize that I'd be discussing Peters [quite](/posts/an-open-letter-to-the-psf-coc-wg.md) a bit [more](/posts/open-letter-psf-coc-wg-addendum-1-tim-peters) a year and a bit later. But for those who haven't read my other posts, and don't recognize the name: Tim Peters is a core developer for Python, probably best known for implementing the standard library sorting routine.
+[^2]: Of course, when I originally wrote this, I didn't realize that I'd be discussing Peters [quite](/posts/an-open-letter-to-the-psf-coc-wg) a bit [more](/posts/open-letter-psf-coc-wg-addendum-1-tim-peters) a year and a bit later. But for those who haven't read my other posts, and don't recognize the name: Tim Peters is a core developer for Python, probably best known for implementing the standard library sorting routine.
 
 [^3]: This was, after all, written before Python 3.x even existed. Recall that in 2.x, `range` would create a list; so this adds O(N) work to our O(N) algorithm — i.e. it won't become irrelevant if we increase N.
 
-[^4]: Notice here that Peters also puts the `i + j` code on the same line as the `for` loop. At the time, a lot of people would have been using older 2.x versions whose bytecode included `SET_LINENO` opcodes (at least without passing optimization flags to `python`). These were used to keep track of the line number in the source code corresponding to the current instruction, so that it could be reported in exceptions.
+[^4]: In the new bytecode without `SET_LINENO`, the line numbers are only figured out when an exception is raised and falls all the way through to the last-chance exception handler. Python inspects the interpreter stack *when an exception is raised*, and can figure out the line number by the opcode position plus some metadata stored in an object representing the code. (Starting in 3.11, there's a bit more metadata in the bytecode, which allows Python to highlight relevant *parts of* a line of the source according to which opcode failed.)
 
-    Of course, now the line numbers are only figured out when an exception is raised and falls all the way through to the last-chance exception handler. Python inspects the stack of its own interpreter *when an exception is raised*, and can figure out the line number by the opcode position plus some metadata stored in an object representing the code. (Starting in 3.11, there's a bit more metadata, which allows Python to highlight relevant *parts of* a line of the source according to which opcode failed.) The `SET_LINENO` opcode was never really necessary, but it made the implementation of Python easier early on.
-
-    As it happens, `SET_LINENO` was [on the way out the door](https://github.com/python/cpython/issues/36946) right around the time that the book was published. And [the original code](https://github.com/python/cpython/commit/b3f09d4331e7d23eeb8166dda0504b56ec4e7edc) didn't attempt the same-line trick — perhaps because of that, but also perhaps because it would have made debugging harder.
+    The `SET_LINENO` opcode was never really necessary, but it made the implementation of Python easier early on. And for what it's worth, [the original code for `timeit`](https://github.com/python/cpython/commit/b3f09d4331e7d23eeb8166dda0504b56ec4e7edc) didn't attempt the same-line trick — perhaps because of the incoming bytecode changes, but also perhaps because it would have made debugging harder.
 
 [^5]: This might not seem obviously necessary: starting with 2.5, the code could have used `xrange` instead of `range` to get O(1) construction cost, and in 3.x `range` is already O(1). Digging into it further, now, it seems that the [real reason was to support even older Python versions](https://github.com/python/cpython/commit/6e31aad9834d3bbca256d34e17faae7d2ffff097) that didn't offer the `itertools` standard library module.
 
@@ -145,4 +143,8 @@ Even if it's past midnight now. Twenty years, one month and one day. Oh well.
 
 [^7]: Originally I said here "more on that in a future post". I think it's fairly unlikely that I get around to discussing `argparse` in any detail any time soon. Although I certainly have thought about how I'd do an argument parsing library.
 
-[^8]: On the trivial end, there's [code that explicitly added a trailing space](https://github.com/zahlman/peptides/commit/1a2b554616bc6b51500a500b6e1dd76abb9c04b1) to the output of `python -m timeit -h`, which seems like it can't have been intentional. 
+[^8]: For example, on the trivial end: [until March 2025](https://github.com/python/cpython/commit/55150a79cacbce44f50cea128c511782df0ab277), `python -m timeit -h` would output a trailing space (and thus this space was present in the version I worked on). I thought that was strange and probably unintentional, so I [removed it](https://github.com/zahlman/peptides/commit/1a2b554616bc6b51500a500b6e1dd76abb9c04b1) in my own changes. (A shame I didn't submit the PR myself!)
+
+    [Originally](https://github.com/python/cpython/commit/e8577b7298c758966e685bf068a148746608de85), the Python 2.x code created this output using `print __doc__,`, with a trailing comma to suppress the newline. This [was translated](https://github.com/python/cpython/blob/be19ed77ddb047e02fe94d142181062af6d99dcc/Lib/timeit.py) into 3.x to use `print(__doc__, end=' ')`, which still suppresses the newline but leaves a trailing space. When tests were finally [added in 2011](https://github.com/python/cpython/commit/a88da67bcbf8b87af613751796998538afb26be0), the main code was left alone, and the test written to expect this space.
+
+    The 2.x `print` statement is stateful, and would output a *leading* space if one appeared to be necessary. But 3.x's builtin `print` function simply sends to an output stream, and can't peek at what was previously written to that stream. So trailing spaces like this one make sense in the general case when converting old `print` statements to the new syntax, but not here.
