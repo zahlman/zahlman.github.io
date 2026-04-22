@@ -108,6 +108,6 @@ And now that I have it written down, I can tell myself "for real, this time"[^4]
 
 [^3]: Such a listing would stretch beyond and before my GitHub history — although I do have archives lying around of at least some of the code I wrote as a child.
 
-[^4]: In retrospect, the plan was more or less a complete bust. My blog post history is still spotty at best; I have far more ideas for Codidact content than completed content; and I haven't touched `bbbb` since while PAPER development has spiralled into sub-projects.
+[^4]: In retrospect, the plan was more or less a complete bust. My blog post history is still spotty at best; I have far more ideas for Codidact content than completed content; and I haven't touched `bbbb` since, while PAPER development has spiralled into sub-projects.
 
     But, you know, baby steps.
