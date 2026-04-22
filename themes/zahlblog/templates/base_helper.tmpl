@@ -59,7 +59,7 @@
 <%def name="sidebar()">
     ${search_form}
     <br>
-    <span class="sidebar-heading">Archive:</span>
+    <span class="sidebar-heading">Archive</span>
     <ul class="list-inline">
         <li class="list-inline-item"><a class="badge badge-tag" href="/tags-and-series">Tags</a></li>
         ## Can we avoid hard-coding all of this?
@@ -71,14 +71,11 @@
         <li class="list-inline-item"><a class="badge badge-category" href="/2023">2023</a></li>
         <li class="list-inline-item"><a class="badge badge-category" href="/2022">2022</a></li>
     </ul>
-    <br>
-    <span class="sidebar-heading">Pages:</span>
-    <ul class="sidebar-list">
-        <li><a href="/rss.xml">RSS feed</a></li>
-        <li><a href="/about">About me</a></li>
-        <li><a href="/codidact">About Codidact</a></li>
-        <li><a href="/todo/projects">Public project TODO list</a></li>
-        <li><a href="/work">Hire me</a></li>
+    <ul class="sidebar-heading pipe-list">
+        <li><a href="/rss.xml">RSS</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/todo/projects">TODO</a></li>
+        <li><a href="/codidact">Codidact</a></li>
     </ul>
     % if post is not UNDEFINED:
         % if 'toc' in post.meta['en']:
@@ -86,5 +83,5 @@
             ${post.meta['en']['toc']}
         % endif
     % endif
-    <p><small>This page is lovingly crafted and presented <a href="/nojs">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>, consider allowing JavaScript from <i>giscus.app</i>.</small></p>
+    <p><small>This page is lovingly crafted and presented <a href="/about#js">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>), consider allowing JavaScript from <i>giscus.app</i>.</small></p>
 </%def>
