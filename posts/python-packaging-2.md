@@ -8,7 +8,7 @@ In this post I'll talk about Pipx's major use cases, its limitations, and how to
 
 ## What Pipx does
 
-Pipx [is](https://pipx.pypa.io/stable/how-pipx-works/) a wrapper for pip designed for installing and running "applications" from PyPI. Formally this just means that you must specify a [distribution package](https://packaging.python.org/en/latest/discussions/distribution-package-vs-import-package/) *that includes at least one "entry point" in its metadata* — something that, when installed with pip normally, would offer a command you can use at the command line to run the program.[^1]
+[Pipx](https://pipx.pypa.io/stable/how-pipx-works/) is a wrapper for pip designed for installing and running "applications" from PyPI. Formally this just means that you must specify a [distribution package](https://packaging.python.org/en/latest/discussions/distribution-package-vs-import-package/) *that includes at least one "entry point" in its metadata* — something that, when installed with pip normally, would offer a command you can use at the command line to run the program.[^1]
 
 When you install a distribution package with Pipx, Pipx creates a new [virtual environment (venv)](https://chriswarrick.com/blog/2018/09/04/python-virtual-environments/) for it, installs into that environment using its own private copy of pip (which naturally creates some kind of "exectuable wrapper" in a `bin/` subdirectory of the venv). Then it symlinks (or makes some other kind of wrapper on Windows) those wrappers in a directory that's on your `PATH`, so that you can easily run the program without activating the venv.
 

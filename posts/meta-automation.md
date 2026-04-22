@@ -99,7 +99,7 @@ After a while of using this script, I decided to add a `/usr/local/bin/share-com
 
 Then, a few days ago, I got the urge to rewrite `func2cmd` in Bash, and then publish it all on GitHub and tell you about it here (and on Hacker News). It's all under the [Unlicense](https://unlicense.org/) because I can't even really see a point in asserting copyright; really anyone could have come up with this and it's... honestly pretty rough. Hopefully you won't have too much difficulty adapting anything in the repository to your own purposes.
 
-## And Now for Something Completely Different
+## Something Completely Different
 
 I'd like to take a moment to plug the excellent (and [fairly popular](https://pypistats.org/packages/pypyp)) [pyp](https://pypi.org/project/pypyp/) tool, by [Python core developer Shantanu Jain](https://hauntsaninja.github.io/). (I wish I were so cool as to have thought of an anagram of my real name to use as a username. Alas.)
 
