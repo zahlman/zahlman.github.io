@@ -500,7 +500,7 @@ Setuptools issue 3593 [is properly closed again, fixed by PR 4434](https://githu
 
 ### Changelog
 
-**March 29, 2026**: Moved this meta section to the bottom; did some minor copyediting (in particular, extracting footnotes from long parentheticals).
+**June 7, 2026**: Moved this meta section to the bottom; did some minor copyediting (in particular, extracting footnotes from long parentheticals).
 
 [^1]: After all, sdists are just ordinary `.tar.gz` files. Pip lets you install from local files (by specifying a file path instead of a PyPI package name), too, so you can download the file separately and then install it explicitly.
 

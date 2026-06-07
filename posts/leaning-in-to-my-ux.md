@@ -151,9 +151,9 @@ I really should have written something else in the mean time, but I didn't reall
 
 ### Changelog
 
-March 2026: Fixed some typos and typography as part of a general cleanup. (In particular, replaced a lot of hyphens with proper em-dashes, and converted some parentheticals to footnotes.) Added some additional footnotes and links. Also moved the Meta section to the bottom.
+**June 7, 2026**: Fixed some typos and typography as part of a general cleanup. (In particular, replaced a lot of hyphens with proper em-dashes, and converted some parentheticals to footnotes.) Added some additional footnotes and links. Also moved the Meta section to the bottom.
 
-[^1]: As of March 2026 I have not rethought it in any serious way. Life is indeed too short, it seems.
+[^1]: As of mid-2026 I have not rethought it in any serious way. Life is indeed too short, it seems.
 
 [^2]: Such as [CUPS](https://en.wikipedia.org/wiki/CUPS); it's been many years since I felt the need to print anything, let alone own a printer, so it seems like just that much more attack surface for security vulnerabilities. 
 

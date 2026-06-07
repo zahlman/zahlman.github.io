@@ -44,7 +44,7 @@ And I suppose that's as good a place as any to leave off for now. No real overar
 
 **January 1, 2025**: Added this meta section, and a heading for the rest of the article after the teaser.
 
-**March 29, 2026**: Moved the meta section to the end, and did some copyediting, in particular to move some parentheticals to footnotes.
+**June 7, 2026**: Moved the meta section to the end, and did some copyediting, in particular to move some parentheticals to footnotes.
 
 [^1]: The link is really not so easily found on the main site; but it was still stunning to learn that this forum had existed for years — from what I can tell, [since late September of 2018](https://discuss.python.org/t/about-the-discourse-feedback-category/2).
 

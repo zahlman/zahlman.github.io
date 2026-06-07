@@ -100,7 +100,7 @@ And now that I have it written down, I can tell myself "for real, this time"[^4]
 
 **January 1, 2025**: rearranged to have this Meta section with a new and improved hit counter setup, and adjusted some other Markdown; added a hit counter (going forward, most if not all posts will use this setup).
 
-**March 29, 2026**: moved the meta section to the end, and did some copyediting (such as to convert some parentheticals to footnotes).
+**June 7, 2026**: moved the meta section to the end, and did some copyediting (such as to convert some parentheticals to footnotes).
 
 [^1]: Of 2024; i.e., about another year after joining the Discourse.
 

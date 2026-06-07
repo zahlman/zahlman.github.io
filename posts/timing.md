@@ -125,7 +125,7 @@ Even if it's past midnight now. Twenty years, one month and one day. Oh well.
 
 **January 1, 2025**: Added this meta section and moved an old correction notice into it, with a bit of editing.
 
-**March 29, 2026**: As part of a general clean-up, moved this meta section to the end, and did some copyediting. Notably, when I fixed the month count back in 2024, I somehow also overlooked that I wrote the year of `timeit`'s creation as 2023 rather than 2003. In the process of creating appropriate footnotes, I also ended up having to do a bit more research. So actually quite a bit has changed.
+**June 7, 2026**: As part of a general clean-up, moved this meta section to the end, and did some copyediting. Notably, when I fixed the month count back in 2024, I somehow also overlooked that I wrote the year of `timeit`'s creation as 2023 rather than 2003. In the process of creating appropriate footnotes, I also ended up having to do a bit more research. So actually quite a bit has changed.
 
 [^1]: Still in 2026, even.
 

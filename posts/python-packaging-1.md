@@ -179,7 +179,7 @@ And most of all, please don't [throw together a bunch of unrelated names from co
 
 **January 1, 2025**: Split off most of the original intro section, leaving the first paragraph as a teaser (since the default Nikola configuration expects one). Also added this Meta section and moved the hit counter into it (using a new and improved hit counter setup), to keep the counter out of the teaser (where it would log extra hits).
 
-**March 29, 2026**: Moved this Meta section to the end, and did some copyediting (reworking some paragraphs, turning long parentheticals into footnotes, using proper em-dashes and ellipses etc.).
+**June 7, 2026**: Moved this Meta section to the end, and did some copyediting (reworking some paragraphs, turning long parentheticals into footnotes, using proper em-dashes and ellipses etc.).
 
 [^1]: Yes, Setuptools still understands an `egg_info` command, and pip may still use it; but this should be considered purely an implementation detail. Installing an egg with pip would require a very out-of-date version, which would in turn constrain the Python version.
 

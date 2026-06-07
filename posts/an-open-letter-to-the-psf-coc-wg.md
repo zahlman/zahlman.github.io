@@ -134,7 +134,7 @@ The PSF is the Python Software Foundation, which is exactly what it sounds like.
 
 **January 1, 2025**: Moved the first two paragraphs of the original "Overview" into the teaser section, since the Nikola default configuration expects one (and the original preamble doesn't work well in that role). Also added this Meta section and moved the hit counter into it (using a new and improved hit counter setup), to keep the counter out of the teaser (where it would log extra hits).
 
-**March 28, 2026**: Moved this Meta section to the bottom, and did some minor copyediting such as moving some parentheticals to footnotes. Also made some minor tweaks to account for the passage of time.
+**June 7, 2026**: Moved this Meta section to the bottom, and did some minor copyediting such as moving some parentheticals to footnotes. Also made some minor tweaks to account for the passage of time.
 
 ### Corrections and disputes
 

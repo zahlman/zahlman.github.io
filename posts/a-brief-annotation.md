@@ -14,4 +14,4 @@ I was not credited in the PEP, and I [was ignored](https://discuss.python.org/t/
 
 This is all very niche stuff, of course — but I'm happy to have been able to leave this mark on the Python language itself, as opposed to just making useful things with it.
 
-*(Edited March 29, 2026 to fix some em-dashes and such.)*
+*(Edited June 7, 2026 to fix some em-dashes and such.)*

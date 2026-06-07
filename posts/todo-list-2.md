@@ -161,7 +161,7 @@ Also, I might do more in-depth posts about some of these concepts in the future.
 
 **January 1, 2025**: Added this meta section; reorganized the introduction to allow for a short, sensible teaser (and to update on blog migration status); added a hit counter (going forward, most if not all posts will use this setup).
 
-**March 29, 2026**: Moved the meta section to the end, and did a bunch of copyediting, such as to convert parentheticals to footnotes where appropriate.
+**June 7, 2026**: Moved the meta section to the end, and did a bunch of copyediting, such as to convert parentheticals to footnotes where appropriate.
 
 (Really, there are a *ton* of parentheticals in here, and I struggled to choose a few that really would be better off as footnotes.)
 

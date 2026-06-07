@@ -28,4 +28,4 @@ Originally I had planned to write a comeback post with much more detail, includi
 
 **January 1, 2025**: Added this meta section, and a heading (immediately below) for the rest of the article after the teaser.
 
-**March 2026**: Moved the meta section to the bottom and fixed a couple of em-dashes. Also added a relevant link from a more recent Hacker News submission.
+**June 7, 2026**: Moved the meta section to the bottom and fixed a couple of em-dashes. Also added a relevant link from a more recent Hacker News submission.

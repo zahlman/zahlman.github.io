@@ -134,7 +134,7 @@ Speaking of posting frequency: the last several days, instead of writing this co
 
 ### Changelog
 
-**March 29, 2026**: Moved this meta section to the bottom; did some copy-editing in particular to move some parentheticals to footnotes.
+**June 7, 2026**: Moved this meta section to the bottom; did some copy-editing in particular to move some parentheticals to footnotes.
 
 [^1]: In theory, "applications" are also supposed to pin their dependencies very strictly, but I feel like developers really shouldn't be forced into that. It does presumably mean less testing and tracking down of obscure bugs with unusual dependency setups. But it also restricts the user's ability to share dependencies that could totally work just fine together, and thus save disk space. I guess hardly anyone cares about disk space any more, but to me there's still an important principle here.
 

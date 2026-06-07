@@ -32,7 +32,7 @@ Overall, I'm much happier with what I have now. Aside from what I got for free (
 
 ### Changelog
 
-**March 2026**: Moved the meta section to the bottom; fixed some em-dashes and converted parentheticals to footnotes.
+**June 7, 2026**: Moved the meta section to the bottom; fixed some em-dashes and converted parentheticals to footnotes.
 
 [^1]: I'm also not a fan of having to write `irb` rather than `ruby` at a command prompt to get an interactive interpreter; the design makes sense from a Unix philosophy standpoint, but still somehow feels wrong.
 

@@ -109,7 +109,7 @@ As for a "stereotype that neurodivergent people are hard to interact with" — i
 
 **January 1, 2025**: Reworked the original "preamble" into a teaser section, since the Nikola default configuration expects one and because my original plans for the "next post" didn't come to fruition. Also added this Meta section and moved the hit counter into it (using a new and improved hit counter setup), to keep the counter out of the teaser (where it would log extra hits).
 
-**March 28, 2026**: Moved this meta section to the bottom and did some minor copyediting, such as to turn some parentheticals into footnotes. There was at least one typo in there somewhere, too.
+**June 7, 2026**: Moved this meta section to the bottom and did some minor copyediting, such as to turn some parentheticals into footnotes. There was at least one typo in there somewhere, too.
 
 [^1]: "Explicit is better than implicit", after all — now where have I heard that before? 😉
 
