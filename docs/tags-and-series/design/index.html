@@ -41,24 +41,22 @@
 </form>
 <!-- End of custom search -->
 
-    <br><span class="sidebar-heading">Archive:</span>
-    <ul class="sidebar-list">
-<li><a href="../../tags-and-series">Tags</a></li>
-        <li><a href="../../2026">2026</a></li>
-        <li><a href="../../2025">2025</a></li>
-        <li><a href="../../2024">2024</a></li>
-        <li><a href="../../2023">2023</a></li>
-        <li><a href="../../2022">2022</a></li>
+    <br><span class="sidebar-heading">Archive</span>
+    <ul class="list-inline">
+<li class="list-inline-item"><a class="badge badge-tag" href="../../tags-and-series">Tags</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2026">2026</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2025">2025</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2024">2024</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2023">2023</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2022">2022</a></li>
     </ul>
-<br><span class="sidebar-heading">Pages:</span>
-    <ul class="sidebar-list">
-<li><a href="../../rss.xml">RSS feed</a></li>
-        <li><a href="../../about">About me</a></li>
-        <li><a href="../../codidact">About Codidact</a></li>
-        <li><a href="../../todo/projects">Public project TODO list</a></li>
-        <li><a href="../../work">Hire me</a></li>
+<ul class="sidebar-heading pipe-list">
+<li><a href="../../rss.xml">RSS</a></li>
+        <li><a href="../../about">About</a></li>
+        <li><a href="../../todo/projects">TODO</a></li>
+        <li><a href="../../codidact">Codidact</a></li>
     </ul>
-<p><small>This page is lovingly crafted and presented <a href="../../nojs">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>, consider allowing JavaScript from <i>giscus.app</i>.</small></p>
+<p><small>This page is lovingly crafted and presented <a href="../../about#3.2">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>), consider allowing JavaScript from <i>giscus.app</i>.</small></p>
 
                     </aside><div class="column col-main blog-main">
                         
@@ -73,8 +71,7 @@
             </p>
 </div>
 
-    </header><hr>
-<nav aria-label="Page navigation"><ul class="pager hidden-print">
+    </header><br><nav aria-label="Page navigation"><ul class="pager hidden-print">
 <li class="previous">
         <a href="#" class="page-link disabled" aria-label="Newer posts">
                 <span aria-hidden="true">« Newer posts</span>
@@ -129,13 +126,35 @@
                         Python Packaging 外伝１: Oxidation and Radiation<br><small>The Rise of <code>uv</code> in 2025</small>
                     </a>
                 </h2>
-        </header><div class="p-summary entry-summary">
+                <ul class="list-inline">
+<li class="list-inline-item">
+                            <a href="../series-python-packaging" class="badge badge-category">
+                                python-packaging
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="../python" class="badge badge-tag">
+                                python
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="../uv" class="badge badge-tag">
+                                uv
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="../design" class="badge badge-tag">
+                                design
+                            </a>
+                        </li>
+                </ul></header><div class="p-summary entry-summary">
             <div>
 <p>Today I'm offering a sort of <a href="https://en.wikipedia.org/wiki/Spinoff_%28media%29#Sidequels">"side story"</a> to my main series on Python packaging. The main thrust of the series has been that everything is broken or historically has been broken; but I've also been trying to fight some common misconceptions and defend some things that people don't seem to like but which are actually quite reasonable in context.</p>
 <p>But I've been doing this in the shadow of <code>uv</code> existing, and <code>uv</code>'s <a href="https://www.star-history.com/#astral-sh/uv&amp;type=date&amp;legend=top-left">momentum has been unstoppable this year</a>. Of course there were many adopters in 2024 as well, but we're now seeing more and more evidence in PyPI stats, surveys, CI pipelines etc. that <a href="https://old.reddit.com/r/Python/comments/1isv37n/is_uv_package_manager_taking_over/">people are switching</a> away from <code>pip</code> (and other tools) to <code>uv</code>.</p>
 <p>Which is unsurprising, given how positive the coverage has been overall. There have been <a href="https://hn.algolia.com/?dateRange=pastYear&amp;page=0&amp;prefix=false&amp;query=uv&amp;sort=byPopularity&amp;type=story">many</a> popular posts about it on Hacker News this year (I wouldn't mind adding to the pile!) and everyone is touting its features and praising their experience with it.</p>
 <p>So before the year is out, I really wanted to write down some thoughts about <code>uv</code>'s success so far and the impact it's had on me — which as it turns out is mostly <em>not</em> about actually using it. This will mostly be gathering things that I've already said repeatedly in the aforementioned threads, but I think there's value to that.</p>
-<p class="more"><a href="../../posts/oxidation/">Read more (13)…</a></p>
+<p>(You may also be interested in the latter two sections of <a href="../../posts/python-packaging-1">my first post in the series</a>, since I discuss <code>uv</code> a fair bit there. Of course, the software has changed since then, and so has my understanding of it. But my overall philosophical position is much the same.)</p>
+<p class="more"><a href="../../posts/oxidation/">Read more (14)…</a></p>
 </div>
         </div>
     </article>

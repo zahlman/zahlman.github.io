@@ -41,24 +41,22 @@
 </form>
 <!-- End of custom search -->
 
-    <br><span class="sidebar-heading">Archive:</span>
-    <ul class="sidebar-list">
-<li><a href="../../tags-and-series">Tags</a></li>
-        <li><a href="../../2026">2026</a></li>
-        <li><a href="../../2025">2025</a></li>
-        <li><a href="../../2024">2024</a></li>
-        <li><a href="../../2023">2023</a></li>
-        <li><a href="../../2022">2022</a></li>
+    <br><span class="sidebar-heading">Archive</span>
+    <ul class="list-inline">
+<li class="list-inline-item"><a class="badge badge-tag" href="../../tags-and-series">Tags</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2026">2026</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2025">2025</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2024">2024</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2023">2023</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2022">2022</a></li>
     </ul>
-<br><span class="sidebar-heading">Pages:</span>
-    <ul class="sidebar-list">
-<li><a href="../../rss.xml">RSS feed</a></li>
-        <li><a href="../../about">About me</a></li>
-        <li><a href="../../codidact">About Codidact</a></li>
-        <li><a href="../../todo/projects">Public project TODO list</a></li>
-        <li><a href="../../work">Hire me</a></li>
+<ul class="sidebar-heading pipe-list">
+<li><a href="../../rss.xml">RSS</a></li>
+        <li><a href="../../about">About</a></li>
+        <li><a href="../../todo/projects">TODO</a></li>
+        <li><a href="../../codidact">Codidact</a></li>
     </ul>
-<p><small>This page is lovingly crafted and presented <a href="../../nojs">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>, consider allowing JavaScript from <i>giscus.app</i>.</small></p>
+<p><small>This page is lovingly crafted and presented <a href="../../about#3.2">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>), consider allowing JavaScript from <i>giscus.app</i>.</small></p>
 
                     </aside><div class="column col-main blog-main">
                         
@@ -73,8 +71,7 @@
             </p>
 </div>
 
-    </header><hr>
-<nav aria-label="Page navigation"><ul class="pager hidden-print">
+    </header><br><nav aria-label="Page navigation"><ul class="pager hidden-print">
 <li class="previous">
         <a href="#" class="page-link disabled" aria-label="Newer posts">
                 <span aria-hidden="true">« Newer posts</span>
@@ -129,26 +126,52 @@
                         Python packaging: Why we can't have nice things<br><small>Part 3: Premature Compilation</small>
                     </a>
                 </h2>
-        </header><div class="p-summary entry-summary">
+                <ul class="list-inline">
+<li class="list-inline-item">
+                            <a href="../series-python-packaging" class="badge badge-category">
+                                python-packaging
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="../python" class="badge badge-tag">
+                                python
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="../pip" class="badge badge-tag">
+                                pip
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="../security" class="badge badge-tag">
+                                security
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="../setuptools" class="badge badge-tag">
+                                setuptools
+                            </a>
+                        </li>
+                </ul></header><div class="p-summary entry-summary">
             <div>
-<p>Pip 25.0 <a href="https://discuss.python.org/t/_/78392">has been out</a> for <a href="https://github.com/pypa/pip/releases/tag/25.0">a bit over a month now</a>; and we now also have an <a href="https://ichard26.github.io/blog/2025/01/whats-new-in-pip-25.0/">official blog post</a> about the release, as well as a 25.0.1 patch for a regression.</p>
-<p>Pip 25.0 has what I consider a very serious security vulnerability. In the Python ecosystem, it's normal and expected that third-party packages provide their own, arbitrary "setup" code for installation (for example, to run C compilers in project-specific ways, when the code uses a C extension). But Pip will run such code <em>in many more situations than you might naively expect</em>. I think it's obvious that running arbitrary code <em>when you aren't expecting it and prepared for it</em> is a much bigger problem. The user should have a chance to decide whether to trust the code, first.</p>
+<p>Pip 25.0 <a href="https://discuss.python.org/t/_/78392">has been out</a> for <a href="https://github.com/pypa/pip/releases/tag/25.0">a bit over a month now</a>; and we now also have an <a href="https://ichard26.github.io/blog/2025/01/whats-new-in-pip-25.0/">official blog post</a> about the release, as well as a 25.0.1 patch for a <a href="https://github.com/pypa/pip/issues/13186">regression</a>.</p>
+<p>Pip 25.0 has what I consider a very serious security vulnerability. In the Python ecosystem, it's normal and expected that third-party packages provide their own, arbitrary "setup" code for installation (for example, to run C compilers in project-specific ways, when the code uses a C extension). But pip will run such code <em>in many more situations than you might naively expect</em>. I think it's obvious that running arbitrary code <em>when you aren't expecting it and prepared for it</em> is a much bigger problem. The user should have a chance to decide whether to trust the code, first.</p>
 <p>I believe that warnings are more important than baiting people to read the post, so here's the PSA up front:</p>
 <ol>
 <li>
-<p><strong>Never use Pip to download, test, "dry-run" etc. an untrusted source distribution (sdist).</strong> <a href="https://github.com/pypa/pip/issues/1884">It will try to build the package</a>, <strong>potentially running arbitrary code</strong> (as building an sdist always entails). Instead, use the <a href="https://pypi.org">PyPI website</a> directly, or the <a href="https://docs.pypi.org/api/json/">API</a> it provides.</p>
+<p><strong>Never use pip to download, test, "dry-run" etc. an untrusted source distribution (sdist).</strong> <a href="https://github.com/pypa/pip/issues/1884">It will try to build the package</a>, <strong>potentially running arbitrary code</strong> (as building an sdist always entails). Instead, use the <a href="https://pypi.org">PyPI website</a> directly, or the <a href="https://docs.pypi.org/api/json/">API</a> it provides.</p>
 </li>
 <li>
-<p><strong>Never use <code>sudo</code> to run Pip</strong> (nor run it with administrative privileges on Windows). Aside from the potential problems caused by conflicting with the system package manager, Pip <a href="https://github.com/pypa/pip/issues/11034"><strong>will not drop privileges</strong></a> when it runs as root and attempts to build an sdist - which again, <strong>potentially runs arbitrary code</strong>.</p>
+<p><strong>Never use <code>sudo</code> to run pip</strong> (nor run it with administrative privileges on Windows). Aside from the potential problems caused by conflicting with the system package manager, pip <a href="https://github.com/pypa/pip/issues/11034"><strong>will not drop privileges</strong></a> when it runs as root and attempts to build an sdist — which again, <strong>potentially runs arbitrary code</strong>.</p>
 </li>
 <li>
-<p>If you expect wheels to be available for the packages you want to install with Pip, <strong>strongly consider adding <code>--only-binary=:all:</code> to the Pip command</strong> to ensure that only wheels are used. If you really need to use sdists, it's wise to inspect them first, which by definition isn't possible with a fully automated installation.</p>
+<p>If you expect wheels to be available for the packages you want to install with pip, <strong>strongly consider adding <code>--only-binary=:all:</code> to the pip command</strong> to ensure that only wheels are used. If you really need to use sdists, it's wise to inspect them first, which by definition isn't possible with a fully automated installation.</p>
 </li>
 <li>
-<p>If you release Python packages, <a href="https://pradyunsg.me/blog/2022/12/31/wheels-are-faster-pure-python/">please try to provide wheels for them</a>, even if - no, <em>especially</em> if your package includes only Python code and doesn't require explicitly "compiling" anything. An sdist is <em>much</em> slower to install than a wheel even in these cases, and making a wheel available allows your users to demand wheels from Pip - raising the overall baseline for trust and safety in the Python ecosystem.</p>
+<p>If you release Python packages, <a href="https://pradyunsg.me/blog/2022/12/31/wheels-are-faster-pure-python/">please try to provide wheels for them</a>, even if — no, <em>especially</em> if your package includes only Python code and doesn't require explicitly "compiling" anything. An sdist is <em>much</em> slower to install than a wheel even in these cases, and making a wheel available allows your users to demand wheels from pip — raising the overall baseline for trust and safety in the Python ecosystem.</p>
 </li>
 </ol>
-<p>Okay, I did clickbait a bit. This security issue <em>isn't</em> some new discovery. In fact, it has plagued Pip <em>for its entire history</em>.</p>
+<p>Okay, I did clickbait a bit. This security issue <em>isn't</em> some new discovery. In fact, it has plagued pip <em>for its entire history</em>.</p>
 <p>Please enjoy my detailed analysis below.</p>
 <p class="more"><a href="../../posts/python-packaging-3/">Read more (35)…</a></p>
 </div>

@@ -17,7 +17,11 @@
 <meta property="og:site_name" content="ℤahlblog">
 <meta property="og:title" content="Python Packaging: Why we can't have nice things — Part 2: Stupid Pipx ">
 <meta property="og:url" content="https://zahlman.github.io/posts/python-packaging-2/">
-<meta property="og:description" content="Pip has a lot of problems (that I'll be discussing in future posts in this series), but the good news is that you don't have to resort to heavyweight third-party tools to improve your experience with ">
+<meta property="og:description" content="In this post I'll talk about Pipx's major use cases, its limitations, and how to get more mileage out of it with a few simple tweaks.
+
+
+What Pipx does
+Pipx is a wrapper for pip designed for installing">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2025-01-07T00:00:00-05:00">
 <meta property="article:tag" content="pip">
@@ -52,34 +56,33 @@
 </form>
 <!-- End of custom search -->
 
-    <br><span class="sidebar-heading">Archive:</span>
-    <ul class="sidebar-list">
-<li><a href="../../tags-and-series">Tags</a></li>
-        <li><a href="../../2026">2026</a></li>
-        <li><a href="../../2025">2025</a></li>
-        <li><a href="../../2024">2024</a></li>
-        <li><a href="../../2023">2023</a></li>
-        <li><a href="../../2022">2022</a></li>
+    <br><span class="sidebar-heading">Archive</span>
+    <ul class="list-inline">
+<li class="list-inline-item"><a class="badge badge-tag" href="../../tags-and-series">Tags</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2026">2026</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2025">2025</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2024">2024</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2023">2023</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2022">2022</a></li>
     </ul>
-<br><span class="sidebar-heading">Pages:</span>
-    <ul class="sidebar-list">
-<li><a href="../../rss.xml">RSS feed</a></li>
-        <li><a href="../../about">About me</a></li>
-        <li><a href="../../codidact">About Codidact</a></li>
-        <li><a href="../../todo/projects">Public project TODO list</a></li>
-        <li><a href="../../work">Hire me</a></li>
+<ul class="sidebar-heading pipe-list">
+<li><a href="../../rss.xml">RSS</a></li>
+        <li><a href="../../about">About</a></li>
+        <li><a href="../../todo/projects">TODO</a></li>
+        <li><a href="../../codidact">Codidact</a></li>
     </ul>
 <p class="sidebar-heading">Table of Contents</p>
             <ol>
 <li><a href="#1">Intro</a></li>
-<li><a href="#2">Meta</a></li>
-<li><a href="#3">What Pipx does</a></li>
-<li><a href="#4">What it doesn't do</a></li>
-<li><a href="#5">Trick 1: Managing environments and "installing" libraries</a></li>
-<li><a href="#6">Trick 2: You get Pip for free!</a></li>
-<li><a href="#7">Trick 3: Installing Pipx with Pipx</a></li>
+<li><a href="#2">What Pipx does</a></li>
+<li><a href="#3">What it doesn't do</a></li>
+<li><a href="#4">Trick 1: Managing environments and "installing" libraries</a></li>
+<li><a href="#5">Trick 2: You get pip for free!</a></li>
+<li><a href="#6">Trick 3: Installing Pipx with Pipx</a></li>
+<li><a href="#7">Meta</a></li>
+<ol><li><a href="#7.1">Changelog</a></li></ol>
 </ol>
-<p><small>This page is lovingly crafted and presented <a href="../../nojs">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>, consider allowing JavaScript from <i>giscus.app</i>.</small></p>
+<p><small>This page is lovingly crafted and presented <a href="../../about#3.2">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>), consider allowing JavaScript from <i>giscus.app</i>.</small></p>
 
                     </aside><div class="column col-main blog-main">
                         
@@ -89,10 +92,29 @@
                 Python Packaging: Why we can't have nice things<br><small>Part 2: Stupid Pipx Tricks</small>
             </a>
         </h1>
-    
-
-    
-    <nav aria-label="Post navigation"><ul class="pager hidden-print">
+        <ul class="list-inline">
+<li class="list-inline-item">
+                    <a href="../../tags-and-series/series-python-packaging" class="badge badge-category">
+                        python-packaging
+                    </a>
+                </li>
+                <li class="list-inline-item">
+                    <a href="../../tags-and-series/python" class="badge badge-tag">
+                        python
+                    </a>
+                </li>
+                <li class="list-inline-item">
+                    <a href="../../tags-and-series/pip" class="badge badge-tag">
+                        pip
+                    </a>
+                </li>
+                <li class="list-inline-item">
+                    <a href="../../tags-and-series/pipx" class="badge badge-tag">
+                        pipx
+                    </a>
+                </li>
+        </ul>
+<nav aria-label="Post navigation"><ul class="pager hidden-print">
 <li class="previous">
         <a href="../a-brief-annotation/" class="page-link" aria-label="Next post (January 11, 2025)">
                 <span aria-hidden="true">« Next post (January 11, 2025)</span>
@@ -135,28 +157,20 @@
 
             </div>
         </header><div class="p-summary entry-summary">
-            <p>Pip has a lot of problems (that I'll be discussing in future posts in this series), but the good news is that you don't have to resort to heavyweight third-party tools to improve your experience with Python packaging. <a href="https://pipx.pypa.io/stable/">Pipx</a> (now <a href="https://packaging.python.org/en/latest/key_projects/#pipx">under</a> the <a href="https://www.pypa.io/en/latest/">Python Packaging Authority (PyPA)</a> umbrella) is a focused wrapper around Pip that handles the major pain points without trying to take over your entire workflow.</p>
-<p>In this post I'll talk about Pipx's major use cases, its limitations, and how to get more mileage out of it with a few simple tweaks.</p>
+            <p>In this post I'll talk about Pipx's major use cases, its limitations, and how to get more mileage out of it with a few simple tweaks.</p>
 <!-- END_TEASER -->
 
-<h2><a name="2">Meta</a></h2>
-<p>
-<a href="https://hits.sh/zahlman.github.io+stupid-pipx-tricks/"><img alt="Hits (powered by hits.sh)" src="https://hits.sh/zahlman.github.io+stupid-pipx-tricks.svg?view=today-total&amp;label=Hits+%28powered+by+hits.sh%29&amp;color=02b983"></a>
-</p>
-<p>When I originally conceived of this series, I figured I'd have a post far down the road about good practices to avoid problems with existing tools and ways to make the experience suck less. Unfortunately, while third-party tools work well for a lot of other people, I can't find a lot to recommend them based on my personal needs and preferences. Outside of "wait until my own projects, <a href="https://github.com/zahlman/paper">Paper</a> and <a href="https://github.com/zahlman/bbbb/">bbbb</a>, are in good working order", I realized that most of the productive suggestions I can offer revolve around a) Pipx and b) some helper scripts I use with Pip. But now that I have Pipx, my workflow around Pip generally involves the copy of Pip that Pipx installs for itself and wraps.</p>
-<p>Meanwhile, as I was working on other things and discovering that I really can't post with the frequency I'd like, I got private feedback that giving useful, actionable advice really should be a higher priority than pointing out all the technical issues. So, here we go.</p>
-<p>Speaking of posting frequency: the last several days, instead of writing this content, I found myself obsessed with various bits of behind-the-scenes work on the blog. A lot of it isn't visible (extracting a copy of the Nikola theme and refactoring it to be simpler, more personally understandable, and easier to modify in the future); but I did also make some actual changes that I hope you'll agree are for the better. In particular, I've set up <a href="https://giscus.vercel.app/">giscus</a> comments so you don't have to head over to the GitHub issue tracker (I don't think I got around to mentioning that I would have been totally fine with that!) or give feedback elsewhere. In my research, this was the commenting system that seemed to make the most sense for my use case.</p>
-<h2><a name="3">What Pipx does</a></h2>
-<p>Pipx <a href="https://pipx.pypa.io/stable/how-pipx-works/">is</a> a wrapper for Pip designed for installing and running "applications" from PyPI. Formally this just means that you must specify a <a href="https://packaging.python.org/en/latest/discussions/distribution-package-vs-import-package/">distribution package</a> <em>that includes at least one "entry point" in its metadata</em> - something that, when installed with Pip normally, would offer a command you can use at the command line to run the program. (In theory, "applications" are also supposed to pin their dependencies very strictly, but there isn't really a good reason to insist that developers do so.)</p>
-<p>When you install a distribution package with Pipx, Pipx creates a new <a href="https://chriswarrick.com/blog/2018/09/04/python-virtual-environments/">virtual environment (venv)</a> for it, installs into that environment using its own private copy of Pip (which naturally creates some kind of "exectuable wrapper" in a <code>bin/</code> subdirectory of the venv). Then it symlinks (or makes some other kind of wrapper on Windows) those wrappers in a directory that's on your <code>PATH</code> - so that you can easily run the program without activating the venv.</p>
-<p><a href="https://pipx.pypa.io/stable/#walkthrough-running-an-application-in-a-temporary-virtual-environment">You can also choose</a> to "run" the application directly, which installs it into a temporary venv and immediately stars the program.</p>
-<p>By default, all of this installation is done at a user level, but with newer versions (and appropriate system permissions, and it doesn't work on Windows yet) you can also make system-wide installations. On Linux, user installations go in <code>~/.local</code> by default (the always-available symlinks are in <code>~/.local/bin</code>, and per-application venvs are in <code>~/.local/pipx/venvs</code>); system-wide installations put the executable in <code>/usr/local/bin</code> and the venvs in <code>/opt/pipx/venvs</code> - all very logical and in keeping with Linux standards.</p>
-<h2><a name="4">What it doesn't do</a></h2>
-<p>Pipx offers a few more commands for managing the venvs it creates, but it's really not a full scale environment manager - at least, not without a bit of prodding.</p>
-<p>More importantly, it will refuse to install anything that doesn't offer any entry points. It also won't make use of existing venvs that you create yourself.</p>
-<p>Finally, in terms of the actual installation process, it's stuck with all of Pip's limitations and idiosyncrasies. It just takes care of making sure there's an appropriate environment for Pip to install into, and making sure that Pip installs into that environment. (And, you know, making sure that Pip is always available for this purpose.)</p>
-<h2><a name="5">Trick 1: Managing environments and "installing" libraries</a></h2>
-<p>Although Pipx doesn't "install libraries", it will happily "inject" arbitrary dependencies into a venv that it created for a different application. The installation also passes arbitrary arguments to Pip (which means you don't have to get things from PyPI, either).</p>
+<h2><a name="2">What Pipx does</a></h2>
+<p><a href="https://pipx.pypa.io/stable/how-pipx-works/">Pipx</a> is a wrapper for pip designed for installing and running "applications" from PyPI. Formally this just means that you must specify a <a href="https://packaging.python.org/en/latest/discussions/distribution-package-vs-import-package/">distribution package</a> <em>that includes at least one "entry point" in its metadata</em> — something that, when installed with pip normally, would offer a command you can use at the command line to run the program.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>When you install a distribution package with Pipx, Pipx creates a new <a href="https://chriswarrick.com/blog/2018/09/04/python-virtual-environments/">virtual environment (venv)</a> for it, installs into that environment using its own private copy of pip (which naturally creates some kind of "exectuable wrapper" in a <code>bin/</code> subdirectory of the venv). Then it symlinks (or makes some other kind of wrapper on Windows) those wrappers in a directory that's on your <code>PATH</code>, so that you can easily run the program without activating the venv.</p>
+<p><a href="https://pipx.pypa.io/stable/#walkthrough-running-an-application-in-a-temporary-virtual-environment">You can also choose</a> to "run" the application directly, which installs it into a temporary venv and immediately starts the program.</p>
+<p>By default, all of this installation is done at a user level; but with newer versions (and appropriate system permissions, and it apparently doesn't work on Windows yet) you can also make system-wide installations using <a href="https://pipx.pypa.io/stable/how-to/configure-paths/">the <code>--global</code> flag</a>. On Linux, user installations go in <code>~/.local</code> by default (the always-available symlinks are in <code>~/.local/bin</code>, and per-application venvs are in <code>~/.local/pipx/venvs</code>); system-wide installations put the executable in <code>/usr/local/bin</code> and the venvs in <code>/opt/pipx/venvs</code> — all very logical and in keeping with Linux standards.</p>
+<h2><a name="3">What it doesn't do</a></h2>
+<p>Pipx offers a few more commands for managing the venvs it creates, but it's really not a full scale environment manager — at least, not without a bit of prodding.</p>
+<p>More importantly, it will refuse to install anything that doesn't offer any <a href="https://packaging.python.org/en/latest/specifications/entry-points/">entry points</a> (i.e. packages that it thinks represent pure "libraries"). It also won't make use of existing venvs that you create yourself.</p>
+<p>Finally, in terms of the actual installation process, it's stuck with all of pip's limitations and idiosyncrasies. It just takes care of making sure there's an appropriate environment for pip to install into, and making sure that pip installs into that environment. (And, you know, making sure that pip is always available for this purpose.)</p>
+<h2><a name="4">Trick 1: Managing environments and "installing" libraries</a></h2>
+<p>Although Pipx doesn't "install libraries", it will happily "inject" arbitrary dependencies into a venv that it created for a different application. The installation also passes arbitrary arguments to pip (which means you don't have to get things from PyPI, either).</p>
 <p>This means for example that if you're developing an application, you can use Pipx to do an "editable" install of your project (<code>pipx install -e .</code> from your project root), as long as you have your build set up properly. This will automatically install your project's own already-declared dependencies, but you can also edit those choices independently of what you declared in <code>pyproject.toml</code>.</p>
 <p>This also means that you can make a new, more or less "blank" project, "install" it and then "inject dependencies" into it, in order to create a venv that just has those libraries available. You might find this a little easier than creating a venv yourself for that purpose; and the venv is automatically put somewhere that won't be in your way. Then, you can activate that environment to test out the library at the Python REPL. Pipx also offers an <code>environment</code> command that gives you the path to a given application's venv (in case you changed the defaults, or just don't want to calculate it yourself). Based on that, I made a wrapper function in Bash:</p>
 <div class="code"><pre class="code literal-block"><span class="gh">#</span> Activate the venv of something installed with Pipx.
@@ -166,11 +180,15 @@ activate-pipx-venv() {
 </pre></div>
 
 <p>Now I can <code>activate-pipx-venv foo</code> to use the <code>foo</code> application's environment. In particular, that means I can run <code>python</code> to get a REPL in that environment, <code>import</code> libraries that I injected into that environment, and play around with them. (Or if I installed a "real" application, I can debug it from here.)</p>
-<p>I did a bit of work on an unpublished project intended to facilitate this, among other things. But I probably won't come back to it, because Paper is intended to replace Pipx.</p>
-<h2><a name="6">Trick 2: You get Pip for free!</a></h2>
-<p>When you install Pipx, it creates a separate venv for its own copy of Pip - which it will bootstrap using the standard library <code>venv</code> and keep updated automatically. When it creates per-application venvs, it won't copy Pip into those, because that isn't necessary. For legacy support reasons (in particular, because some programs want to be able to <a href="https://til.simonwillison.net/python/call-pip-programatically">run Pip in their own subprocess</a> without having declared it as a dependency (Pip <a href="https://pip.pypa.io/en/latest/user_guide/#using-pip-from-your-program"><em>does not provide</em></a> a programmatic API) without having declared Pip as a dependency), the new venvs will get a <a href="https://docs.python.org/3/library/site.html#:~:text=pth%20file"><code>.pth file</code></a> which virtually adds the shared copy of Pip to those environments.</p>
-<p>But modern versions of Pip (<a href="https://pip.pypa.io/en/stable/news/#v22-3">since 22.3</a>) can easily be made to install into other Python environment besides their own, using the <code>--python</code> flag. (It was possible before that, but more difficult and more error-prone. The specific way this feature works is really awkward, and will definitely be covered in a future post.) This practically means that you really never need more than one copy of Pip - and the one that Pipx provides is quite convenient even if you're on a Linux distribution that <a href="https://software.codidact.com/posts/291787">doesn't include Pip with the system Python</a>.</p>
-<p>To set this up, start by symlinking that Pip so it's always available - I symlinked it in <code>~/.local/bin/pip</code>, right beside the symlinks Pipx makes for the applications. Now, I don't want to use this Pip to install into its <em>own</em> venv (since that one only exists to give Pip a home - although for older Python versions it might also include Setuptools), and I <a href="https://stackoverflow.com/questions/75608323">don't want</a> to install for the system Python, even with <code>--user</code>. So I use a little wrapper:</p>
+<p>I did a bit of work on an unpublished project intended to facilitate this, among other things. But I probably won't come back to it, because <a href="https://github.com/zahlman/paper">PAPER</a> is intended (in the long run) to replace Pipx.</p>
+<h2><a name="5">Trick 2: You get pip for free!</a></h2>
+<p>When you install Pipx, it creates a separate venv for its own copy of pip — which it will bootstrap using the standard library <code>venv</code> and keep updated automatically. When it creates per-application venvs, it won't copy pip into those, because that isn't necessary. For legacy support reasons<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>, the new venvs will get a <a href="https://docs.python.org/3/library/site.html#:~:text=pth%20file"><code>.pth file</code></a> which virtually adds the shared copy of pip to those environments.</p>
+<p>But modern versions of pip (<a href="https://pip.pypa.io/en/stable/news/#v22-3">since 22.3</a>) can easily be made to install into other Python environment besides their own, using the <code>--python</code> flag.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> This practically means that you really never need more than one copy of pip — and the one that Pipx provides is quite convenient even if you're on a Linux distribution that <a href="https://software.codidact.com/posts/291787">doesn't include pip with the system Python</a>.</p>
+<p>To set this up, start by symlinking that copy of pip (the actual <code>pip</code> binary in the shared environment) so it's always available. I symlinked it in <code>~/.local/bin/pip</code>, right beside the symlinks Pipx makes for the applications. That looks like:</p>
+<div class="code"><pre class="code literal-block">$<span class="w"> </span>ln<span class="w"> </span>-s<span class="w"> </span>~/.local/pipx/shared/bin/pip<span class="w"> </span>~/.local/bin/pip
+</pre></div>
+
+<p>Now, I don't want to use this pip to install into its <em>own</em> venv (since that one only exists to give pip a home — although for older Python versions it might also include Setuptools), and I <a href="https://stackoverflow.com/questions/75608323">don't want</a> to install for the system Python, even with <code>--user</code>. So I use a little wrapper:</p>
 <div class="code"><pre class="code literal-block"><span class="cp"># PIP (the pipx-installed copy) in the current Environment.</span>
 <span class="n">pipe</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="o">-</span><span class="n">z</span><span class="w"> </span><span class="n">$</span><span class="p">{</span><span class="n">VIRTUAL_ENV</span><span class="o">+</span><span class="n">x</span><span class="p">}</span><span class="w"> </span><span class="p">]</span>
@@ -182,8 +200,8 @@ activate-pipx-venv() {
 <span class="p">}</span>
 </pre></div>
 
-<p>As long as a venv is active, this uses the shared Pip to install into the active venv. It works because of <em>what "activating a venv" means</em>: it arranges to ensure that <code>python</code> refers to the venv's Python, so we ask <code>which</code> for the path to that, then tell Pip to use it. The venv activation script also sets a <code>VIRTUAL_ENV</code> environment variable which we can easily use to check for activation. (We could also pass <code>--require-virtualenv</code> to Pip, of course.)</p>
-<p>With this trick, you never need another copy of Pip - which means you can create new venvs <code>--without-pip</code>. This saves considerable space and time. On my system:</p>
+<p>As long as a venv is active, this uses the shared pip to install into the active venv. It works because of <em>what "activating a venv" means</em>: it arranges to ensure that <code>python</code> refers to the venv's Python, so we ask <code>which</code> for the path to that, then tell pip to use it. The venv activation script also sets a <code>VIRTUAL_ENV</code> environment variable which we can easily use to check for activation. (We could also pass <code>--require-virtualenv</code> to pip.)</p>
+<p>With this trick, you never need another copy of pip — which means you can create new venvs <code>--without-pip</code>. This saves considerable space and time. On my system:</p>
 <div class="code"><pre class="code literal-block">$<span class="w"> </span><span class="nb">time</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>with-pip
 
 real<span class="w">    </span>0m3.242s
@@ -200,19 +218,18 @@ $<span class="w"> </span>du<span class="w"> </span>-B1<span class="w"> </span>-s
 <span class="m">57344</span><span class="w">   </span>without-pip/
 </pre></div>
 
-<h2><a name="7">Trick 3: Installing Pipx with Pipx</a></h2>
-<p>Pipx can "upgrade" installed applications and their dependencies (both the ones specified by the main application, and ones you inject manually), i.e. update them in-place to the latest version. It also automatically upgrades its shared Pip copy.</p>
+<h2><a name="6">Trick 3: Installing Pipx with Pipx</a></h2>
+<p>Pipx can "upgrade" installed applications and their dependencies (both the ones specified by the main application, and ones you inject manually), i.e. update them in-place to the latest version. It also automatically upgrades its shared pip copy.</p>
 <p>However, it can't upgrade itself, since it hasn't installed itself the same way it installs other things.</p>
-<p>Which means that, for example, if you get Pipx from your system's package manager, you could be stuck with a very out-of-date version missing new functionality. For example, even the latest Mint distribution appears to be stuck with Pipx 1.4.3, meaning it doesn't support global installations.</p>
-<p>However, the Pipx code <em>is</em> available on PyPI as well. In principle, you could set up your own venv with an existing copy of Pip, install Pipx there, link the <code>pipx</code> executable somewhere convenient, and go from there. But that's extra effort, and then the Pip-installed Pipx still won't upgrade itself - you'll have to use plain Pip again to do that.</p>
-<p>Or you could install Pipx... with your existing Pipx.</p>
-<p>This is <a href="https://pipx.pypa.io/stable/#install-pipx">officially not recommended</a> and comes with some caveats, but there's a <a href="https://github.com/mattsb42-meta/pipx-in-pipx">third-party helper</a> available.</p>
-<p>But actually you don't need that, either. Just use the <code>--suffix</code> option so that your installed pipx-in-pipx has a different name - something like:</p>
+<p>Which means that, for example, if you get Pipx from your system's package manager, you could be stuck with a very out-of-date version missing new functionality. For example, Linux Mint 22 provides Pipx 1.4.3, which doesn't support the <code>--global</code> option (added in 1.5.0).</p>
+<p>However, the Pipx code <em>is</em> available on PyPI as well. In principle, you could set up your own venv with an existing copy of pip, install Pipx there, link the <code>pipx</code> executable somewhere convenient, and go from there. But that's extra effort, and then the pip-installed Pipx still won't upgrade itself — you'll have to use plain pip again to do that.</p>
+<p>…<em>Or</em> you could install Pipx <em>with your existing Pipx</em>.</p>
+<p>This is <a href="https://pipx.pypa.io/stable/#install-pipx">officially not recommended</a> and comes with some caveats, but there's a <a href="https://github.com/mattsb42-meta/pipx-in-pipx">third-party helper</a> available. And actually, you don't need that, either. Just use the <code>--suffix</code> option so that your installed pipx-in-pipx has a different name — something like:</p>
 <div class="code"><pre class="code literal-block"><span class="n">pipx</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="o">--</span><span class="n">suffix</span><span class="w"> </span><span class="mi">@171</span><span class="w"> </span><span class="n">pipx</span><span class="o">==</span><span class="mf">1.7.1</span>
 </pre></div>
 
-<p>Now <code>pipx</code> means your original installation, and <code>pipx@171</code> means a separate copy of Pipx, version 1.7.1, which supports global installation. (Note that for local installations, it will default to using the <em>same</em> venv folder. But this installation doesn't do anything beyond setting up the <code>pipx</code> code in a new venv; and when you run Pipx out of that venv, it will be able to use the same shared Pip copy without having had to set one up.</p>
-<p>And, yet again, I have a useful small wrapper for this copy (which I set up specifically to get the global-install feature):</p>
+<p>Now <code>pipx</code> means your original installation, and <code>pipx@171</code> means a separate copy of Pipx, version 1.7.1, which supports global installation. Now, for local installations, the new Pipx will default to using the <em>same</em> venv folder. But this installation doesn't do anything beyond setting up the <code>pipx</code> code in a new venv; and when you run Pipx out of that venv, it will be able to use the same shared pip copy without having had to set one up. So it doesn't actually matter.</p>
+<p>As you might expect, I also made a useful small wrapper for this copy (which I set up specifically to get the global-install feature):</p>
 <div class="code"><pre class="code literal-block"><span class="cp"># Install things with Pipx globally. Requires sudo.</span>
 <span class="cp"># For safety, only wheel-based installations are attempted.</span>
 <span class="n">global</span><span class="o">-</span><span class="n">pipx</span><span class="o">-</span><span class="n">install</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -220,7 +237,30 @@ $<span class="w"> </span>du<span class="w"> </span>-B1<span class="w"> </span>-s
 <span class="p">}</span>
 </pre></div>
 
-<p>Nice and neat. Now I can, for example, <code>global-pipx-install twine</code>, and have the <a href="https://twine.readthedocs.io/en/stable/">Twine command for uploading to PyPI</a> immediately available, to all users, regardless of whether a venv is active (or which one) - and it will fail if there are no wheels available, which is important because of - well, the subject of what I expect to be part 3 in the series.</p>
+<p>Nice and neat. Now I can, for example, <code>global-pipx-install twine</code>, and have the <a href="https://twine.readthedocs.io/en/stable/">Twine command for uploading to PyPI</a> immediately available, to all users, regardless of whether a venv is active (or which one) — and it will fail if there are no wheels available, which is important because of… well, check out <a href="../python-packaging-3">the next post</a>.</p>
+<h2><a name="7">Meta</a></h2>
+<p>
+<a href="https://hits.sh/zahlman.github.io+stupid-pipx-tricks/"><img alt="Hits (powered by hits.sh)" src="https://hits.sh/zahlman.github.io+stupid-pipx-tricks.svg?view=today-total&amp;label=Hits+%28powered+by+hits.sh%29&amp;color=02b983"></a>
+</p>
+<p>When I originally conceived of this series, I figured I'd have a post far down the road about good practices to avoid problems with existing tools and ways to make the experience suck less. Unfortunately, while third-party tools work well for a lot of other people, I can't find a lot to recommend them based on my personal needs and preferences. Outside of "wait until my own projects, <a href="https://github.com/zahlman/paper">PAPER</a> and <a href="https://github.com/zahlman/bbbb/">bbbb</a>, are in good working order", I realized that most of the productive suggestions I can offer revolve around a) Pipx and b) some helper scripts I use with pip. But now that I have Pipx, my workflow around pip generally involves the copy of pip that Pipx installs for itself and wraps.</p>
+<p>Meanwhile, as I was working on other things and discovering that I really can't post with the frequency I'd like, I got private feedback that giving useful, actionable advice really should be a higher priority than pointing out all the technical issues. So, here we go.</p>
+<p>Speaking of posting frequency: the last several days, instead of writing this content, I found myself obsessed with various bits of behind-the-scenes work on the blog. A lot of it isn't visible (extracting a copy of the Nikola theme and refactoring it to be simpler, more personally understandable, and easier to modify in the future); but I did also make some actual changes that I hope you'll agree are for the better. In particular, I've set up <a href="https://giscus.vercel.app/">giscus</a> comments so you don't have to head over to the GitHub issue tracker (I don't think I got around to mentioning that I would have been totally fine with that!) or give feedback elsewhere. In my research, this was the commenting system that seemed to make the most sense for my use case.</p>
+<h3><a name="7.1">Changelog</a></h3>
+<p><strong>June 7, 2026</strong>: Moved this meta section to the bottom; did some copy-editing in particular to move some parentheticals to footnotes.</p>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:1">
+<p>In theory, "applications" are also supposed to pin their dependencies very strictly, but I feel like developers really shouldn't be forced into that. It does presumably mean less testing and tracking down of obscure bugs with unusual dependency setups. But it also restricts the user's ability to share dependencies that could totally work just fine together, and thus save disk space. I guess hardly anyone cares about disk space any more, but to me there's still an important principle here. <a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">↩</a></p>
+</li>
+<li id="fn:2">
+<p>In particular, some programs want to be able to <a href="https://til.simonwillison.net/python/call-pip-programatically">run pip in their own subprocess</a> without having declared it as a dependency. (Keep in mind that pip <a href="https://pip.pypa.io/en/latest/user_guide/#using-pip-from-your-program"><em>does not provide</em></a> a supported programmatic API, hence the subprocess call.) Traditionally it's been common to assume that the Python environment will just have pip in it — because traditionally pip just installs into its own environment, so <em>of course</em> you have it if you have the code that it installed. But these assumptions are not reliable nowadays, for many reasons. <a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">↩</a></p>
+</li>
+<li id="fn:3">
+<p>See, this would be an example of the reasons mentioned in the previous footnote ;) It was (and still is) possible to install cross-environment before pip 22.3, using other command-line options, but it's more difficult and more error-prone. On the other hand, the <code>--python</code> option is very much a hack that I need to write about in more depth another time. <a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">↩</a></p>
+</li>
+</ol>
+</div>
         </div>
     </article><hr class="giscus">
 <section class="comments hidden-print"><h2 id="comment-section">Comments</h2>

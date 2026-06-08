@@ -34,7 +34,7 @@
 }
 @media (min-width:768px) {
     :root {
-        --sidebar-width: calc(100% / 3);
+        --sidebar-width: 25%; /* calc(100% / 3); */
         --main-width: calc(100% - var(--sidebar-width));
     }
 }
@@ -102,14 +102,14 @@
 @media (prefers-color-scheme: light) {
     :root {
         --bg:#f8f9fa;
-        --text:#343a40;
+        --text:#000000; /* #343a40; */
     }
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
         --bg:#121416;
-        --text:#cbd3da;
+        --text:#e2e6ea; /* #cbd3da; */
     }
 }
 
@@ -130,32 +130,45 @@
     /* Theme blue and green: nearly as light/dark as text, intense. */
     --green: oklch(from var(--faded-2) l 100% 135deg);
     --blue: oklch(from var(--faded-2) l 100% 255deg);
+    /* background-ish colour for badges. Less intense. */
+    --bggreen: oklch(from var(--shaded-2) l 50% 135deg);
+    --bgblue: oklch(from var(--shaded-2) l 50% 255deg);
 }
+
+/* Make page headings stay below the title bar when jumped to with a TOC
+ * anchor, instead of being occluded underneath.
+ * This way works properly; putting margin-top on the headings would
+ * interfere with links above. Thanks mqp on ACN */
+html { scroll-padding-top: 96px; }
 
 /* make <a> match the bottom header stripe (blue)? */
 /* bootstrap uses 007bff (0b56b3 on hover); old theme 00aefe */
 a {color:var(--blue);text-decoration:underline;background-color:transparent}
 h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
     text-decoration: none;
-    /* Make page headings stay below the title bar when jumped to
-     * with a TOC anchor, instead of being occluded underneath. */
-    padding-top: 96px; /* See .blog-header-spacer . */
 }
-.col-banner a {text-decoration: none; color:var(--text)}
+.col-banner a { text-decoration: none; color:var(--text) }
 
 /* Since there are blue links all over, visually balance with green <hr>s. */
-hr {background:var(--green); border: none; width: 90%; height: 4px}
+hr { background:var(--green); border: none; width: 90%; height: 4px }
+
+/* Enough space between lines to accommodate code boxes. */
+p { line-height: 1.6; }
 
 /* Nice boxes around inline code spans. */
 code {
     display: inline-block;
     background-color: var(--shaded-2);
+    /* Might try to reintroduce this…
     outline-style: solid;
     outline-width: thin;
-    outline-color: var(--text);
+    outline-color: var(--text); */
+    /* allow for the box margin/padding not to bloat the height of the
+     * containing line. */
+    line-height: 1.0;
     border-radius: 0.25em;
     margin: 0 0.25em 0 0.25em;
-    padding: 0 0.25em 0 0.25em;
+    padding: 0.25em;
     /* Specifying this as `mono` seems to work around a glitch in Firefox
      * where it may or may not shrink the text. `monospace` does NOT work
      * for this purpose even though it does set a monospace font. */
@@ -166,7 +179,14 @@ code {
 
 
 /* Don't use boxes for links with code styling; they're links to programs. */
-a code {background:inherit; outline:inherit; border:inherit; margin:inherit;}
+a code {
+    background: inherit;
+    outline: inherit;
+    border: inherit;
+    margin: inherit;
+    padding: inherit;
+    text-decoration: inherit;
+}
 
 /* Make code boxes terminal-esque. */
 pre, pre code {
@@ -432,3 +452,51 @@ article .metadata {
 .giscus {margin-top:1em;margin-bottom:1em;}
 
 div.giscus {border: 1px solid --var(text);}
+
+/* Tag badges. */
+
+/* Badge style. */
+.badge {
+    color:var(--faded-2);
+    display:inline-block;
+    padding:.25em .4em;
+    font-size:75%;
+    font-weight:700;
+    line-height:1;
+    text-align:center;
+    white-space:nowrap;
+    vertical-align:baseline;
+    border-radius:.25em;
+    outline:0.25em solid var(--shaded-2);
+    text-decoration:none;
+    margin-top:0.5em;
+    margin-bottom:0.5em;
+}
+
+.badge-tag {
+    background-color:var(--bggreen);
+    outline-color:color-mix(in srgb-linear, var(--bg) 50%, var(--bggreen) 50%);
+}
+a.badge-tag:focus,a.badge-tag:hover {
+    color:var(--text);
+    outline-color:var(--green);
+}
+
+.badge-category {
+    background-color:var(--bgblue);
+    outline-color:color-mix(in srgb-linear, var(--bg) 50%, var(--bgblue) 50%);
+}
+a.badge-category:focus,a.badge-category:hover {
+    color:var(--text);
+    outline-color:var(--blue);
+}
+
+/* Make badges appear side by side. */
+.list-inline { padding-left: 0; list-style: none }
+.list-inline-item { display: inline-block }
+.list-inline-item:not(:last-child) { margin-right: .5rem }
+
+/* Sidebar links separated by pipes. */
+.pipe-list { padding-left: 0; list-style: none }
+.pipe-list li { display: inline-block }
+.pipe-list li:not(:last-child)::after { content: " | " }

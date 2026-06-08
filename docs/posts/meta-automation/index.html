@@ -52,22 +52,20 @@
 </form>
 <!-- End of custom search -->
 
-    <br><span class="sidebar-heading">Archive:</span>
-    <ul class="sidebar-list">
-<li><a href="../../tags-and-series">Tags</a></li>
-        <li><a href="../../2026">2026</a></li>
-        <li><a href="../../2025">2025</a></li>
-        <li><a href="../../2024">2024</a></li>
-        <li><a href="../../2023">2023</a></li>
-        <li><a href="../../2022">2022</a></li>
+    <br><span class="sidebar-heading">Archive</span>
+    <ul class="list-inline">
+<li class="list-inline-item"><a class="badge badge-tag" href="../../tags-and-series">Tags</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2026">2026</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2025">2025</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2024">2024</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2023">2023</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2022">2022</a></li>
     </ul>
-<br><span class="sidebar-heading">Pages:</span>
-    <ul class="sidebar-list">
-<li><a href="../../rss.xml">RSS feed</a></li>
-        <li><a href="../../about">About me</a></li>
-        <li><a href="../../codidact">About Codidact</a></li>
-        <li><a href="../../todo/projects">Public project TODO list</a></li>
-        <li><a href="../../work">Hire me</a></li>
+<ul class="sidebar-heading pipe-list">
+<li><a href="../../rss.xml">RSS</a></li>
+        <li><a href="../../about">About</a></li>
+        <li><a href="../../todo/projects">TODO</a></li>
+        <li><a href="../../codidact">Codidact</a></li>
     </ul>
 <p class="sidebar-heading">Table of Contents</p>
             <ol>
@@ -77,10 +75,10 @@
 <li><a href="#4">Just `type` it for me, please</a></li>
 <li><a href="#5">Tariffs</a></li>
 <li><a href="#6">Adding Hubris to Laziness and Impatience</a></li>
-<li><a href="#7">And Now for Something Completely Different</a></li>
+<li><a href="#7">Something Completely Different</a></li>
 <li><a href="#8">Meta</a></li>
 </ol>
-<p><small>This page is lovingly crafted and presented <a href="../../nojs">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>, consider allowing JavaScript from <i>giscus.app</i>.</small></p>
+<p><small>This page is lovingly crafted and presented <a href="../../about#3.2">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>), consider allowing JavaScript from <i>giscus.app</i>.</small></p>
 
                     </aside><div class="column col-main blog-main">
                         
@@ -90,10 +88,29 @@
                 Meta-automation
             </a>
         </h1>
-    
-
-    
-    <nav aria-label="Post navigation"><ul class="pager hidden-print">
+        <ul class="list-inline">
+<li class="list-inline-item">
+                    <a href="../../tags-and-series/linux" class="badge badge-tag">
+                        linux
+                    </a>
+                </li>
+                <li class="list-inline-item">
+                    <a href="../../tags-and-series/bash" class="badge badge-tag">
+                        bash
+                    </a>
+                </li>
+                <li class="list-inline-item">
+                    <a href="../../tags-and-series/python" class="badge badge-tag">
+                        python
+                    </a>
+                </li>
+                <li class="list-inline-item">
+                    <a href="../../tags-and-series/dev-philosophy" class="badge badge-tag">
+                        dev-philosophy
+                    </a>
+                </li>
+        </ul>
+<nav aria-label="Post navigation"><ul class="pager hidden-print">
 <li class="previous">
         <a href="#" class="page-link disabled" aria-label="Next post">
                 <span aria-hidden="true">« Next post</span>
@@ -201,7 +218,7 @@ get-content<span class="w"> </span><span class="o">()</span><span class="w"> </s
 <h2><a name="6">Adding Hubris to Laziness and Impatience</a></h2>
 <p>After a while of using this script, I decided to add a <code>/usr/local/bin/share-command</code> which would copy my user-level scripts into <code>/usr/local/bin</code>. The idea is, I have multiple user accounts on my computer, so that I can associate a suite of Internet accounts (email, chat clients, websites...) with each and thus readily assume a different "identity". (No, I'm not telling you any other account names. The point is to be able to use the Internet <em>without</em> association to my real name, like this username has.) By making a system-wide installation, I could switch accounts without losing access to my most useful commands.</p>
 <p>Then, a few days ago, I got the urge to rewrite <code>func2cmd</code> in Bash, and then publish it all on GitHub and tell you about it here (and on Hacker News). It's all under the <a href="https://unlicense.org/">Unlicense</a> because I can't even really see a point in asserting copyright; really anyone could have come up with this and it's... honestly pretty rough. Hopefully you won't have too much difficulty adapting anything in the repository to your own purposes.</p>
-<h2><a name="7">And Now for Something Completely Different</a></h2>
+<h2><a name="7">Something Completely Different</a></h2>
 <p>I'd like to take a moment to plug the excellent (and <a href="https://pypistats.org/packages/pypyp">fairly popular</a>) <a href="https://pypi.org/project/pypyp/">pyp</a> tool, by <a href="https://hauntsaninja.github.io/">Python core developer Shantanu Jain</a>. (I wish I were so cool as to have thought of an anagram of my real name to use as a username. Alas.)</p>
 <p>Part of what motivated the Bash rewrite of <code>func2cmd</code> was the most recent time I <em>used</em> it. Which started out with <a href="https://news.ycombinator.com/item?id=47058446">an HN post a week ago</a>. Someone had posted some interesting-looking Unicode and I wanted to know what character I was looking at:</p>
 <div class="code"><pre class="code literal-block"><span class="err">$</span><span class="w"> </span><span class="n">python</span><span class="w"> </span><span class="o">-</span><span class="n">c</span><span class="w"> </span><span class="s1">'import unicodedata; print(unicodedata.name("ന്ന"))'</span>

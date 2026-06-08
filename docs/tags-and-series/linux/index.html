@@ -41,24 +41,22 @@
 </form>
 <!-- End of custom search -->
 
-    <br><span class="sidebar-heading">Archive:</span>
-    <ul class="sidebar-list">
-<li><a href="../../tags-and-series">Tags</a></li>
-        <li><a href="../../2026">2026</a></li>
-        <li><a href="../../2025">2025</a></li>
-        <li><a href="../../2024">2024</a></li>
-        <li><a href="../../2023">2023</a></li>
-        <li><a href="../../2022">2022</a></li>
+    <br><span class="sidebar-heading">Archive</span>
+    <ul class="list-inline">
+<li class="list-inline-item"><a class="badge badge-tag" href="../../tags-and-series">Tags</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2026">2026</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2025">2025</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2024">2024</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2023">2023</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2022">2022</a></li>
     </ul>
-<br><span class="sidebar-heading">Pages:</span>
-    <ul class="sidebar-list">
-<li><a href="../../rss.xml">RSS feed</a></li>
-        <li><a href="../../about">About me</a></li>
-        <li><a href="../../codidact">About Codidact</a></li>
-        <li><a href="../../todo/projects">Public project TODO list</a></li>
-        <li><a href="../../work">Hire me</a></li>
+<ul class="sidebar-heading pipe-list">
+<li><a href="../../rss.xml">RSS</a></li>
+        <li><a href="../../about">About</a></li>
+        <li><a href="../../todo/projects">TODO</a></li>
+        <li><a href="../../codidact">Codidact</a></li>
     </ul>
-<p><small>This page is lovingly crafted and presented <a href="../../nojs">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>, consider allowing JavaScript from <i>giscus.app</i>.</small></p>
+<p><small>This page is lovingly crafted and presented <a href="../../about#3.2">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>), consider allowing JavaScript from <i>giscus.app</i>.</small></p>
 
                     </aside><div class="column col-main blog-main">
                         
@@ -73,8 +71,7 @@
             </p>
 </div>
 
-    </header><hr>
-<nav aria-label="Page navigation"><ul class="pager hidden-print">
+    </header><br><nav aria-label="Page navigation"><ul class="pager hidden-print">
 <li class="previous">
         <a href="#" class="page-link disabled" aria-label="Newer posts">
                 <span aria-hidden="true">« Newer posts</span>
@@ -129,7 +126,28 @@
                         Meta-automation
                     </a>
                 </h2>
-        </header><div class="p-summary entry-summary">
+                <ul class="list-inline">
+<li class="list-inline-item">
+                            <a href="../linux" class="badge badge-tag">
+                                linux
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="../bash" class="badge badge-tag">
+                                bash
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="../python" class="badge badge-tag">
+                                python
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="../dev-philosophy" class="badge badge-tag">
+                                dev-philosophy
+                            </a>
+                        </li>
+                </ul></header><div class="p-summary entry-summary">
             <div>
 <p>One of the really fun things about <a href="../../posts/leaning-in-to-my-ux">switching to Linux</a> is realizing just how much you can accomplish with a few lines of Bash. Especially when those lines are taking advantage of, not just built-in programs, but other things you made before.</p>
 <p>Today I <a href="https://github.com/zahlman/func2cmd/">published</a> a couple of tiny tools I use to make my life easier, and I'd like to talk about them a little bit.</p>
@@ -163,21 +181,32 @@
             </div>
                 <h2 class="p-name entry-title">
                     <a href="../../posts/leaning-in-to-my-ux/" rel="bookmark" class="u-url">
-                        Leaning IN to my U/X
+                        Leaning IN to my UX
                     </a>
                 </h2>
-        </header><div class="p-summary entry-summary">
+                <ul class="list-inline">
+<li class="list-inline-item">
+                            <a href="../linux" class="badge badge-tag">
+                                linux
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="../personal" class="badge badge-tag">
+                                personal
+                            </a>
+                        </li>
+                </ul></header><div class="p-summary entry-summary">
             <div>
 <div class="code"><pre class="code literal-block">$<span class="w"> </span>stat<span class="w"> </span>/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>Birth<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d<span class="w"> </span><span class="s1">' '</span><span class="w"> </span>-f<span class="w"> </span><span class="m">3</span>
 <span class="m">2022</span>-01-24
 </pre></div>
 
 <p>Today (although this won't go live until the 25th in my time zone) is three years since the day I finally kicked Windows to the curb and installed Linux on my home desktop. I'd used Linux before, but all my life I'd had a habit of just using whatever OS was provided to me, without really giving it much thought.</p>
-<p>In late 2021, Windows Update told me - entirely unprompted - that my system didn't meet minimum specs to run Windows 11. (Perhaps it would now - I understand that the declared requirements have been relaxed, even if nothing has been optimized or stripped down - but I don't care to check. I'm also told that people still on Windows 10 are under increasing pressure to switch, even though they're <a href="https://www.pcworld.com/article/2508289/windows-11-market-share-grows-but-windows-10-still-twice-as-popular.html">still comfortably in the majority</a> - unless something has radically changed in the last few months.)</p>
-<p>I found this impolite - as I hadn't asked, and didn't consider anything wrong or inadequate about my computer - and a bit absurd (whatever they're offering now that requires more computing power, I'm not interested; especially not if it's anything to do with Cortana). So I took that as my queue to switch. I bought a new SSD (figuring I would need the space anyway) and attempted to set up a dual boot - GRUB never worked properly for me, but I could still use the BIOS screen to boot Windows from the old SSD.</p>
+<p>In late 2021, Windows Update told me — entirely unprompted — that my system didn't meet minimum specs to run Windows 11. (Perhaps it would now — I understand that the declared requirements have been relaxed, even if nothing has been optimized or stripped down — but I don't care to check. I'm also told that people still on Windows 10 are under increasing pressure to switch, even though they're <a href="https://www.pcworld.com/article/2508289/windows-11-market-share-grows-but-windows-10-still-twice-as-popular.html">still comfortably in the majority</a> — unless something has radically changed in the last few months.)</p>
+<p>I found this impolite — as I hadn't asked, and didn't consider anything wrong or inadequate about my computer — and a bit absurd (whatever they're offering now that requires more computing power, I'm not interested; especially not if it's anything to do with Cortana). So I took that as my cue to switch. I bought a new SSD (figuring I would need the space anyway) and attempted to set up a dual boot — GRUB never worked properly for me, but I could still use the BIOS screen to boot Windows from the old SSD.</p>
 <p>And I never looked back.</p>
 <p>Today, I'd like to relate a few anecdotes about that experience.</p>
-<p class="more"><a href="../../posts/leaning-in-to-my-ux/">Read more (12)…</a></p>
+<p class="more"><a href="../../posts/leaning-in-to-my-ux/">Read more (14)…</a></p>
 </div>
         </div>
     </article>

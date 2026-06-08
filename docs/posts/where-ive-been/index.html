@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="ℤahlblog">
 <meta property="og:title" content="Where I've been">
 <meta property="og:url" content="https://zahlman.github.io/posts/where-ive-been/">
-<meta property="og:description" content="Tomorrow (in my timezone) is my birthday, so I wanted to get a post in while I'm still 42. I see it's been another 13 months since my previous posts - hopefully I can break that pattern this year. Fit">
+<meta property="og:description" content="Tomorrow (in my timezone) is my birthday, so I wanted to get a post in while I'm still 42. I see it's been another 13 months since my previous posts — hopefully I can break that pattern this year. Fit">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2024-05-09T00:00:00-04:00">
 <meta property="article:tag" content="personal">
@@ -50,31 +50,29 @@
 </form>
 <!-- End of custom search -->
 
-    <br><span class="sidebar-heading">Archive:</span>
-    <ul class="sidebar-list">
-<li><a href="../../tags-and-series">Tags</a></li>
-        <li><a href="../../2026">2026</a></li>
-        <li><a href="../../2025">2025</a></li>
-        <li><a href="../../2024">2024</a></li>
-        <li><a href="../../2023">2023</a></li>
-        <li><a href="../../2022">2022</a></li>
+    <br><span class="sidebar-heading">Archive</span>
+    <ul class="list-inline">
+<li class="list-inline-item"><a class="badge badge-tag" href="../../tags-and-series">Tags</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2026">2026</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2025">2025</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2024">2024</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2023">2023</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2022">2022</a></li>
     </ul>
-<br><span class="sidebar-heading">Pages:</span>
-    <ul class="sidebar-list">
-<li><a href="../../rss.xml">RSS feed</a></li>
-        <li><a href="../../about">About me</a></li>
-        <li><a href="../../codidact">About Codidact</a></li>
-        <li><a href="../../todo/projects">Public project TODO list</a></li>
-        <li><a href="../../work">Hire me</a></li>
+<ul class="sidebar-heading pipe-list">
+<li><a href="../../rss.xml">RSS</a></li>
+        <li><a href="../../about">About</a></li>
+        <li><a href="../../todo/projects">TODO</a></li>
+        <li><a href="../../codidact">Codidact</a></li>
     </ul>
 <p class="sidebar-heading">Table of Contents</p>
             <ol>
 <li><a href="#1">Intro</a></li>
-<li><a href="#2">Meta</a></li>
-<ol><li><a href="#2.1">Changelog</a></li></ol>
-<li><a href="#3">A recap of notable events</a></li>
+<li><a href="#2">A recap of notable events</a></li>
+<li><a href="#3">Meta</a></li>
+<ol><li><a href="#3.1">Changelog</a></li></ol>
 </ol>
-<p><small>This page is lovingly crafted and presented <a href="../../nojs">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>, consider allowing JavaScript from <i>giscus.app</i>.</small></p>
+<p><small>This page is lovingly crafted and presented <a href="../../about#3.2">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>), consider allowing JavaScript from <i>giscus.app</i>.</small></p>
 
                     </aside><div class="column col-main blog-main">
                         
@@ -84,10 +82,14 @@
                 Where I've been
             </a>
         </h1>
-    
-
-    
-    <nav aria-label="Post navigation"><ul class="pager hidden-print">
+        <ul class="list-inline">
+<li class="list-inline-item">
+                    <a href="../../tags-and-series/personal" class="badge badge-tag">
+                        personal
+                    </a>
+                </li>
+        </ul>
+<nav aria-label="Post navigation"><ul class="pager hidden-print">
 <li class="previous">
         <a href="../an-open-letter-to-the-psf-coc-wg/" class="page-link" aria-label="Next post (July 31, 2024)">
                 <span aria-hidden="true">« Next post (July 31, 2024)</span>
@@ -130,31 +132,58 @@
 
             </div>
         </header><div class="p-summary entry-summary">
-            <p>Tomorrow (in my timezone) is my birthday, so I wanted to get a post in while I'm still 42. I see it's been another 13 months since my previous posts - hopefully I can break that pattern this year. <a href="https://en.wikipedia.org/wiki/The_Hitchhiker%27s_Guide_to_the_Galaxy">Fittingly</a>, it feels like I've discovered some profound answers in the past year, and yet I'm still left with lots of research to do.</p>
+            <p>Tomorrow (in my timezone) is my birthday, so I wanted to get a post in while I'm still 42. I see it's been another 13 months since my previous posts — hopefully I can break that pattern this year. <a href="https://en.wikipedia.org/wiki/The_Hitchhiker%27s_Guide_to_the_Galaxy">Fittingly</a>, it feels like I've discovered some profound answers in the past year, and yet I'm still left with lots of research to do.</p>
 <!-- TEASER_END -->
 
-<h2><a name="2">Meta</a></h2>
+<h2><a name="2">A recap of notable events</a></h2>
+<p>On Mar 8, 2023, I joined the official <a href="https://discuss.python.org">Python Discourse forum</a>, hosted on the <a href="https://python.org">official Python website</a>. I had been trying to hunt down some information about why the Python included with my Linux distribution didn't appear to have any Tkinter-related functionality, and found a <em>lot</em> of old, disorganized Q&amp;A on Stack Overflow, mainly from beginners who were failing to import <code>turtle</code> for various reasons. On the 7th I posted <a href="https://github.com/python/cpython/issues/102501">on the official issue tracker, seeking improvements to the documentation</a>, and found out about the Discourse forum from there.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>Anyway, as part of that process, I discovered that PyPI has been hosting a package called <code>turtle</code> (deliberately not linked here) since 2009, which has nothing to do with the <code>turtle</code> standard library; and <a href="https://discuss.python.org/t/handling-modules-on-pypi-that-are-now-in-the-standard-library/27071/3">quite a few people</a> were mistakenly downloading it. In 2017, a <a href="https://github.com/pypi/warehouse/pull/2409">policy</a> was introduced that blocks using such distribution package names (which match import package names in the standard library); but existing packages were left alone (they certainly could not all just be taken down, since a lot of them are/were backports for older Python versions). In April, I ended up assembling a <a href="https://stackoverflow.com/questions/76105218">lengthy Stack Overflow Q&amp;A</a> with all the information I could coherently fit together about the issue, and <a href="https://github.com/pypi/support/issues/2771">making a request</a> to do something about the PyPI package. However, that system is really designed to allow people to recover names they should legitimately have from squatters. I personally have no real claim to the name (and there's a very long backlog for the process anyway), so this unfortunately went nowhere.</p>
+<p>I still have it in mind to contact the author of that PyPI package some time, to see if anything can be done about it. The project is unmaintained since the initial uploads in 2009 (15 years now!) and is Python 2 code that breaks on installation in Python 3 (since 2.x-specific code is also found in the <code>setup.py</code>). But for now I'm just happy to be able to explain the issue to others<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>.</p>
+<p>A bit after that (the oldest post of mine I can find is from August 2) I joined <a href="https://codidact.com">Codidact</a> and started trying to help build that community. I swore off writing answers on Stack Overflow, for reasons that will have to wait for another post; the last <a href="https://stackoverflow.com/a/76812491/523612">answer</a> I wrote was on August 1.</p>
+<p>Since then, however, I have continued doing curation on Stack Overflow, in fits and starts. Most notably, at the end of the year, I identified hundreds of old unclosed questions about common <code>IndentationError</code> problems and closed them as duplicates where possible. Most of them, as one might expect, were simple matters of not understanding how to indent properly (including problems caused by mixed tabs and spaces — which <a href="https://stackoverflow.com/questions/2034517">Python 3 handles a bit more strictly</a>). Those questions are now generally routed to <a href="https://stackoverflow.com/questions/45621722">an excellent self-answered Q&amp;A from 2017 that was explicitly created to improve upon previous attempts</a>. I also re-routed many duplicate closures from those other attempts, helping to establish this question as the "canonical" version. It <a href="https://stackoverflow.com/questions/linked/45621722">now has over a thousand "linked" questions</a>, making it <a href="https://stackoverflow.com/questions/tagged/python?tab=Frequent">one of the most "frequent"</a> (i.e., frequently asked) Python questions on Stack Overflow.</p>
+<p>Also around this time, I started thinking more seriously about the Python packaging ecosystem. I got involved in multiple very complex discussions on the Python Discourse forum; I made several proposals and tried to help disentangle some thorny issues — while learning more about them at the same time. Ultimately, none of my own ideas really went anywhere, but I ended up with bits and pieces of a vision for a better way — not one that could likely ever be implemented for Python, sadly, due to backwards compatibility issues.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p>I also walked away with a rough design for another competing build tool — meant to replace Setuptools (rather, the subset of its uses which are still intended for long-term support), but redesigned from scratch (and, importantly, much <em>simpler</em>). I never ended up doing more than an initial, unpublished proof of concept; but it would be nice to come back to it.</p>
+<p>And somewhere in there I also started thinking about designing a programming language, and fixing all the things that I think could be improved in Python. Of course, a fresh start like that would also provide a place for those packaging ecosystem ideas.</p>
+<p>In March of this year, I got to celebrate a few milestones in quick succession. Of course, March 8 was my anniversary on the Python Discourse forum; a few days before that, on the 3rd, I <a href="https://discuss.python.org/badges/39/empathetic">received</a> an "empathetic" badge automatically from the forum. I hadn't expected that any such thing existed, in fact; when I received the notification and went to check on the details I was momentarily overwhelmed. Apparently I am the first person not on the core Python development team to receive it — and all of them took at least twice as long to get to that point. As much time as <a href="https://meta.stackoverflow.com/search?q=is%3Aanswer+user%3A523612">I have spent</a> drilling it into others' heads that Stack Overflow is not a discussion forum (along with other key points about how the site works), I apparently quite enjoy participating in an actual discussion forum environment.</p>
+<p>Speaking again of Stack Overflow — in between those events, on March 7th, my Tkinter Q&amp;A (the one that brought me to the Discourse forum in the first place) <a href="https://stackoverflow.com/help/badges/28/famous-question?userid=523612">reached</a> 10,000 views<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup>. Incidentally, downloads (almost all of which are almost certainly mistaken) for the <code>turtle</code> package went down 20% or so over that period until I originally wrote this post — I like to think I helped with that<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup>.</p>
+<p>And in the aftermath of those events, I found some motivation to start actually writing code for my own purposes again — for a little while, anyway. I made a good start on some video rendering software that I've wanted to have for quite some time — both to make mathematics-themed "explainer" videos as one might do in <a href="https://www.manim.community/">Manim</a>, and general editing of the sort that one might do in <a href="https://zulko.github.io/moviepy/">Moviepy</a>. I just don't particularly like the paradigms of either; the former is absurdly heavyweight for normal uses; and the latter seems to be unmaintained for 4 years now<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup>.</p>
+<p>On April 8 I made the trip from Toronto to Niagara Falls so I could be within the path of totality of <a href="https://en.wikipedia.org/wiki/Solar_eclipse_of_April_8,_2024">the solar eclipse that day</a>. The experience was overall well below expectation: it was humid and cold (even before the sky began to darken), I was quite under-prepared, and it was so cloudy that the Sun was hard to find most of the time. The only view I ended up actually catching through eclipse glasses was just after totality; I didn't end up spotting the corona or any of the other really interesting phenomena associated with totality, except for the dark and the cold and perhaps some shadow bands. On top of all of that, the trip home was disastrous, and there was enough light pollution in the area that the complete darkening of the sky felt rather less impressive than I think it ought to have. I rather wish I had gone to Belleville or somewhere around there instead — they apparently had much nicer weather.</p>
+<p>In the time since then, I've been doing design work for the programming language I mentioned above. Aside from trying to make a "better Python" (although I expect it will look and feel quite different in some aspects), so far I've noticed myself drawing inspiration from C#, JavaScript and Lua. Explaining how this all fits together would — nay, <em>will</em> — require an entire <em>series</em> of posts, which is a big part of why I feel optimistic that I can form a proper blogging habit this time. (I do like to think that missing out on the full splendour of the eclipse was, in some way, motivational.) </p>
+<p>In March I also came up with a name for this language: Fawlty, after <a href="https://en.wikipedia.org/wiki/Fawlty_Towers">John Cleese's next work</a>. While it might not be considered the best marketing move to expect developers to speak of "writing Fawlty code", for me it fits a bit too well to pass up<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup>. At any rate, I like the sound of it far better than my original working name — "Py#". Yes, really.</p>
+<p>And I suppose that's as good a place as any to leave off for now. No real overarching narrative here, just a retelling of events (even if some of them happened to be intertwined). I expect to be quite busy over the weekend — which will also be something to write about.</p>
+<h2><a name="3">Meta</a></h2>
 <p>
 <a href="https://hits.sh/zahlman.github.io+where-ive-been/"><img alt="Hits since January 1, 2025 (powered by hits.sh)" src="https://hits.sh/zahlman.github.io+where-ive-been.svg?view=today-total&amp;label=Hits+since+January+1%2C+2025+%28powered+by+hits.sh%29&amp;color=02b983"></a>
 </p>
-<h3><a name="2.1">Changelog</a></h3>
-<p><strong>January 1, 2025</strong>: Added this meta section, and a heading (immediately below) for the rest of the article after the teaser.</p>
-<h2><a name="3">A recap of notable events</a></h2>
-<p>On Mar 8, 2023, I joined the official <a href="https://discuss.python.org">Python Discourse forum</a>, hosted on the <a href="https://python.org">official Python website</a>. I had been trying to hunt down some information about why the Python included with my Linux distribution didn't appear to have any Tkinter-related functionality, and found a <em>lot</em> of old, disorganized Q&amp;A on Stack Overflow, mainly from beginners who were failing to import <code>turtle</code> for various reasons. On the 7th I posted <a href="https://github.com/python/cpython/issues/102501">on the official issue tracker, seeking improvements to the documentation</a>, and found out about the Discourse forum from there. (The link is really not so easily found on the main site; but it was still stunning to learn that this forum had existed for years - from what I can tell, <a href="https://discuss.python.org/t/about-the-discourse-feedback-category/2">since late September of 2018</a>.)</p>
-<p>Anyway, as part of that process, I discovered that PyPI has been hosting a package called <code>turtle</code> (deliberately not linked here) since 2009, which has nothing to do with the <code>turtle</code> standard library; and <a href="https://discuss.python.org/t/handling-modules-on-pypi-that-are-now-in-the-standard-library/27071/3">quite a few people</a> were mistakenly downloading it. In 2017, a <a href="https://github.com/pypi/warehouse/pull/2409">policy</a> was introduced that blocks using such distribution package names (which match import package names in the standard library); but existing packages were left alone (they certainly could not all just be taken down, since a lot of them are/were backports for older Python versions). In April, I ended up assembling a <a href="https://stackoverflow.com/questions/76105218">lengthy Stack Overflow Q&amp;A</a> with all the information I could coherently fit together about the issue, and <a href="https://github.com/pypi/support/issues/2771">making a request</a> to do something about the PyPI package. However, that system is really designed to allow people to recover names they should legitimately have from squatters. I personally have no real claim to the name (and there's a very long backlog for the process anyway), so this unfortunately went nowhere.</p>
-<p>I still have it in mind to contact the author of that PyPI package some time, to see if anything can be done about it. The project is unmaintained since the initial 2009 uploads (15 years now!) and is Python 2 code that breaks on installation in Python 3 (since 2.x-specific code is also found in the <code>setup.py</code>). But for now I'm just happy to be able to explain the issue to others.</p>
-<p>A bit after that (the oldest post of mine I can find is from August 2) I joined <a href="https://codidact.com">Codidact</a> and started trying to help build that community. I swore off writing answers on Stack Overflow, for reasons that will have to wait for another post; the last <a href="https://stackoverflow.com/a/76812491/523612">answer</a> I wrote was on August 1.</p>
-<p>Since then, however, I have continued doing curation on Stack Overflow, in fits and starts. Most notably, at the end of the year, I searched out hundreds of old unclosed questions about common <code>IndentationError</code> problems and closed them as duplicates where possible. Most of them, as one might expect, were simple matters of not understanding how to indent properly (including problems caused by mixed tabs and spaces - which <a href="https://stackoverflow.com/questions/2034517">Python 3 handles a bit more strictly</a>). Those questions are now generally routed to <a href="https://stackoverflow.com/questions/45621722">an excellent self-answered Q&amp;A from 2017 that was explicitly created to improve upon previous attempts</a>. I also re-routed many duplicate closures from those other attempts, helping to establish this question as the "canonical" version. It <a href="https://stackoverflow.com/questions/linked/45621722">now has over a thousand "linked" questions</a>, making it <a href="https://stackoverflow.com/questions/tagged/python?tab=Frequent">one of the most "frequent[ly asked]"</a> Python questions on Stack Overflow.</p>
-<p>Also around this time, I started thinking more seriously about the Python packaging ecosystem. I got involved in multiple very complex discussions on the Python Discourse forum; I made several proposals and tried to help disentangle some thorny issues - while learning more about them at the same time. Ultimately, none of my own ideas really went anywhere, but I ended up with bits and pieces of a vision for a better way - not one that could likely ever be implemented for Python, sadly, due to backwards compatibility issues. (But this, too, is a subject for another post.)</p>
-<p>I also walked away with a rough design for another competing build tool - meant to replace Setuptools (rather, the subset of its uses which are still intended for long-term support), but redesigned from scratch and - importantly - much <em>simpler</em>. I never ended up doing more than an initial, unpublished proof of concept; but it would be nice to come back to it.</p>
-<p>And somewhere in there I also started thinking about designing a programming language, and fixing all the things that I think could be improved in Python. Of course, a fresh start like that would also provide a place for those packaging ecosystem ideas.</p>
-<p>In March of this year, I got to celebrate a few milestones in quick succession. Of course, March 8 was my anniversary on the Python Discourse forum; a few days before that, on the 3rd, I <a href="https://discuss.python.org/badges/39/empathetic">received</a> an "empathetic" badge automatically from the forum. I hadn't expected that any such thing existed, in fact; when I received the notification and went to check on the details I was momentarily overwhelmed. Apparently I am the first (and still only) person not on the core Python development team to receive it - and all of them took at least twice as long to get to that point. As much time as <a href="https://meta.stackoverflow.com/search?q=is%3Aanswer+user%3A523612">I have spent</a> drilling it into others' heads that Stack Overflow is not a discussion forum (along with other key points about how the site works), I apparently quite enjoy participating in an actual discussion forum environment.</p>
-<p>Speaking again of Stack Overflow - in between those events, on March 7th, my Tkinter Q&amp;A (the one that brought me to the Discourse forum in the first place) <a href="https://stackoverflow.com/help/badges/28/famous-question?userid=523612">reached</a> 10,000 views (it's just over 12,000 now). Incidentally, downloads (almost all of which are almost certainly mistaken) for that package <a href="https://pypistats.org/packages/turtle">appear</a> to be down 20% or so since then - I like to think I helped with that.</p>
-<p>And in the aftermath of those events, I found some motivation to start actually writing code for my own purposes again - for a little while, anyway. I made a good start on some video rendering software that I've wanted to have for quite some time - both to make mathematics-themed "explainer" videos as one might do in <a href="https://www.manim.community/">Manim</a>, and general editing of the sort that one might do in <a href="https://zulko.github.io/moviepy/">Moviepy</a>. I just don't particularly like the paradigms of either; the former is absurdly heavyweight for normal uses; and the latter seems to be unmaintained for 4 years now.</p>
-<p>On April 8 I made the trip from Toronto to Niagara Falls so I could be within the path of totality of <a href="https://en.wikipedia.org/wiki/Solar_eclipse_of_April_8,_2024">the solar eclipse that day</a>. The experience was overall well below expectation: it was humid and cold (even before the sky began to darken), I was quite under-prepared, and it was so cloudy that the Sun was hard to find most of the time. The only view I ended up actually catching through eclipse glasses was just after totality; I didn't end up spotting the corona or any of the other really interesting phenomena associated with totality, except for the dark and the cold and perhaps some shadow bands. On top of all of that, the trip home was disastrous, and there was enough light pollution in the area that the complete darkening of the sky felt rather less impressive than I think it ought to have. I rather wish I had gone to Belleville or somewhere around there instead - they apparently had much nicer weather.</p>
-<p>In the time since then, I've been doing design work for the programming language I mentioned above. Aside from trying to make a "better Python" (although I expect it will look and feel quite different in some aspects), so far I've noticed myself drawing inspiration from C#, JavaScript and Lua. Explaining how this all fits together would - nay, <em>will</em> - require an entire <em>series</em> of posts, which is a big part of why I feel optimistic that I can form a proper blogging habit this time. (I do like to think that missing out on the full splendour of the eclipse was, in some way, motivational.) </p>
-<p>In March I also came up with a name for this language: Fawlty, after <a href="https://en.wikipedia.org/wiki/Fawlty_Towers">John Cleese's next work</a>. While it might not be considered the best marketing move to expect developers to speak of "writing Fawlty code", for me it fits a bit too well to pass up. (And really, the naming of Python itself was rather whimsical in the first place). At any rate, I like the sound of it far better than my original working name - "Py#". Yes, really.</p>
-<p>And I suppose that's as good a place as any to leave off for now. No real overarching narrative here, just a retelling of events (even if some of them happened to be intertwined). I expect to be quite busy over the weekend - which will also be something to write about.</p>
+<h3><a name="3.1">Changelog</a></h3>
+<p><strong>January 1, 2025</strong>: Added this meta section, and a heading for the rest of the article after the teaser.</p>
+<p><strong>June 7, 2026</strong>: Moved the meta section to the end, and did some copyediting, in particular to move some parentheticals to footnotes.</p>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:1">
+<p>The link is really not so easily found on the main site; but it was still stunning to learn that this forum had existed for years — from what I can tell, <a href="https://discuss.python.org/t/about-the-discourse-feedback-category/2">since late September of 2018</a>. <a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">↩</a></p>
+</li>
+<li id="fn:2">
+<p>That changed fairly soon after I originally posted this; it seems that the <a href="../an-open-letter-to-the-psf-coc-wg">controversy</a> in July incidentally drew attention to the matter, which was ultimately resolved in November. So although I never actually contacted the author, the package did get removed from the index. <a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">↩</a></p>
+</li>
+<li id="fn:3">
+<p>Perhaps I could write about some of those ideas sometime… <a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">↩</a></p>
+</li>
+<li id="fn:4">
+<p>About 12,000 at the time of posting; and now, during my post revisions in March of 2026, over 30,000. It seems like the rate of new views has fallen off, but only slightly. <a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">↩</a></p>
+</li>
+<li id="fn:5">
+<p>Of course, now that it's been delisted, there are <em>no</em> downloads. I used to have a link here to evidence the reduction in downloads; but as you might expect, it stopped working after the delisting. <a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">↩</a></p>
+</li>
+<li id="fn:6">
+<p>As it turns out, Moviepy finally saw its full 2.0 release in November of 2024. <a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">↩</a></p>
+</li>
+<li id="fn:7">
+<p>And, to be fair, the naming of Python itself was rather whimsical in the first place. <a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">↩</a></p>
+</li>
+</ol>
+</div>
         </div>
     </article><hr class="giscus">
 <section class="comments hidden-print"><h2 id="comment-section">Comments</h2>

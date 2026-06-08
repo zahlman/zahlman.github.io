@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="ℤahlblog">
 <meta property="og:title" content="Timing">
 <meta property="og:url" content="https://zahlman.github.io/posts/timing/">
-<meta property="og:description" content="Two hundred and forty-one months ago, on March 5, 2023, a then-not-as-well-known man by the name of Guido van Rossum made the first commit of the timeit module in Python's standard library.
+<meta property="og:description" content="Two hundred and forty-one months ago, on March 5, 2003, a then-not-as-well-known man by the name of Guido van Rossum made the first commit of the timeit module in Python's standard library.
 I had orig">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2023-04-06T00:00:00-04:00">
@@ -52,34 +52,32 @@ I had orig">
 </form>
 <!-- End of custom search -->
 
-    <br><span class="sidebar-heading">Archive:</span>
-    <ul class="sidebar-list">
-<li><a href="../../tags-and-series">Tags</a></li>
-        <li><a href="../../2026">2026</a></li>
-        <li><a href="../../2025">2025</a></li>
-        <li><a href="../../2024">2024</a></li>
-        <li><a href="../../2023">2023</a></li>
-        <li><a href="../../2022">2022</a></li>
+    <br><span class="sidebar-heading">Archive</span>
+    <ul class="list-inline">
+<li class="list-inline-item"><a class="badge badge-tag" href="../../tags-and-series">Tags</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2026">2026</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2025">2025</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2024">2024</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2023">2023</a></li>
+        <li class="list-inline-item"><a class="badge badge-category" href="../../2022">2022</a></li>
     </ul>
-<br><span class="sidebar-heading">Pages:</span>
-    <ul class="sidebar-list">
-<li><a href="../../rss.xml">RSS feed</a></li>
-        <li><a href="../../about">About me</a></li>
-        <li><a href="../../codidact">About Codidact</a></li>
-        <li><a href="../../todo/projects">Public project TODO list</a></li>
-        <li><a href="../../work">Hire me</a></li>
+<ul class="sidebar-heading pipe-list">
+<li><a href="../../rss.xml">RSS</a></li>
+        <li><a href="../../about">About</a></li>
+        <li><a href="../../todo/projects">TODO</a></li>
+        <li><a href="../../codidact">Codidact</a></li>
     </ul>
 <p class="sidebar-heading">Table of Contents</p>
             <ol>
 <li><a href="#1">Intro</a></li>
-<li><a href="#2">Meta</a></li>
-<ol><li><a href="#2.1">Changelog</a></li></ol>
-<li><a href="#3">The need for (tools to measure) speed</a></li>
-<li><a href="#4">Addressing the concerns</a></li>
-<li><a href="#5">Standing up to the test of timing</a></li>
-<li><a href="#6">Speaking of Hettinger, there [must be a better way](https://blog.vnmis.net/there-must-be-a-better-way/)</a></li>
+<li><a href="#2">The Need for Speed (Measurement)</a></li>
+<li><a href="#3">Addressing the concerns</a></li>
+<li><a href="#4">Standing up to the test of timing</a></li>
+<li><a href="#5">Speaking of Hettinger…</a></li>
+<li><a href="#6">Meta</a></li>
+<ol><li><a href="#6.1">Changelog</a></li></ol>
 </ol>
-<p><small>This page is lovingly crafted and presented <a href="../../nojs">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>, consider allowing JavaScript from <i>giscus.app</i>.</small></p>
+<p><small>This page is lovingly crafted and presented <a href="../../about#3.2">without first-party JavaScript</a>, but JavaScript is required for the comment sections (as GitHub does not provide a way to handle form submissions). If you use a selective blocker (such as <a href="https://noscript.net">NoScript</a> or <a href="https://github.com/gorhill/uBlock">uBlock Origin</a>), consider allowing JavaScript from <i>giscus.app</i>.</small></p>
 
                     </aside><div class="column col-main blog-main">
                         
@@ -89,10 +87,19 @@ I had orig">
                 Timing
             </a>
         </h1>
-    
-
-    
-    <nav aria-label="Post navigation"><ul class="pager hidden-print">
+        <ul class="list-inline">
+<li class="list-inline-item">
+                    <a href="../../tags-and-series/python" class="badge badge-tag">
+                        python
+                    </a>
+                </li>
+                <li class="list-inline-item">
+                    <a href="../../tags-and-series/python-standard-library" class="badge badge-tag">
+                        python-standard-library
+                    </a>
+                </li>
+        </ul>
+<nav aria-label="Post navigation"><ul class="pager hidden-print">
 <li class="previous">
         <a href="../ah-yes-im-back-by-the-way/" class="page-link" aria-label="Next post (April 9, 2023)">
                 <span aria-hidden="true">« Next post (April 9, 2023)</span>
@@ -135,19 +142,12 @@ I had orig">
 
             </div>
         </header><div class="p-summary entry-summary">
-            <p>Two hundred and forty-one months ago, on March 5, 2023, a then-not-as-well-known man by the name of Guido van Rossum made the <a href="https://github.com/python/cpython/commit/b3f09d4331e7d23eeb8166dda0504b56ec4e7edc">first commit</a> of the <code>timeit</code> module in Python's standard library.</p>
-<p>I had originally planned to write about this for the module's 19th anniversary - as my second post on this blog - before I got distracted from the project. (Long story short, I never actually abandoned the idea - it's just hard to get back into things sometimes.) I've now missed both that anniversary and the 20th. One might say my own sense of timing is not so great - but so it goes.</p>
+            <p>Two hundred and forty-one months ago, on March 5, 2003, a then-not-as-well-known man by the name of Guido van Rossum made the <a href="https://github.com/python/cpython/commit/b3f09d4331e7d23eeb8166dda0504b56ec4e7edc">first commit</a> of the <code>timeit</code> module in Python's standard library.</p>
+<p>I had originally planned to write about this for the module's 19th anniversary — as my second post on this blog — before I got distracted from the project. (I never actually abandoned the idea; it's just hard to get back into things sometimes.) I've now missed both that anniversary and the 20th. One might say my own sense of timing is not so great — but so it goes.</p>
 <!-- TEASER_END -->
 
-<h2><a name="2">Meta</a></h2>
-<p>
-<a href="https://hits.sh/zahlman.github.io+timing/"><img alt="Hits since January 1, 2025 (powered by hits.sh)" src="https://hits.sh/zahlman.github.io+timing.svg?view=today-total&amp;label=Hits+since+January+1%2C+2025+%28powered+by+hits.sh%29&amp;color=02b983"></a>
-</p>
-<h3><a name="2.1">Changelog</a></h3>
-<p><strong>May 9, 2024</strong>: Somehow, in the original intro for this post, I managed to turn twenty years into thirty, referring to "three hundred and sixty-one months". Perhaps I have a <a href="https://en.wikipedia.org/wiki/Go_%28game%29">particular affinity for the number 361</a>. At any rate, someone on the Python Discourse forum in fact pointed this out to me way back at the time (after I shared the post there), but I somehow never got around to fixing it.</p>
-<p><strong>January 1, 2025</strong>: Added this meta section and moved an old correction notice into it, with a bit of editing.</p>
-<h2><a name="3">The need for (tools to measure) speed</a></h2>
-<p>The <code>timeit</code> module works quite well for its purpose. One might think that checking how long it takes for some code to run is trivial: simply get a system timestamp before and after, and subtract them - right? Well, GvR seemed to disagree. From the original docstring for the module:</p>
+<h2><a name="2">The Need for Speed (Measurement)</a></h2>
+<p>The <code>timeit</code> module works quite well for its purpose. One might think that checking how long it takes for some code to run is trivial: simply get a system timestamp before and after, and subtract them — right? Well, Van Rossum seemed to disagree. From the original docstring for the module:</p>
 <blockquote>
 <p>This avoids a number of common traps for timing frameworks (see also Tim Peters' introduction to the timing chapter in the Python Cookbook).</p>
 </blockquote>
@@ -155,76 +155,76 @@ I had orig">
 <blockquote>
 <p>This module avoids a number of common traps for measuring execution times.  See also Tim Peters' introduction to the Algorithms chapter in the Python Cookbook, published by O'Reilly.</p>
 </blockquote>
-<p>It still is referencing the same book. Just imagine. Learning about programming, from <em>books</em>? Physical objects produced from dead trees, in 2023? Surely this information must be outdated? Can it even be <em>found</em> any more?</p>
-<p>On the other hand - what traps? Might there be some value in the wisdom of the "ancients"? (For those who don't recognize the name: Tim Peters is a core developer for Python, probably best known for implementing the standard library sorting routine.)</p>
+<p>It still is referencing the same book. Just imagine. Learning about programming, from <em>books</em>? Physical objects produced from dead trees, in 2023?<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> Surely this information must be outdated? Can it even be <em>found</em> any more?</p>
+<p>On the other hand — what traps? Might there be some value in the wisdom of the "ancients"?<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <p>Unfortunately for the story, I don't own a physical copy of the Python Cookbook. Fortunately, however, O'Reilly keeps track of books that are more than 20 years old, and thus has a page dedicated to the <a href="https://www.oreilly.com/library/view/python-cookbook/0596001673/">first edition</a> of the book, published in 2002. Better yet, they offer the content online, and thus I was able to view the aforementioned <a href="https://www.oreilly.com/library/view/python-cookbook/0596001673/ch17.html">Algorithms chapter</a>, including Peters' commentary.</p>
-<p>Here's a summary of what Tim Peters has to say about performance timing:</p>
+<p>Here's a summary of what Tim Peters had to say about performance timing:</p>
 <ol>
 <li>
 <p>It's important to select a good method for actually getting the before-and-after timestamps. On Windows, <code>time.time</code> accesses a timer with a resolution of about 18.2 milliseconds, which is really unacceptable for timing code in normal cases. On Unix-like systems (i.e. including Linux and MacOS), it has much better resolution, but measures wall-clock time. On the other hand, <code>time.clock</code> uses <code>QueryPerformanceCounter</code> on Windows, with microsecond or better resolution; on Unix-like systems, it measures "user time" (i.e., time that the CPU actually allocated to running the Python process), but usually with resolution no better than 10 milliseconds or so. (As far as I know, none of this has changed in 20+ years.)</p>
 </li>
 <li>
 <p>It's important to minimize the overhead of the actual timing setup, especially if the thing being timed is relatively simple. Peters gives this example:</p>
-<p>```python
-def add(i, j):
-    i + j</p>
-<p>def timer(n):
-    start = now(  )
-    for i in range(n):
-        add(1, 2)
-    finish = now(  )
-    # Return average elapsed time per call
-    return (finish - start) / n
-```</p>
-<p>and notes that, in between the calls to <code>now</code> (assumed to be a wrapper for either <code>time.time</code> or <code>time.clock</code>) there is not only code to add the two numbers repeatedly, but to call the <code>add</code> function repeatedly, and to build a <code>range</code> of numbers (since this was before Python 3.x, <code>range</code> would create a list, which is also O(N)). To work around this, he proposes hoisting the loop into the function:</p>
-<p>```python
-def add(i, j, indices):
-    for k in indices: i + j</p>
-<p>def timer(n):
-    indices = [None] * n  # may be more convenient as a module global
-    start = now(  )
-    add(1, 2, indices)
-    finish = now(  )
-    return (finish - start) / n
-```</p>
-<p>Notice that Peters also puts the <code>i + j</code> code on the same line as the <code>for</code> loop. In versions of Python that a lot of people were using at the time, Python's bytecode included <code>SET_LINENO</code> opcodes when compiled without optimizations, to keep track of the line number in the source code corresponding to the current instruction (so that it could be reported in exceptions).</p>
+<div class="code"><pre class="code literal-block"><span class="nv">def</span><span class="w"> </span><span class="nv">add</span><span class="ss">(</span><span class="nv">i</span>,<span class="w"> </span><span class="nv">j</span><span class="ss">)</span>:
+<span class="w">    </span><span class="nv">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">j</span>
+
+<span class="nv">def</span><span class="w"> </span><span class="nv">timer</span><span class="ss">(</span><span class="nv">n</span><span class="ss">)</span>:
+<span class="w">    </span><span class="nv">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">now</span><span class="ss">(</span><span class="w">  </span><span class="ss">)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="nv">range</span><span class="ss">(</span><span class="nv">n</span><span class="ss">)</span>:
+<span class="w">        </span><span class="nv">add</span><span class="ss">(</span><span class="mi">1</span>,<span class="w"> </span><span class="mi">2</span><span class="ss">)</span>
+<span class="w">    </span><span class="nv">finish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">now</span><span class="ss">(</span><span class="w">  </span><span class="ss">)</span>
+<span class="w">    </span>#<span class="w"> </span><span class="k">Return</span><span class="w"> </span><span class="nv">average</span><span class="w"> </span><span class="nv">elapsed</span><span class="w"> </span><span class="nv">time</span><span class="w"> </span><span class="nv">per</span><span class="w"> </span><span class="nv">call</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="ss">(</span><span class="nv">finish</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">start</span><span class="ss">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nv">n</span>
+</pre></div>
+
+<p>and notes that, in between the calls to <code>now</code> (assumed to be a wrapper for either <code>time.time</code> or <code>time.clock</code>) there is not only code to add the two numbers repeatedly, but to call the <code>add</code> function repeatedly, and to build a <code>range</code> of numbers<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>. To work around this, he proposes hoisting the loop into the function:</p>
+<div class="code"><pre class="code literal-block"><span class="n">def</span><span class="w"> </span><span class="k">add</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">indices</span><span class="p">)</span><span class="err">:</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nl">indices</span><span class="p">:</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span>
+
+<span class="n">def</span><span class="w"> </span><span class="n">timer</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="err">:</span>
+<span class="w">    </span><span class="n">indices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="n">None</span><span class="o">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="n">may</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">more</span><span class="w"> </span><span class="n">convenient</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">module</span><span class="w"> </span><span class="k">global</span>
+<span class="w">    </span><span class="k">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+<span class="w">    </span><span class="k">add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">indices</span><span class="p">)</span>
+<span class="w">    </span><span class="n">finish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">finish</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">start</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span>
+</pre></div>
+
+<p>Notice here that Peters also puts the <code>i + j</code> code on the same line as the <code>for</code> loop. At the time, a lot of people would have been using older 2.x versions whose bytecode normally included <code>SET_LINENO</code> opcodes. These were used to keep track of the line number in the source code corresponding to the current instruction, so that it could be reported in exceptions. As it happens, though, a more efficient system was in the works already, and <code>SET_LINENO</code> was <a href="https://github.com/python/cpython/issues/36946">on the way out the door</a> right around the time that the book was published.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
 </li>
 <li>
-<p>Finally: on modern multi-tasking machines, timing results will often be less than perfectly consistent no matter what you do - because a) the CPU load of other processes varies and b) for testing slower things where there will only be a few iteration per trial, the first trial might be noticably slower due to various caching effects. Thus, it's necessary to try the code multiple times and think about how to interpret the results. (And yes, the computers of 2003 absolutely were "modern" enough for this to be relevant.)</p>
+<p>Finally: on modern multi-tasking machines, timing results will often be less than perfectly consistent no matter what you do — because a) the CPU load of other processes varies and b) for testing slower things where there will only be a few iteration per trial, the first trial might be noticably slower due to various caching effects. Thus, it's necessary to try the code multiple times and think about how to interpret the results. (And yes, the computers of 2003 absolutely were "modern" enough for this to be relevant.)</p>
 </li>
 </ol>
-<h2><a name="4">Addressing the concerns</a></h2>
+<h2><a name="3">Addressing the concerns</a></h2>
 <p>The <code>timeit</code> standard library module does a lot of work to deal with these issues.</p>
 <p>It used to choose <code>time.clock</code> on Windows and <code>time.time</code> on Unix; but now it uses <code>time.perf_counter</code> which abstracts away the problem (and might be even better).</p>
-<p>It uses a template string to compile code into a simple loop, which is carefully optimized to minimize timing overhead. The template doesn't attempt the same-line trick - first off because it's hard to debug (the template itself has been tweaked a couple of times over the years) but also because <code>SET_LINENO</code> was <a href="https://github.com/python/cpython/issues/36946">on the way out the door</a> right around the time that the book was published. <code>timeit</code> does, however, do a bunch of fancy stuff to make sure that the code won't break the template, and to make sure that if the code is broken in some other way, any exceptions will be reported in a way that actually makes sense.</p>
-<p>The compiled template produces a reusable function that accepts an iterator for its loop, so that it doesn't have to construct a <code>range</code> on the fly. (This doesn't seem obviously necessary: starting with 2.5, the code could have used <code>xrange</code> instead of <code>range</code> to get O(1) construction cost, and in 3.x <code>range</code> is already O(1).)</p>
-<p><code>timeit</code> supplies the fastest possible iterator (at least when using the reference C implementation) to the template: to count <code>number</code> many iterations, it will use <code>itertools.repeat(None, number)</code> (leveraging the <code>itertools</code> standard library, which creates a special iterator that can take advantage of C-level optimizations). A loop like <code>for i in itertools.repeat(None, number):</code> will make <code>i</code> equal to <code>None</code> each time through the loop - using an object that always already exists and doesn't need to be looked up or created. Doing any better than this would probably require implementing the timing loop itself in C (maybe even that wouldn't work).</p>
+<p>It uses a template string to compile code into a simple loop, which is carefully optimized to minimize timing overhead. It also does a bunch of fancy stuff to make sure that the code won't break the template, and to make sure that if the code is broken in some other way, any exceptions will be reported in a way that actually makes sense. The compiled template produces a reusable function that accepts an iterator for its loop. Thus, it doesn't have to construct a <code>range</code> on the fly.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<p><code>timeit</code> supplies the fastest possible iterator (at least when using the reference C implementation) to the template: to count <code>number</code> many iterations, it will use <code>itertools.repeat(None, number)</code> (leveraging the <code>itertools</code> standard library, which creates a special iterator that can take advantage of C-level optimizations). A loop like <code>for i in itertools.repeat(None, number):</code> will make <code>i</code> equal to <code>None</code> each time through the loop — using an object (<code>None</code>) that always already exists and doesn't need to be looked up or created. Doing any better than this would probably require implementing the timing loop itself in C (maybe even that wouldn't work).</p>
 <p>Finally, it provides functionality to call the main timing loop a few times and return a list of the timing results. The command-line tool does some very basic statistics on these results, heeding Peters' warning about over-interpreting them. Specifically: it shows the fastest result from all the trials, and prints a warning if the slowest result was at least four times as slow. It also defaults to five trials, so that people who don't think of specifying a number of trials will automatically follow best practices.</p>
 <p>Not all of these features were present from the beginning. <code>timeit</code>'s source code has nearly tripled from 107 to 318 sloc (as GitHub counts it), and it comes with a 330 sloc test suite (oddly enough, not introduced until <a href="https://github.com/python/cpython/commit/a88da67bcbf8b87af613751796998538afb26be0">2011</a>). Granted, a lot of that "code" is docstrings (automatically used by <code>pydoc</code>), but timing is still a more complex task than one might assume. Aside from avoiding the traps, the module offers a <em>lot</em> of flexibility to customize a timing run.</p>
-<h2><a name="5">Standing up to the test of timing</a></h2>
+<h2><a name="4">Standing up to the test of timing</a></h2>
 <p>It's worth noting how many of the original concerns mentioned in the book have become obsolete.</p>
-<p>As noted, the <code>SET_LINENO</code> opcode was being removed from Python's bytecode around the same time; the template never bothered with the same-line trick. (It turns out that keeping track of the line number is just not necessary; instead, Python inspects the stack of its own interpreter <em>when an exception is raised</em>, and can figure out the line number by the opcode position plus some metadata stored in an object representing the code. Starting in 3.11, there's a bit more metadata, which allows Python to highlight relevant <em>parts of</em> a line of the source according to which opcode failed.)</p>
-<p>It's no longer difficult to choose a timing function - as noted, <code>time</code> now includes a <code>perf_counter</code> method, so all you need to do is know it exists.</p>
-<p>Using a compiled code template avoids the overhead of calling a function for each pass through the loop, but that overhead continues to improve with new Python versions. The <code>timeit</code> module does everything it can to reduce that per-iteration overhead - but it <em>also still allows you to pass a callable instead of a string with code</em>, such that you're still timing function-call overhead anyway. (At least in this case the user is well aware that the timing results will include function-call overhead, and can account for this.)</p>
+<p>As noted, the <code>SET_LINENO</code> opcode was being removed from Python's bytecode around the same time; the template never bothered with the same-line trick.</p>
+<p>It's no longer difficult to choose a timing function — as noted, <code>time</code> now includes a <code>perf_counter</code> method, so all you need to do is know it exists.</p>
+<p>Using a compiled code template avoids the overhead of calling a function for each pass through the loop, but that overhead continues to improve with new Python versions. The <code>timeit</code> module does everything it can to reduce that per-iteration overhead — but it <em>also still allows you to pass a callable instead of a string with code</em>, such that you're still timing function-call overhead anyway.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
 <p>The main thing where <code>timeit</code> really helps is automatically doing multiple trials, choosing a number of iterations per trial, and presenting the results in a way that avoids common mistakes in interpreting them.</p>
-<p>This isn't really that difficult any more. But then, Python's standard library is all about this kind of convenience, built up in multiple layers. As Raymond Hettinger (another outstanding member of the Python core dev team) <a href="https://youtu.be/Uwuv05aZ6ug?t=1264">describes it</a>, they <em>make new words to make computers easier to use</em>.</p>
-<h2>
-<a name="6">Speaking of Hettinger, there </a><a href="https://blog.vnmis.net/there-must-be-a-better-way/">must be a better way</a>
-</h2>
+<p>This isn't really that difficult any more. But then, Python's standard library is all about this kind of convenience, built up in multiple layers. As Raymond Hettinger (another outstanding member of the Python core dev team) <a href="https://youtu.be/Uwuv05aZ6ug?t=1264">describes it</a>, Python developers <em>make new words to make computers easier to use</em>.</p>
+<h2><a name="5">Speaking of Hettinger…</a></h2>
+<p>"There <a href="https://blog.vnmis.net/there-must-be-a-better-way/">must be a better way</a>!"</p>
 <p>I love Python, but there are still a great many things I think it could do better. Many of them have no realistic chance of being implemented, or would make the language fundamentally different (in a "Python 4.0" sort of way, which absolutely nobody has any real interest in after what happened last time).</p>
-<p>However, a standard library module like <code>timeit</code> is just a few hundred lines of pure Python code; it's primarily used as a command-line tool, so there aren't a whole bunch of other things depending on it, and updating it doesn't require digging into the C API at all. As it happens, shortly before my first blog post, I had been working on <a href="https://github.com/zahlman/peptides/tree/master/peptides/timeit">enhancements for <code>timeit</code></a>. Although the interface is practical and flexible, there are a lot of little things I didn't like about it, so I took on the challenge of fixing them.</p>
+<p>However, a standard library module like <code>timeit</code> is just a few hundred lines of pure Python code; it's primarily used as a command-line tool, so there aren't a whole bunch of other things depending on it, and updating it doesn't require digging into the C API at all. As it happens, shortly before <a href="../welcome">my first blog post</a>, I had been working on <a href="https://github.com/zahlman/peptides/tree/master/peptides/timeit">enhancements for <code>timeit</code></a>. Although the interface is practical and flexible, there are a lot of little things I didn't like about it, so I took on the challenge of fixing them.</p>
 <p>I ended up making several changes:</p>
 <ol>
 <li>
-<p>I converted the corresponding tests to use the third-party <a href="https://pytest.org"><code>pytest</code></a>, rather than the standard library <a href="https://docs.python.org/3/library/unittest.html"><code>unittest</code></a>. To be frank, <code>unittest</code> is ugly and not at all Pythonic - it was based on JUnit as well as a Smalltalk test framework, and is <a href="https://github.com/python/cpython/commit/02538200b34c7f51852b8759f78c31da6d726964">even older</a> than <code>timeit</code>.</p>
+<p>I converted the corresponding tests to use the third-party <a href="https://pytest.org"><code>pytest</code></a>, rather than the standard library <a href="https://docs.python.org/3/library/unittest.html"><code>unittest</code></a>. To be frank, <code>unittest</code> is ugly and not at all Pythonic — it was based on JUnit as well as a Smalltalk test framework, and is <a href="https://github.com/python/cpython/commit/02538200b34c7f51852b8759f78c31da6d726964">even older</a> than <code>timeit</code>.</p>
 <p>This would of course be a non-starter for actual incorporation into the Python standard library, unless <code>pytest</code> itself <a href="https://discuss.python.org/t/why-pytest-is-not-a-battery/24331">were incorporated</a> and the rest of the tests were similarly converted. I strongly doubt there's impetus for that. On the other hand, for a separate project it's entirely reasonable.</p>
-<p>While I was at it, I used <code>pytest</code>'s functionality to mark certain tests as "slow" for conditional skipping. (They take a few seconds, by design; with a full CI/CD system, this really adds up.) The original code has these commented out; I'm not sure why, because <code>unittest</code> certainly offers plenty of methods for conditionally skipping tests. I also refactored the test code to avoid redundancy - <code>pytest</code> really shines here, in my opinion.</p>
+<p>While I was at it, I used <code>pytest</code>'s functionality to mark certain tests as "slow" for conditional skipping. (They take a few seconds, by design; with a full CI/CD system, this really adds up.) The original code has these commented out; I'm not sure why, because <code>unittest</code> certainly offers plenty of methods for conditionally skipping tests. I also refactored the test code to avoid redundancy — <code>pytest</code> really shines here, in my opinion.</p>
 </li>
 <li>
-<p>I converted the UI to use <a href="https://docs.python.org/3/library/argparse.html"><code>argparse</code></a> rather than <a href="https://docs.python.org/3/library/optparse.html"><code>optparse</code></a> to parse command-line arguments. Hardly anyone has heard of <code>optparse</code> nowadays, never mind using it; but 20 years ago it was popular enough. To be honest, I have my qualms about <code>argparse</code> as well - more on that in a future post - but it's definitely nicer and <em>more standard</em> than <code>optparse</code>, which has been deprecated since 3.2.</p>
+<p>I converted the UI to use <a href="https://docs.python.org/3/library/argparse.html"><code>argparse</code></a> rather than <a href="https://docs.python.org/3/library/optparse.html"><code>optparse</code></a> to parse command-line arguments. Hardly anyone has heard of <code>optparse</code> nowadays, never mind using it; but 20 years ago it was popular enough. To be honest, I have my qualms about <code>argparse</code> as well<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> but it's definitely nicer and <em>more standard</em> than <code>optparse</code>, which has been deprecated since 3.2.</p>
 </li>
 <li>
-<p>I did a <em>lot</em> of refactoring, as I often do. This ranges from trivial changes (there is <a href="https://github.com/zahlman/peptides/commit/1a2b554616bc6b51500a500b6e1dd76abb9c04b1">code that explicitly added a trailing space</a> to the output of <code>python -m timeit -h</code>, which seems like it can't have been intentional) to complete reorganization (the code is now a package, with the programmatic API separated out from the command-line interface in separate files). After splitting up the core code into smaller functions, I was also able to expose a lot of other bits of functionality that seem like they could be useful from within a program.</p>
+<p>I did a <em>lot</em> of refactoring, as I often do. This ranges from trivial changes, to complete reorganization<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup>. After splitting up the core code into smaller functions, I was also able to expose many other bits of functionality that seem like they could be useful from within a program. Eventually the single module file turned into a package with separate files defining the CLI and the programmatic API.</p>
 </li>
 <li>
 <p>I tried to improve the experience of using the code programmatically. In particular, you now have much better options to specify how many iterations to use for each trial. </p>
@@ -237,6 +237,46 @@ def add(i, j, indices):
 </ol>
 <p>I ended up with 383 sloc of main code across four files (including a utility for generators that I put outside the package), plus 360 sloc of tests (not counting common test infrastructure in the <code>peptides</code> project). It was a fun project that kept me occupied for a few days (spread across a week or so),  and it feels good to be writing about it now and sharing the experience.</p>
 <p>Even if it's past midnight now. Twenty years, one month and one day. Oh well.</p>
+<h2><a name="6">Meta</a></h2>
+<p>
+<a href="https://hits.sh/zahlman.github.io+timing/"><img alt="Hits since January 1, 2025 (powered by hits.sh)" src="https://hits.sh/zahlman.github.io+timing.svg?view=today-total&amp;label=Hits+since+January+1%2C+2025+%28powered+by+hits.sh%29&amp;color=02b983"></a>
+</p>
+<h3><a name="6.1">Changelog</a></h3>
+<p><strong>May 9, 2024</strong>: Somehow, in the original intro for this post, I managed to turn twenty years into thirty, referring to "three hundred and sixty-one months". Perhaps I have a <a href="https://en.wikipedia.org/wiki/Go_%28game%29">particular affinity for the number 361</a>. At any rate, someone on the Python Discourse forum in fact pointed this out to me way back at the time (after I shared the post there), but I somehow never got around to fixing it.</p>
+<p><strong>January 1, 2025</strong>: Added this meta section and moved an old correction notice into it, with a bit of editing.</p>
+<p><strong>June 7, 2026</strong>: As part of a general clean-up, moved this meta section to the end, and did some copyediting. Notably, when I fixed the month count back in 2024, I somehow also overlooked that I wrote the year of <code>timeit</code>'s creation as 2023 rather than 2003. In the process of creating appropriate footnotes, I also ended up having to do a bit more research. So actually quite a bit has changed.</p>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:1">
+<p>Still in 2026, even. <a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">↩</a></p>
+</li>
+<li id="fn:2">
+<p>Of course, when I originally wrote this, I didn't realize that I'd be discussing Peters <a href="../an-open-letter-to-the-psf-coc-wg">quite</a> a bit <a href="../open-letter-psf-coc-wg-addendum-1-tim-peters">more</a> a year and a bit later. But for those who haven't read my other posts, and don't recognize the name: Tim Peters is a core developer for Python, probably best known for implementing the standard library sorting routine. <a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">↩</a></p>
+</li>
+<li id="fn:3">
+<p>This was, after all, written before Python 3.x even existed. Recall that in 2.x, <code>range</code> would create a list; so this adds O(N) work to our O(N) algorithm — i.e. it won't become irrelevant if we increase N. <a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">↩</a></p>
+</li>
+<li id="fn:4">
+<p>In the new bytecode without <code>SET_LINENO</code>, the line numbers are only figured out when an exception is raised and falls all the way through to the last-chance exception handler. Python inspects the interpreter stack <em>when an exception is raised</em>, and can figure out the line number by the opcode position plus some metadata stored in an object representing the code. (Starting in 3.11, there's a bit more metadata in the bytecode, which allows Python to highlight relevant <em>parts of</em> a line of the source according to which opcode failed.)</p>
+<p>The <code>SET_LINENO</code> opcode was never really necessary, but it made the implementation of Python easier early on. And for what it's worth, <a href="https://github.com/python/cpython/commit/b3f09d4331e7d23eeb8166dda0504b56ec4e7edc">the original code for <code>timeit</code></a> didn't attempt the same-line trick — perhaps because of the incoming bytecode changes, but also perhaps because it would have made debugging harder. <a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">↩</a></p>
+</li>
+<li id="fn:5">
+<p>This might not seem obviously necessary: starting with 2.5, the code could have used <code>xrange</code> instead of <code>range</code> to get O(1) construction cost, and in 3.x <code>range</code> is already O(1). Digging into it further, now, it seems that the <a href="https://github.com/python/cpython/commit/6e31aad9834d3bbca256d34e17faae7d2ffff097">real reason was to support even older Python versions</a> that didn't offer the <code>itertools</code> standard library module. <a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">↩</a></p>
+</li>
+<li id="fn:6">
+<p>Though, at least in this case the user is well aware that the timing results will include function-call overhead, and can account for this. <a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">↩</a></p>
+</li>
+<li id="fn:7">
+<p>Originally I said here "more on that in a future post". I think it's fairly unlikely that I get around to discussing <code>argparse</code> in any detail any time soon. Although I certainly have thought about how I'd do an argument parsing library. <a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">↩</a></p>
+</li>
+<li id="fn:8">
+<p>For example, on the trivial end: <a href="https://github.com/python/cpython/commit/55150a79cacbce44f50cea128c511782df0ab277">until March 2025</a>, <code>python -m timeit -h</code> would output a trailing space (and thus this space was present in the version I worked on). I thought that was strange and probably unintentional, so I <a href="https://github.com/zahlman/peptides/commit/1a2b554616bc6b51500a500b6e1dd76abb9c04b1">removed it</a> in my own changes. (A shame I didn't submit the PR myself!)</p>
+<p><a href="https://github.com/python/cpython/commit/e8577b7298c758966e685bf068a148746608de85">Originally</a>, the Python 2.x code created this output using <code>print __doc__,</code>, with a trailing comma to suppress the newline. This <a href="https://github.com/python/cpython/blob/be19ed77ddb047e02fe94d142181062af6d99dcc/Lib/timeit.py">was translated</a> into 3.x to use <code>print(__doc__, end=' ')</code>, which still suppresses the newline but leaves a trailing space. When tests were finally <a href="https://github.com/python/cpython/commit/a88da67bcbf8b87af613751796998538afb26be0">added in 2011</a>, the main code was left alone, and the test written to expect this space.</p>
+<p>The 2.x <code>print</code> statement is stateful, and would output a <em>leading</em> space if one appeared to be necessary. But 3.x's builtin <code>print</code> function simply sends to an output stream, and can't peek at what was previously written to that stream. So trailing spaces like this one make sense in the general case when converting old <code>print</code> statements to the new syntax, but not here. <a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">↩</a></p>
+</li>
+</ol>
+</div>
         </div>
     </article><hr class="giscus">
 <section class="comments hidden-print"><h2 id="comment-section">Comments</h2>
