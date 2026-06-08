@@ -1,5 +1,5 @@
-# TODO: projects
+# My Project TODO list
 
-This is the post where I keep a todo list of projects I want to make.
+This is a sort of public scratch pad where I can list things I'd like to work on (mainly computer programs, of course). Don't expect any particular organization to it.
 
-It should reference the older blog posts where I talked about todo lists.
+You may also be interested in an [older blog post](/posts/todo-list-2) on the same theme.
