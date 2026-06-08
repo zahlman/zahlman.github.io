@@ -2,6 +2,8 @@
 
 ## Me
 
+Hi, I'm Karl Knechtel. It is nice to meet you.
+
 I have used Python extensively, in both personal and professional contexts, since 2005. I also have prior experience with C, C++, C#, Java, Javascript (using jQuery and node.js), Scala (using the Play framework) and more.
 
 While my professional experience has been mainly in game development, I consider myself primarily a tools developer, as well as a Python educator. I especially enjoy making tools that help make sense of complex data (binary data formats or deeply nested JSON) or help create such data from a more human-manageable form. I am a proponent of the UNIX philosophy, and design my tools for composability in elegant, highly capable systems (that I can still explain in detail).
@@ -11,6 +13,14 @@ While my professional experience has been mainly in game development, I consider
 Web page bloat has become a serious problem. I've put serious effort into maximizing how much of my site data is the actual *text* I'm trying to convey, while still aiming for a reasonable aesthetic (that won't strain your CPU).
 
 My philosophy is that efficiency is generally worthwhile. Making everything half the size is equivalent to doubling capacity.
+
+### AI
+
+It's very important to me personally that everything I post here comes out of my own thoughts, in my own words, typed with my own hands. I may occasionally use AI for research purposes, but otherwise everything you see here is my own work, except where necessary to prove a point about AI (and these cases will be clearly marked).
+
+This is not reflective of a more general anti-AI stance (although I hold people free to choose that for themselves). I have no particular objection to the technology in principle; it's just that the point of this blog is to reflect my own opinions and demonstrate my own expertise. (Aside from that, I have found relatively little use for AI in my daily life, but I do my best to keep on top of the latest developments and advice on how to get the most value out of it.)
+
+Yes, I use em-dashes (and ellipses…) in my writing. Deal with it. I like how they look, so I configured my system to make them easier to type. I even went back and edited my older posts (by hand, of course) to make proper use of them.
 
 ### JavaScript
 
